@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a bug in the desktop app, analysis server, runner, or MCP server.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report security vulnerabilities here; follow SECURITY.md in this repository instead.
+        Before you post, remove API keys, credentials, personal paths and personal data (faces, license plates) from text, logs and images.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Desktop app (PySide6 / WebEngine)
+        - Analysis server (ops_web)
+        - Local PC or Jetson runner
+        - MCP server
+        - Installer / packaging
+        - Documentation / translations
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS: Ubuntu 24.04 LTS
+        - GPU / device: RTX 4090 / Jetson Orin Nano / app PC without a GPU
+        - Version or commit: 0.95.0
+        - Installed with: release installer / source
+        - App language: en / ko
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the analysis server with ...
+        2. Open the desktop app and go to ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error details
+      description: Paste the relevant console output or error details, with keys, credentials and personal paths removed.
+      render: text

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Efantas website
+    url: https://efantas.ai
+    about: Under construction, currently unavailable. Product overview and downloads will be published here. Report security vulnerabilities privately as described in SECURITY.md, not in an issue.

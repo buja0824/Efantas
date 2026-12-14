@@ -13,6 +13,7 @@
 | [모델과 로컬 LLM](models.ko.md) | 역할·등록·라이선스 |
 | [MCP 연결](mcp.ko.md) | 클라이언트·권한·도구 |
 | [앱 사용](interface.ko.md) | 패널·카메라·언어·중지 |
+| [언어 설정](language.ko.md) | 앱·서버·실행기 언어 |
 | [원본과 빌드](build-and-integrity.ko.md) | 검증·패키징·UTC 커밋 |
 
 ## 개발 참고 문서

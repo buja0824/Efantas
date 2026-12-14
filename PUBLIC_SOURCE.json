@@ -1,16 +1,16 @@
 {
  "schema": 1,
  "kind": "efantas-public-source",
- "source_commit": "bcd24cc1c9496cb0aae40512e41e230a6bd251c9",
- "source_time": "2026-12-14T15:05:29Z",
- "file_count": 1531,
- "tree_sha256": "298811a55ed83b17e3aba1e76d766470eafc6c0a93b58a3aa14e33626292a7b7",
+ "source_commit": "1838618fd8ad0f050f9631e90a284a8f6e2681b8",
+ "source_time": "2026-12-14T17:42:33Z",
+ "file_count": 1547,
+ "tree_sha256": "518c672955b3aee37035b0c42a483da5c2303322b78b8438d8f179a260d66cc8",
  "checked": {
   "tool": "public_export",
   "strict": true,
   "blocked": 0,
   "review_pending": 0,
-  "review_approved": 258,
+  "review_approved": 266,
   "package_environments": [
    "server",
    "app"
@@ -30,6 +30,36 @@
    "path": ".env.example",
    "sha256": "c788e5a15829978a31c9f5cc641bf8e93614d7df9d140bafc033d15d076853ac",
    "size": 379,
+   "mode": "644"
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+   "sha256": "773847cf0f2fecc50463cc2a52861f298a07a3abde2a909072869139965193e3",
+   "size": 1806,
+   "mode": "644"
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/config.yml",
+   "sha256": "50bef0e1a98d1275745ed15853127318e8455fcf9e89a0c7c89692d2f7d8c0bb",
+   "size": 293,
+   "mode": "644"
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+   "sha256": "39cb20356ad63018d9ab20d07e59d34f2172c352bbc74c812f3fcd0166236332",
+   "size": 691,
+   "mode": "644"
+  },
+  {
+   "path": ".github/ISSUE_TEMPLATE/model_request.yml",
+   "sha256": "d2089d1490fe7c347fc88a8a4857fcf89f083b6b5e38a9a36083067a58d9955c",
+   "size": 1269,
+   "mode": "644"
+  },
+  {
+   "path": ".github/PULL_REQUEST_TEMPLATE.md",
+   "sha256": "e06472f3293e4351b1a5ae84e856108f1acd2f4ee5e70d52976996f473504cea",
+   "size": 423,
    "mode": "644"
   },
   {
@@ -70,20 +100,20 @@
   },
   {
    "path": "README.ja.md",
-   "sha256": "7ee6d563d69f6caf555da6bf4dae55fbcb01a4687c87532c54597d82223c180c",
-   "size": 4949,
+   "sha256": "9bb092f04d792d012f1f46e34dac6e7a75c12d9187cdeb755858934e928591cf",
+   "size": 11516,
    "mode": "644"
   },
   {
    "path": "README.ko.md",
-   "sha256": "efd7f5281839702417c08f5ac87def4bdc9d26184095198fe7e28f14f81b1399",
-   "size": 4333,
+   "sha256": "a84d216da7b00bd8e94abd6e2043e0a391d061c884fde69f98c08378d19e3f05",
+   "size": 10441,
    "mode": "644"
   },
   {
    "path": "README.md",
-   "sha256": "7473b6fa158d0e12b5397420d402d1b6133e65bc97f167b2f877a20f0a526fb6",
-   "size": 4110,
+   "sha256": "35368ee9d981564722f08c8959addf0d0b892eb1526381a104e4c5586ce32295",
+   "size": 9339,
    "mode": "644"
   },
   {
@@ -142,8 +172,8 @@
   },
   {
    "path": "THIRD_PARTY_NOTICES.md",
-   "sha256": "985461f7e47d7068ccff981811802a2400c50650ea71cfd2b7517bdc4814f0eb",
-   "size": 32999,
+   "sha256": "863c88187ac397821481429649cd8bfcfda46caf5ef271b3eb1c7b8cb62e1403",
+   "size": 35101,
    "mode": "644"
   },
   {
@@ -3514,20 +3544,68 @@
   },
   {
    "path": "docs/README.ja.md",
-   "sha256": "544bed1bb4968d0cc1e0ca1db9bd562e742bff2bbae7baaa2d621ccd4cc28798",
-   "size": 1845,
+   "sha256": "e018e67460b5f5a1620404966100d1585f3c7aa312afffc28d4570ee9c577daa",
+   "size": 1931,
    "mode": "644"
   },
   {
    "path": "docs/README.ko.md",
-   "sha256": "f33e47ca32abf493b3ddacf7ce0fdca26981c8877d7f6b4b2d42a72544402184",
-   "size": 1710,
+   "sha256": "8d289c893bcdb5805e8f98d3fdc37ba48bcb62100f4ec9249682e73c4a3c8979",
+   "size": 1778,
    "mode": "644"
   },
   {
    "path": "docs/README.md",
-   "sha256": "1be72acee52436a6f6c612b29276142e42b4e2f4a9c9bf533fcd07f5c598aea1",
-   "size": 1658,
+   "sha256": "80c439dd5307598b24c77ac15d8e6d56031f15bbd4751b947ff80ffb066aecd1",
+   "size": 1730,
+   "mode": "644"
+  },
+  {
+   "path": "docs/assets/demo-en-dark.webp",
+   "sha256": "987f606de6fffe124782c86f3156d932a1c4a0b1d33846497e3ff12eab73c06c",
+   "size": 338302,
+   "mode": "644"
+  },
+  {
+   "path": "docs/assets/demo-en-light.webp",
+   "sha256": "8b84b59d4222dc0cfd5815634b16c3a15eac784c409a9c0d486f5f844e5fe274",
+   "size": 352056,
+   "mode": "644"
+  },
+  {
+   "path": "docs/assets/demo-ko-dark.webp",
+   "sha256": "99770188f1a5cbe4271cf651bc12b8039c8f4476a6f1794dc0a2df4cf77751c3",
+   "size": 300480,
+   "mode": "644"
+  },
+  {
+   "path": "docs/assets/demo-ko-light.webp",
+   "sha256": "299d01150a3b51c2f7b633df78727aab796284389f08ec307d92b4992be4163f",
+   "size": 304336,
+   "mode": "644"
+  },
+  {
+   "path": "docs/assets/desktop-en-dark.png",
+   "sha256": "768d6a9c4990df560b980bed3ae6f0a5dfddf4ea59672751af3f2ba34c3e3900",
+   "size": 179367,
+   "mode": "644"
+  },
+  {
+   "path": "docs/assets/desktop-en-light.png",
+   "sha256": "b36c07f53bfc891ac021aa7fcd2717936048776f811bb4cc8c91bb6bb8544686",
+   "size": 179018,
+   "mode": "644"
+  },
+  {
+   "path": "docs/assets/desktop-ko-dark.png",
+   "sha256": "25830dcbdac96298a8177991ae5c223418d1e2c5dc9bd898c923ba45470d951d",
+   "size": 158684,
+   "mode": "644"
+  },
+  {
+   "path": "docs/assets/desktop-ko-light.png",
+   "sha256": "5eb87775bcf130fa3e4bf5a994b1965e85d41ccaab8215143897d19409a1a9a2",
+   "size": 158757,
    "mode": "644"
   },
   {
@@ -3732,6 +3810,24 @@
    "path": "docs/interface.md",
    "sha256": "e0ee7b81876fabef2cba91c83872d24e7a781ca734bd0b7cb41308bfd8176f8f",
    "size": 2673,
+   "mode": "644"
+  },
+  {
+   "path": "docs/language.ja.md",
+   "sha256": "48cb6963985c58842733f52180b43019fb906744af9957750169e103123bf0a3",
+   "size": 3080,
+   "mode": "644"
+  },
+  {
+   "path": "docs/language.ko.md",
+   "sha256": "22460422f67ed4f2814b952010cb41001eeb3f1ee32d66115778852024e34bc2",
+   "size": 2641,
+   "mode": "644"
+  },
+  {
+   "path": "docs/language.md",
+   "sha256": "95d6d19451e1589ccebda3700aff9aca1d5353ce82c963989a11f167b36aa7db",
+   "size": 2482,
    "mode": "644"
   },
   {

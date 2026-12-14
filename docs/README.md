@@ -13,6 +13,7 @@ Choose the guide for your next action. Documentation is available in English, Ko
 | [Models and local LLMs](models.md) | Roles, registration, licenses |
 | [MCP connection](mcp.md) | Client setup, permissions and tools |
 | [Desktop navigation](interface.md) | Panels, camera, languages and stopping |
+| [Language settings](language.md) | App, server and runner languages |
 | [Source and builds](build-and-integrity.md) | Verification, packaging and UTC commits |
 
 ## Developer reference

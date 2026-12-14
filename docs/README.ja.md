@@ -13,6 +13,7 @@
 | [モデルとローカルLLM](models.ja.md) | 役割・登録・ライセンス |
 | [MCP接続](mcp.ja.md) | クライアント・権限・ツール |
 | [アプリの操作](interface.ja.md) | パネル・カメラ・言語・停止 |
+| [言語設定](language.ja.md) | アプリ・サーバー・ランナーの言語 |
 | [原本とビルド](build-and-integrity.ja.md) | 検証・パッケージ・UTCコミット |
 
 ## 開発参考文書

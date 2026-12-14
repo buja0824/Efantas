@@ -1,0 +1,38 @@
+name: Model or task support request
+description: Propose a public detector, attribute matcher, OCR model or local LLM for the model library.
+title: "[Model]: "
+labels: ["enhancement", "models"]
+body:
+  - type: input
+    id: model_source
+    attributes:
+      label: Model source (Hugging Face page or ONNX download)
+      placeholder: "https://huggingface.co/..."
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Model role
+      options:
+        - Object detector (ONNX / TensorRT)
+        - Attribute or open-vocabulary matcher
+        - OCR / text reader
+        - Local LLM (GGUF / llama.cpp)
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Model license
+      description: The upstream license (for example Apache-2.0, MIT, or a non-commercial license). Efantas does not bundle model weights; models are downloaded from their original sources.
+      placeholder: "Apache-2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Target hardware and use case
+      description: The target device (PC GPU, Jetson, CPU) and the task, accuracy or speed gap this model addresses.
+    validations:
+      required: true
