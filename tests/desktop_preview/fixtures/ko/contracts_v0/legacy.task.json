@@ -1,0 +1,70 @@
+{
+  "spec_version": "efantas.task/v0",
+  "task_id": "task_legacy",
+  "request": "기존 완화 판정 규칙을 유지한 질의 변환 예제",
+  "action": "find",
+  "inputs": [
+    {
+      "input_id": "input_outfit",
+      "kind": "video"
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "person",
+      "concept": "person"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "beanie",
+      "role_id": "person",
+      "kind": "attribute",
+      "attribute": "headwear.type",
+      "operator": "equals",
+      "value": "beanie"
+    },
+    {
+      "condition_id": "red",
+      "role_id": "person",
+      "kind": "attribute",
+      "attribute": "headwear.color",
+      "operator": "equals",
+      "value": "red"
+    },
+    {
+      "condition_id": "black",
+      "role_id": "person",
+      "kind": "attribute",
+      "attribute": "outerwear.color",
+      "operator": "equals",
+      "value": "black"
+    },
+    {
+      "condition_id": "leather",
+      "role_id": "person",
+      "kind": "attribute",
+      "attribute": "outerwear.material",
+      "operator": "equals",
+      "value": "leather"
+    }
+  ],
+  "output": {
+    "kind": "events",
+    "evidence": [
+      "boxes",
+      "crop"
+    ],
+    "role_id": "person"
+  },
+  "match": {
+    "semantics": "legacy_min_groups",
+    "condition_ids": [
+      "beanie",
+      "red",
+      "black",
+      "leather"
+    ],
+    "min_true": 3
+  }
+}

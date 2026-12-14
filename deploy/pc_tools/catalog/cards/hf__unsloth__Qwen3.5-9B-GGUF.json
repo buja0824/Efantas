@@ -1,0 +1,146 @@
+{
+  "card_id": "hf:unsloth/Qwen3.5-9B-GGUF",
+  "source": "hf",
+  "name": "unsloth/Qwen3.5-9B-GGUF",
+  "hf_id": "unsloth/Qwen3.5-9B-GGUF",
+  "family": "gguf",
+  "task": "text-generation",
+  "license": "apache-2.0",
+  "license_tier": "production",
+  "export_supported": false,
+  "known_issue": null,
+  "classes": null,
+  "io_contract": {
+    "format": "gguf",
+    "file": "Qwen3.5-9B-Q4_K_M.gguf",
+    "files": [
+      {
+        "name": "mmproj-F16.gguf",
+        "size_mb": 918
+      },
+      {
+        "name": "mmproj-BF16.gguf",
+        "size_mb": 922
+      },
+      {
+        "name": "mmproj-F32.gguf",
+        "size_mb": 1824
+      },
+      {
+        "name": "Qwen3.5-9B-UD-IQ2_XXS.gguf",
+        "size_mb": 3191
+      },
+      {
+        "name": "Qwen3.5-9B-UD-IQ2_M.gguf",
+        "size_mb": 3649
+      },
+      {
+        "name": "Qwen3.5-9B-UD-IQ3_XXS.gguf",
+        "size_mb": 4016
+      },
+      {
+        "name": "Qwen3.5-9B-UD-Q2_K_XL.gguf",
+        "size_mb": 4122
+      },
+      {
+        "name": "Qwen3.5-9B-Q3_K_S.gguf",
+        "size_mb": 4317
+      },
+      {
+        "name": "Qwen3.5-9B-Q3_K_M.gguf",
+        "size_mb": 4674
+      },
+      {
+        "name": "Qwen3.5-9B-UD-Q3_K_XL.gguf",
+        "size_mb": 5054
+      },
+      {
+        "name": "Qwen3.5-9B-IQ4_XS.gguf",
+        "size_mb": 5169
+      },
+      {
+        "name": "Qwen3.5-9B-IQ4_NL.gguf",
+        "size_mb": 5371
+      },
+      {
+        "name": "Qwen3.5-9B-Q4_0.gguf",
+        "size_mb": 5379
+      },
+      {
+        "name": "Qwen3.5-9B-Q4_K_S.gguf",
+        "size_mb": 5394
+      },
+      {
+        "name": "Qwen3.5-9B-Q4_K_M.gguf",
+        "size_mb": 5681
+      },
+      {
+        "name": "Qwen3.5-9B-Q4_1.gguf",
+        "size_mb": 5837
+      },
+      {
+        "name": "Qwen3.5-9B-UD-Q4_K_XL.gguf",
+        "size_mb": 5966
+      },
+      {
+        "name": "Qwen3.5-9B-Q5_K_S.gguf",
+        "size_mb": 6361
+      },
+      {
+        "name": "Qwen3.5-9B-Q5_K_M.gguf",
+        "size_mb": 6578
+      },
+      {
+        "name": "Qwen3.5-9B-UD-Q5_K_XL.gguf",
+        "size_mb": 6744
+      },
+      {
+        "name": "Qwen3.5-9B-Q6_K.gguf",
+        "size_mb": 7458
+      },
+      {
+        "name": "Qwen3.5-9B-UD-Q6_K_XL.gguf",
+        "size_mb": 8757
+      },
+      {
+        "name": "Qwen3.5-9B-Q8_0.gguf",
+        "size_mb": 9528
+      },
+      {
+        "name": "Qwen3.5-9B-UD-Q8_K_XL.gguf",
+        "size_mb": 12974
+      },
+      {
+        "name": "Qwen3.5-9B-BF16.gguf",
+        "size_mb": 17921
+      }
+    ],
+    "runtime": "llama-server",
+    "api": "openai-chat-completions",
+    "port": 8080
+  },
+  "adapter": null,
+  "targets": null,
+  "known_limits": [],
+  "artifacts": {
+    "gguf": "Qwen3.5-9B-Q4_K_M.gguf"
+  },
+  "engines": {},
+  "verified": {},
+  "metrics": {},
+  "provenance": {
+    "library": "transformers",
+    "last_modified": "2026-03-02",
+    "architectures": [],
+    "license_source": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/README.md",
+    "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+    "catalog": {
+      "name": "efantas-default",
+      "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+      "checked_at": "2026-10-10",
+      "license_tag_at_revision": "apache-2.0"
+    }
+  },
+  "parent_card": null,
+  "note": ""
+}

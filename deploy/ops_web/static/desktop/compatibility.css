@@ -1,0 +1,33 @@
+.compat-banner{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px;background:#eef5f4;border:1px solid #b8d4d0;border-radius:10px;margin:12px 0}.compat-banner span{flex:1;min-width:200px}.compat-banner a{white-space:nowrap}.compatibility-panel{padding:22px;margin:18px 0}.compatibility-panel p{line-height:1.65;overflow-wrap:anywhere}.compat-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.compat-models label{display:flex;flex-direction:column;gap:8px;min-width:0}.compat-models select{width:100%;padding:10px}.compat-models small,.compat-table small{display:block;overflow-wrap:anywhere;color:var(--muted,#536664)}.compat-checks{padding:0;list-style:none}.compat-checks li{display:grid;grid-template-columns:70px 150px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #dce7e5;overflow-wrap:anywhere}.compat-table{overflow:auto}.compat-table table{width:100%;border-collapse:collapse;text-align:left}.compat-table th,.compat-table td{padding:10px;border-bottom:1px solid #dce7e5;min-width:130px;vertical-align:top}.compatibility-panel details{margin-top:16px}@media(max-width:720px){.compat-checks li{grid-template-columns:70px 1fr}.compat-checks li>span:last-child{grid-column:1/-1}}
+
+.layer-graph.execution-unavailable .lg-block{filter:saturate(.25);opacity:.7}
+
+/* Keep hardware facts and long model identifiers readable inside the app pane. */
+.compatibility-panel { container-type:inline-size; }
+.compatibility-panel > h2 { margin-bottom:12px; }
+.compatibility-panel > h3 { margin-top:22px; margin-bottom:8px; }
+.compatibility-panel > p { margin-block:10px; max-width:76ch; }
+.compatibility-panel > p:empty { display:none; }
+.compatibility-panel > small { display:block; margin-block:10px; }
+.compatibility-panel > strong { display:block; margin-block:14px 10px; line-height:1.65; overflow-wrap:anywhere; }
+.compatibility-panel > .button { margin-block:4px 2px; white-space:normal; text-align:center; max-width:100%; }
+.compatibility-panel details summary { padding-block:6px; line-height:1.7; }
+.compatibility-panel details p { margin-top:10px; }
+.compat-banner > span { min-width:min(200px,100%); }
+.compat-banner > a { white-space:normal; overflow-wrap:anywhere; }
+.compat-models { gap:20px 16px; margin-block:18px; }
+.compat-models select { min-width:0; max-width:100%; text-overflow:ellipsis; }
+.compat-models small { margin-top:2px; line-height:1.75; word-break:normal; }
+.compat-checks { margin-block:16px; }
+.compat-checks li { grid-template-columns:max-content minmax(110px,160px) minmax(0,1fr); align-items:start; gap:10px 14px; padding-block:14px; }
+.compat-checks li > * { min-width:0; }
+.compat-checks .badge { justify-self:start; }
+.compat-checks li > span:last-child { line-height:1.75; }
+.compat-table { max-width:100%; margin-block:16px; }
+.compat-table table { table-layout:fixed; min-width:480px; }
+.compat-table th,.compat-table td { min-width:0; overflow-wrap:anywhere; word-break:normal; line-height:1.7; padding:12px; }
+.compat-table small { margin-top:8px; }
+@container (max-width:620px) {
+  .compat-checks li { grid-template-columns:max-content minmax(0,1fr); }
+  .compat-checks li > span:last-child { grid-column:1/-1; }
+}

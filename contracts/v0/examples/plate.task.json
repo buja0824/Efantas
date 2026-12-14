@@ -1,0 +1,47 @@
+{
+  "spec_version": "efantas.task/v0",
+  "task_id": "task_plate",
+  "request": "Find vehicles whose license plate contains 7.",
+  "action": "find",
+  "inputs": [
+    {
+      "input_id": "input_plate",
+      "kind": "video"
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "car",
+      "concept": "vehicle"
+    },
+    {
+      "role_id": "plate",
+      "concept": "license plate",
+      "parent_role_id": "car"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "plate_has_7",
+      "role_id": "plate",
+      "kind": "text",
+      "operator": "contains",
+      "value": "7"
+    }
+  ],
+  "match": {
+    "semantics": "strict",
+    "expr": {
+      "op": "condition",
+      "condition_id": "plate_has_7"
+    }
+  },
+  "output": {
+    "kind": "events",
+    "evidence": [
+      "crop",
+      "text"
+    ],
+    "role_id": "car"
+  }
+}

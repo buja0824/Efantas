@@ -1,0 +1,31 @@
+{
+  "shared": {
+    "label_text": "화면 "
+  },
+  "every_role_has_formal_korean_and_english": {
+    "pattern": "(합니다|습니다|입니다|세요)\\.$",
+    "pattern_2": "십시오|습니까|해요|있어요|없어요",
+    "pattern_3": "[가-힣]|—"
+  },
+  "english_detail_panels_cover_each_role_and": {
+    "pattern": "[가-힣]|—"
+  },
+  "diagnostic_labels_translate_but_model_adapter_domain": {
+    "raw": "서버 원문 <script>&",
+    "pattern": "서버 원문 &lt;script&gt;&amp;"
+  },
+  "language_changes_preserve_chosen_steps_fold_state": {
+    "name": "원문 계층 <old>",
+    "card": "카드",
+    "model": "모델",
+    "pattern": "비교 기준",
+    "pattern_2": "원문 계층 &lt;old&gt;"
+  },
+  "an_explicit_local_baseline_save_happens_once": {
+    "pattern": "변경 전 체인을 저장했습니다",
+    "pattern_2": "최신 체인을 조회한 뒤 다시 선택하세요"
+  },
+  "step_clicks_only_navigate_or_focus_missing": {
+    "pattern": "먼저 모델 목록이나 블록에서 모델을 선택하세요"
+  }
+}

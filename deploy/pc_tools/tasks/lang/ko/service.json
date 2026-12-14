@@ -1,0 +1,62 @@
+{
+ "_about": "Korean counters, particles and display names of the result summary (tasks/service.py). The grammar (which form of a particle follows a final consonant) stays in the code; only the Korean characters are here. Particle pairs are [form after a final consonant, form after a vowel]. Notes: tasks/lang/ko/service.md. texts: the interpretation loop's Korean feedback to the LLM (the JSON and shape messages) and the reply choices of a clarifying question (count / track / find only …, proceed without …), which the user's answer brings back to the LLM.",
+ "units": {
+  "person": "명",
+  "car": "대",
+  "truck": "대",
+  "bus": "대",
+  "motorbike": "대",
+  "bicycle": "대",
+  "vehicle": "대",
+  "forklift": "대",
+  "dog": "마리",
+  "cat": "마리",
+  "bird": "마리",
+  "horse": "마리",
+  "sheep": "마리",
+  "cow": "마리",
+  "elephant": "마리",
+  "bear": "마리",
+  "zebra": "마리",
+  "giraffe": "마리"
+ },
+ "display": {
+  "person": "사람",
+  "vehicle": "차량",
+  "car": "자동차",
+  "truck": "트럭",
+  "bus": "버스",
+  "motorbike": "오토바이",
+  "bicycle": "자전거",
+  "dog": "개",
+  "cat": "고양이",
+  "forklift": "지게차"
+ },
+ "unit_animal": "마리",
+ "unit_thing": "개",
+ "unit_plate": "개",
+ "unit_text_line": "줄",
+ "object_particle_plate": "를",
+ "object_particle_text_line": "을",
+ "josa_i_ga": [
+  "이",
+  "가"
+ ],
+ "josa_eul_reul": [
+  "을",
+  "를"
+ ],
+ "josa_euro_ro": [
+  "으로",
+  "로"
+ ],
+ "texts": {
+  "TaskService.interpret.1": "JSON 객체 하나만 출력해야 한다",
+  "TaskService.interpret.2": "kind 는 \"task\" 또는 \"clarify\" 여야 한다",
+  "TaskService.interpret.3": "세기",
+  "TaskService.interpret.4": "추적하기",
+  "TaskService.interpret.5": "찾기",
+  "TaskService.interpret.6": "만 ",
+  "TaskService.interpret.7": "' 없이 진행"
+ }
+}

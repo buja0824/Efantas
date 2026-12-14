@@ -1,0 +1,44 @@
+{
+  "shared": {
+    "options_text": "원문 선택지"
+  },
+  "same_clarification_and_option_ids_retain_unsent": {
+    "question": "대상을 선택하세요",
+    "label": "자전거만 세기"
+  },
+  "translated_warnings_for_the_same_server_clarification": {
+    "message": "원문 경고",
+    "label": "번역된 선택지"
+  },
+  "missing_or_malformed_capabilities_and_ids_use": {
+    "pattern": "원문 선택지",
+    "action_text": "원문 선택지",
+    "text": "원문 선택지"
+  },
+  "text_201_reply_metadata_is_displayed_without": {
+    "request": "Original request\n추가 설명: do not parse this marker"
+  },
+  "plan_facts_require_the_shown_plan_id": {
+    "scope": "수집한 참조 3장은 쓰지 않았다."
+  },
+  "negative_metric_suffix_is_display_only_and": {
+    "key": "person:hat=cap (아님)",
+    "pattern": "서버 측정값",
+    "pattern_2": "측정 없음",
+    "expected": "person:hat=cap (아님)"
+  },
+  "session_ids_and_source_controls_retain_capture": {
+    "also": "안내",
+    "how": "방법",
+    "note": "알림",
+    "note_2": "받기",
+    "storage": "저장 안내"
+  },
+  "source_guidance_translation_preserves_consent_but_field": {
+    "also": "안내",
+    "how": "방법",
+    "note": "알림",
+    "note_2": "받기",
+    "storage": "저장 안내"
+  }
+}

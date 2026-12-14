@@ -1,0 +1,29 @@
+{
+  "shared": {
+    "summary": "조건에 한계가 있음",
+    "detail": "색 구분 한계",
+    "effect": "건강한 잎도 후보로 잡힐 수 있음",
+    "dataset": "샘플 측정"
+  },
+  "measurements_preserve_zero_and_show_their_dataset": {
+    "text": "표본 수</dt><dd>0",
+    "text_2": "샘플 측정",
+    "text_3": "건강한 잎",
+    "text_4": "현재 요청이 맞을 확률을 뜻하지 않습니다"
+  },
+  "cannot_reports_capability_without_changing_task_status": {
+    "includes_text": "수행할 수 없는 조건"
+  },
+  "offline_and_stopped_judgments_retain_explicit_historical": {
+    "includes_text": "마지막 수신 판단",
+    "includes_text_2": "현재 상태는 미확인",
+    "includes_text_3": "저장된 질의의 판단"
+  },
+  "invalid_measured_values_cannot_masquerade_as_scientific": {
+    "includes_text": "측정 기록 없음"
+  },
+  "multiple_detectors_survive_normalization_and_appear_even": {
+    "pattern": "감지기 \\(2\\)",
+    "pattern_2": "모델 정보 미제공"
+  }
+}

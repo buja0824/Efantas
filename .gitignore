@@ -1,0 +1,50 @@
+# === Secrets / environment (never commit) ===
+.env
+*.env
+.env.*
+!.env.example
+# Independent folder for keys and personal files that scripts must read (private/.env, test media, notes) — never committed or exported
+/private/
+
+# === Large outputs ===
+runs/
+_archive/
+datasets/
+
+# === Model weights / engines ===
+*.pth
+*.onnx
+*.engine
+*.gguf
+*.trt
+*.plan
+
+# === Media / logs ===
+*.mp4
+*.avi
+*.log
+*.jsonl
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.venv-*/
+venv/
+.ipynb_checkpoints/
+
+# === OS/IDE ===
+.DS_Store
+.vscode/
+*.swp
+
+# Demo outputs (snapshots / videos)
+_demo_artifacts/
+*.npz
+deploy/pc_tools/queries/
+deploy/pc_tools/models/
+deploy/pc_tools/registry/eval/*__preds.json
+
+# === Model registration state of this installation (device records · registered cards) — the default cards are in deploy/pc_tools/catalog ===
+deploy/pc_tools/registry/

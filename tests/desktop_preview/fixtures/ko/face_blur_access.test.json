@@ -1,0 +1,11 @@
+{
+  "result_consent_note_and_409_controls_expose": {
+    "pattern": "분석 서버 연결을 먼저 확인",
+    "pattern_2": "로컬 또는 앱의 SSH 연결",
+    "pattern_3": "현재 요청이 끝난 뒤",
+    "pattern_4": "처리 결과를 확인하지 못한 분석 요청"
+  },
+  "native_eligibility_changes_repaint_existing_controls_without": {
+    "pattern": "로컬 또는 앱의 SSH 연결"
+  }
+}

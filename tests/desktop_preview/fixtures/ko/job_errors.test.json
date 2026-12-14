@@ -1,0 +1,20 @@
+{
+  "shared": {
+    "pattern": "다시 해석하기|Retry interpretation|아래 양식|use the form below",
+    "majority_vote_text": "관측마다 판정이 달라 다수결로 정했습니다",
+    "insufficient_text": "판단에 필요한 근거가 부족합니다",
+    "condition_not_covered_text": "요청한 조건의 일부가 해석 결과에 포함되지 않았습니다",
+    "format_mismatch_text": "읽은 글자 수가 기준보다 적습니다",
+    "pattern_2": "<reason>|번호판 형식|license plate format"
+  },
+  "reading_a_translated_failed_job_preserves_quote": {
+    "message": "제공업체 연결 실패 원문"
+  },
+  "main_interpretation_retains_its_own_retry_action": {
+    "request_text": "원래 해석 요청",
+    "text": "원래 해석 요청"
+  },
+  "uncovered_condition_appears_as_an_interpretation_coverage": {
+    "pattern": "요청한 조건의 일부가 해석 결과에 포함되지 않았습니다"
+  }
+}

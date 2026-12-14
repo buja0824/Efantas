@@ -1,0 +1,13 @@
+{
+  "korean_and_english_search_aliases_work_in": {
+    "text": "화면 캡처",
+    "text_2": "카메라",
+    "text_3": "모자이크"
+  },
+  "assigned_shell_source_keeps_korean_copy_in": {
+    "pattern": "[가-힣]"
+  },
+  "engine_labels_remain_searchable_after_stable_id": {
+    "text": "공통 분석"
+  }
+}

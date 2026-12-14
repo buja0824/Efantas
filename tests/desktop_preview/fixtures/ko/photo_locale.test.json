@@ -1,0 +1,29 @@
+{
+  "english_input_and_request_controls_replace_static": {
+    "set_draft_text": "검정 재킷을 입은 사람을 찾아줘",
+    "includes_text": "검정 재킷을 입은 사람을 찾아줘"
+  },
+  "in_place_language_switches_preserve_request_input": {
+    "set_draft_text": "12가3456",
+    "text": "계획 확인",
+    "text_2": "대상, 조건, 실행 제약"
+  },
+  "english_plan_labels_keep_ids_thresholds_server": {
+    "obligations_text": "서버 이용 조건 원문",
+    "description": "고지 출처 원문",
+    "message": "서버 준비 응답 원문",
+    "text": "서버 준비 응답 원문",
+    "text_2": "서버 이용 조건 원문",
+    "text_3": "고지 출처 원문"
+  },
+  "result_summary_stays_in_server_language_while": {
+    "summary": "합성 서버의 결과 요약 원문",
+    "text": "합성 서버의 결과 요약 원문",
+    "expected": "합성 서버의 결과 요약 원문"
+  },
+  "localized_error_guidance_preserves_full_server_messages": {
+    "note": "서버 상세 원문",
+    "text": "서버 상세 원문",
+    "pattern": "확인이 필요합니다"
+  }
+}

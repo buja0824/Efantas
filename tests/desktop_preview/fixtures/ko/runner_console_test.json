@@ -1,0 +1,18 @@
+{
+  "text_f0dae71f5626": "[가-힣]",
+  "text_e9268da321d1": "[offline] 완료: 일치 ",
+  "text_46c0f6ced79b": "[WARN] 보조 그룹 ",
+  "text_27cedd0d5136": "처리 ",
+  "text_d7dec7ff9538": "[collect] 저장 오류 ",
+  "text_cd0d46e59249": "[collect] 임베딩 오류: ",
+  "text_132c681c931f": "[collect] 라운드트립 오류: ",
+  "text_64bec0c8083d": "페이지 캐시 비움: ",
+  "text_4248619cadb6": "동적 프로파일: ",
+  "text_7fd9ec22e13a": "  (이 작업은 10~20분 소요)",
+  "text_e29c5feb9d5c": "[WARN] 엔진 역직렬화 실패 (",
+  "text_f4f245ec765f": "[INFO] 감지기 uint8 입력 엔진 — 정규화는 그래프 안, CPU 는 리사이즈만",
+  "text_2d98edc83e07": "[LLM ERROR] 응답이 JSON 객체가 아님: ",
+  "text_529366e0d6ae": "[TTS] 합성 실패: ",
+  "text_0922425110af": "] 응답 실패 — 서버 상태 확인 필요",
+  "trace_replay_pass": "보고 재현: PASS (원본 2 · 재생 2 · 일치 2 · trace 공백 0)\n"
+}

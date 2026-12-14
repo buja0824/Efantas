@@ -1,0 +1,41 @@
+{
+  "korean_app_catalog_uses_formal_sentences_while": {
+    "expected": "확인을 위해 아래 칸에 {phrase} 를 입력하세요:",
+    "pattern": "[가-힣]*(?:십시오|니까\\?)",
+    "expected_2": "아니요",
+    "expected_3": "예",
+    "expected_4": "요청 작성"
+  },
+  "instructions_and_questions_retain_the_correct_korean": {
+    "expected": "기능 검색",
+    "expected_2": "분석할 기기 선택",
+    "expected_3": "'{field}' 항목을 선택해 주세요.",
+    "expected_4": "문장이 맞습니다",
+    "expected_5": "문장이 맞지 않습니다",
+    "expected_6": "이 문장이 맞나요?",
+    "expected_7": "어떤 대상을 찾을까요?",
+    "pattern": "세요\\?"
+  },
+  "formal_korean_preserves_irregular_stems_and_resource": {
+    "expected": "사진 한 장에 탐지된 사람의 수를 셉니다.",
+    "pattern": "RAM보다 큽니다.*줄여 주세요",
+    "pattern_2": "연결을 보여줍니다.*선택하는 것만으로 실행하지 않습니다",
+    "expected_2": "앱 표시만 바뀝니다. 분석 영상 해상도나 모델 설정은 바뀌지 않습니다."
+  },
+  "download_and_registration_consent_stays_explicit_and": {
+    "pattern": "동의합니다\\.",
+    "pattern_2": "원본 파일은 유지합니다",
+    "pattern_3": "삭제하시겠어요\\?.*ONNX 보관 사본도 삭제.*원본 파일과 다운로드 캐시는 유지합니다"
+  },
+  "user_request_examples_and_affirmative_or_negative": {
+    "expected": "예: 이 사진에 사람이 몇 명 있어?",
+    "expected_2": "예: 이 영상에서 개를 찾아 줘",
+    "expected_3": "이 입력에서 {concept}을 찾아 줘",
+    "pattern": "예: 빨간 차를 찾아줘\\..*눌러 주세요",
+    "pattern_2": "“보이는 대상을 모두 찾아 줘”.*있습니다"
+  },
+  "locale_interpolation_never_changes_korean_data_supplied": {
+    "raw": "원문 해요? 서버 모델 있어요 <보존> {id}",
+    "template_suffix": "' 항목을 선택해 주세요."
+  }
+}

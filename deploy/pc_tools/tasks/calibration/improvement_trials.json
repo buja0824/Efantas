@@ -1,0 +1,29 @@
+{
+ "note": "Trial records of the directions for reducing 'unknown' — written by vlm_verify.py trial and others",
+ "trials": [
+  {
+   "date": "2026-10-09",
+   "direction": "external_vlm",
+   "provider": "gemini",
+   "model": "gemini-3.6-flash",
+   "group": "headwear_style",
+   "label": "a knit beanie",
+   "claim": "the person is wearing a knit beanie",
+   "samples": {
+    "positives": 80,
+    "negatives": 80,
+    "source": "cuhk_wear+pa100k_hat"
+   },
+   "yes_precision": 1.0,
+   "yes_recall": 0.125,
+   "no_precision": 0.56,
+   "unsure_rate": 0.256,
+   "errors": 0,
+   "cost_usd": 0.19305,
+   "calls": 160,
+   "unpriced_calls": 0,
+   "seconds": 436.5,
+   "false_yes_by_label": {}
+  }
+ ]
+}

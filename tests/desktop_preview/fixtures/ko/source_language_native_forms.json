@@ -1,0 +1,5986 @@
+{
+  "capabilities": {
+    "models": [
+      {
+        "block": "detect",
+        "concepts": [
+          "person",
+          "vehicle",
+          "tumbler"
+        ]
+      }
+    ],
+    "inputs": {
+      "kinds": [
+        "image",
+        "video",
+        "camera",
+        "screen"
+      ]
+    },
+    "capture": {},
+    "reading": {
+      "what": "text",
+      "shapes": []
+    },
+    "actions": {
+      "count": {
+        "scopes": [
+          "frame",
+          "unique_tracks",
+          "appearances"
+        ]
+      },
+      "track": {}
+    },
+    "attributes": {
+      "domain": "fixture",
+      "operators": [
+        "equals",
+        "not_equals"
+      ],
+      "targets": {
+        "person": {
+          "headwear.color": [
+            "red"
+          ],
+          "outerwear.material": [
+            "leather"
+          ]
+        },
+        "vehicle": {
+          "color": [
+            "red"
+          ]
+        },
+        "object": {
+          "color": [
+            "pink"
+          ]
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "people"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에 사람이 몇 명 있어?",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "frame"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "people"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 사람 수를 세십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "frame"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판에 7이(가) 들어간 차량을 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 다음 대상을 찾으십시오: 차량 (모든 조건 충족: 번호판 글자에 다음 내용이 포함됨 \"7\").",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판이 123인 차량 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "frame"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 차량 수를 세십시오 (모든 조건 충족: 번호판 글자가 다음과 같음 \"123\").",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "frame"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에 보이는 글자를 읽어 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 보이는 글자를 읽으십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 탐지기가 아는 대상을 모두 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "thing",
+              "concept": "anything"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "thing"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 다음 대상을 찾으십시오: 탐지기가 아는 모든 대상.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "thing",
+              "concept": "anything"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "thing"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 다음 조건을 모두 만족하는 사람을 찾아 주십시오: headwear.color = red, outerwear.material ≠ leather",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 다음 대상을 찾으십시오: 사람 (모든 조건 충족: headwear.color = red; outerwear.material != leather).",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "선택한 파일 종류와 요청 양식이 다릅니다."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "선택한 파일 종류와 요청 양식이 다릅니다."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "선택한 파일 종류와 요청 양식이 다릅니다."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "image",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "선택한 파일 종류와 요청 양식이 다릅니다."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "people"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에 사람이 몇 명 있어?",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "people"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 사람의 서로 다른 추적 수를 세십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판에 7이(가) 들어간 차량을 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 다음 대상을 찾으십시오: 차량 (모든 조건 충족: 번호판 글자에 다음 내용이 포함됨 \"7\").",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판이 123인 차량 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 차량의 서로 다른 추적 수를 세십시오 (모든 조건 충족: 번호판 글자가 다음과 같음 \"123\").",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "글자 읽기는 사진 또는 실시간의 지금 장면에서 사용할 수 있습니다."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "글자 읽기는 사진 또는 실시간의 지금 장면에서 사용할 수 있습니다."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "지원하는 영상 요청 양식을 선택해 주세요."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "지원하는 영상 요청 양식을 선택해 주세요."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 다음 조건을 모두 만족하는 사람을 찾아 주십시오: headwear.color = red, outerwear.material ≠ leather",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 다음 대상을 찾으십시오: 사람 (모든 조건 충족: headwear.color = red; outerwear.material != leather).",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 person의 서로 다른 추적 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 사람의 등장 횟수를 세십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 person을 찾아 주십시오.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "video",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 다음 대상을 추적하십시오: 사람.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "people"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에 사람이 몇 명 있어?",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "people"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 사람의 서로 다른 추적 수를 세십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판에 7이(가) 들어간 차량을 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 대상을 찾으십시오: 차량 (모든 조건 충족: 번호판 글자에 다음 내용이 포함됨 \"7\").",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판이 123인 차량 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 차량의 서로 다른 추적 수를 세십시오 (모든 조건 충족: 번호판 글자가 다음과 같음 \"123\").",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "지금 장면 한 장에 보이는 글자를 읽어 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "지금 장면 한 장에서 보이는 글자를 읽으십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "지원하는 영상 요청 양식을 선택해 주세요."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "지원하는 영상 요청 양식을 선택해 주세요."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 조건을 모두 만족하는 사람을 찾아 주십시오: headwear.color = red, outerwear.material ≠ leather",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 대상을 찾으십시오: 사람 (모든 조건 충족: headwear.color = red; outerwear.material != leather).",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 person의 서로 다른 추적 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 사람의 등장 횟수를 세십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 person을 찾아 주십시오.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "camera",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 대상을 추적하십시오: 사람.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "people"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에 사람이 몇 명 있어?",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "people"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 사람의 서로 다른 추적 수를 세십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판에 7이(가) 들어간 차량을 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 대상을 찾으십시오: 차량 (모든 조건 충족: 번호판 글자에 다음 내용이 포함됨 \"7\").",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판이 123인 차량 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 차량의 서로 다른 추적 수를 세십시오 (모든 조건 충족: 번호판 글자가 다음과 같음 \"123\").",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "지금 장면 한 장에 보이는 글자를 읽어 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "지금 장면 한 장에서 보이는 글자를 읽으십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "지원하는 영상 요청 양식을 선택해 주세요."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "지원하는 영상 요청 양식을 선택해 주세요."
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 조건을 모두 만족하는 사람을 찾아 주십시오: headwear.color = red, outerwear.material ≠ leather",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 대상을 찾으십시오: 사람 (모든 조건 충족: headwear.color = red; outerwear.material != leather).",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 person의 서로 다른 추적 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 사람의 등장 횟수를 세십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 person을 찾아 주십시오.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "ko",
+      "kind": "screen",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 대상을 추적하십시오: 사람.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "people"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에 사람이 몇 명 있어?",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "frame"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "people"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count people in this photo.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "frame"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판에 7이(가) 들어간 차량을 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find vehicles in this photo matching all conditions: license plate text contains \"7\".",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판이 123인 차량 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "frame"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count vehicles in this photo matching all conditions: license plate text equals \"123\".",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "frame"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에 보이는 글자를 읽어 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Read the visible text in this photo.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 탐지기가 아는 대상을 모두 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "thing",
+              "concept": "anything"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "thing"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find all objects known to the detector in this photo.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "thing",
+              "concept": "anything"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "thing"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 사진에서 다음 조건을 모두 만족하는 사람을 찾아 주십시오: headwear.color = red, outerwear.material ≠ leather",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find people in this photo matching all conditions: headwear.color = red; outerwear.material != leather.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "image"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "The request form does not match the selected file type."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "The request form does not match the selected file type."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "The request form does not match the selected file type."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "image",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "The request form does not match the selected file type."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "people"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에 사람이 몇 명 있어?",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "people"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count distinct tracks of people in this video.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판에 7이(가) 들어간 차량을 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find vehicles in this video matching all conditions: license plate text contains \"7\".",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판이 123인 차량 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count distinct tracks of vehicles in this video matching all conditions: license plate text equals \"123\".",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "Text reading works on an image or on the current frame of a live input."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "Text reading works on an image or on the current frame of a live input."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "Choose a supported video request form."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "Choose a supported video request form."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 다음 조건을 모두 만족하는 사람을 찾아 주십시오: headwear.color = red, outerwear.material ≠ leather",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find people in this video matching all conditions: headwear.color = red; outerwear.material != leather.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 person의 서로 다른 추적 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count appearances of people in this video.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "이 영상에서 person을 찾아 주십시오.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "video",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Track people in this video.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "video"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "people"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에 사람이 몇 명 있어?",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "people"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count distinct tracks of people in this live input.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판에 7이(가) 들어간 차량을 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find vehicles in this live input matching all conditions: license plate text contains \"7\".",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판이 123인 차량 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count distinct tracks of vehicles in this live input matching all conditions: license plate text equals \"123\".",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "지금 장면 한 장에 보이는 글자를 읽어 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Read the visible text in the current frame.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "Choose a supported video request form."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "Choose a supported video request form."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 조건을 모두 만족하는 사람을 찾아 주십시오: headwear.color = red, outerwear.material ≠ leather",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find people in this live input matching all conditions: headwear.color = red; outerwear.material != leather.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 person의 서로 다른 추적 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count appearances of people in this live input.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 person을 찾아 주십시오.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "camera",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Track people in this live input.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "camera"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "people"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에 사람이 몇 명 있어?",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "people"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count distinct tracks of people in this live input.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "person"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "person",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판에 7이(가) 들어간 차량을 찾아 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "plate",
+        "text": "7",
+        "operator": "contains",
+        "action": "find"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find vehicles in this live input matching all conditions: license plate text contains \"7\".",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "contains",
+              "value": "7"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "번호판이 123인 차량 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "plate",
+        "text": "123",
+        "operator": "equals",
+        "action": "count"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count distinct tracks of vehicles in this live input matching all conditions: license plate text equals \"123\".",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "car",
+              "concept": "vehicle"
+            },
+            {
+              "role_id": "plate",
+              "concept": "license plate",
+              "parent_role_id": "car"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "plate_text",
+              "role_id": "plate",
+              "kind": "text",
+              "operator": "equals",
+              "value": "123"
+            }
+          ],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop",
+              "text"
+            ],
+            "role_id": "car"
+          },
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "condition",
+              "condition_id": "plate_text"
+            }
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "car",
+            "scope": "unique_tracks"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "지금 장면 한 장에 보이는 글자를 읽어 주십시오.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "reading",
+        "scope": "frame"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Read the visible text in the current frame.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "text",
+              "concept": "text"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "text"
+            ],
+            "role_id": "text"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "_make_task",
+      "expected": {
+        "error": "Choose a supported video request form."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "objects",
+        "target": "anything"
+      },
+      "method": "make_task",
+      "expected": {
+        "error": "Choose a supported video request form."
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 다음 조건을 모두 만족하는 사람을 찾아 주십시오: headwear.color = red, outerwear.material ≠ leather",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "attributes",
+        "target": "person",
+        "action": "find",
+        "conditions": [
+          {
+            "attribute": "headwear.color",
+            "operator": "equals",
+            "value": "red"
+          },
+          {
+            "attribute": "outerwear.material",
+            "operator": "not_equals",
+            "value": "leather"
+          }
+        ]
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Find people in this live input matching all conditions: headwear.color = red; outerwear.material != leather.",
+          "action": "find",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "person",
+              "concept": "person"
+            }
+          ],
+          "conditions": [
+            {
+              "condition_id": "attr_1",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "headwear.color",
+              "operator": "equals",
+              "value": "red"
+            },
+            {
+              "condition_id": "attr_2",
+              "role_id": "person",
+              "kind": "attribute",
+              "attribute": "outerwear.material",
+              "operator": "not_equals",
+              "value": "leather"
+            }
+          ],
+          "match": {
+            "semantics": "strict",
+            "expr": {
+              "op": "all",
+              "args": [
+                {
+                  "op": "condition",
+                  "condition_id": "attr_1"
+                },
+                {
+                  "op": "condition",
+                  "condition_id": "attr_2"
+                }
+              ]
+            }
+          },
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes",
+              "crop"
+            ],
+            "role_id": "person"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 person의 서로 다른 추적 수를 세어 주십시오.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "count",
+        "scope": "appearances"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Count appearances of people in this live input.",
+          "action": "count",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          },
+          "aggregate": {
+            "kind": "count",
+            "of": "target",
+            "scope": "appearances"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "_make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "실시간 입력에서 person을 찾아 주십시오.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    },
+    {
+      "language": "en",
+      "kind": "screen",
+      "form": {
+        "kind": "video",
+        "target": "person",
+        "action": "track"
+      },
+      "method": "make_task",
+      "expected": {
+        "task": {
+          "spec_version": "efantas.task/v0",
+          "task_id": "app_11111111111111111111111111111111",
+          "request": "Track people in this live input.",
+          "action": "track",
+          "inputs": [
+            {
+              "input_id": "input_fixture",
+              "kind": "screen"
+            }
+          ],
+          "roles": [
+            {
+              "role_id": "target",
+              "concept": "person"
+            }
+          ],
+          "conditions": [],
+          "output": {
+            "kind": "answer",
+            "evidence": [
+              "boxes"
+            ],
+            "role_id": "target"
+          }
+        }
+      }
+    }
+  ]
+}

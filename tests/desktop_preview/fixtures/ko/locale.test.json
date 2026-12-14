@@ -1,0 +1,10 @@
+{
+  "switching_presentation_keeps_saved_role_folds_and": {
+    "draft": "검정 가죽재킷과 빨간 비니",
+    "expected": "새 분석"
+  },
+  "json_catalog_missing_translation_falls_back_to": {
+    "ko": "한국어",
+    "expected": "한국어"
+  }
+}

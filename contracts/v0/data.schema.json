@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:efantas:contracts:v0:data",
+  "title": "Efantas observation envelope v0",
+  "description": "Observations retain source coordinates, object identity and model provenance. A valid observation is not evidence that a model is accurate or that an execution completed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "run_id",
+    "items"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "efantas.data/v0"
+    },
+    "run_id": {
+      "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/detection"
+          },
+          {
+            "$ref": "#/$defs/attribute"
+          },
+          {
+            "$ref": "#/$defs/text"
+          },
+          {
+            "$ref": "#/$defs/predicate"
+          },
+          {
+            "$ref": "#/$defs/count"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "bbox": {
+      "description": "[x1, y1, x2, y2] in the original frame's pixel coordinates, never crop-relative or normalized. The semantic validator checks ordering and frame bounds.",
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "score_kind": {
+      "description": "Meaning of this model's score; scores from different models must not be averaged into an unexplained confidence.",
+      "enum": [
+        "probability",
+        "similarity",
+        "logit",
+        "heuristic"
+      ]
+    },
+    "score_rules": {
+      "dependentRequired": {
+        "score": [
+          "score_kind"
+        ],
+        "threshold": [
+          "score_kind"
+        ]
+      },
+      "if": {
+        "required": [
+          "score_kind"
+        ],
+        "properties": {
+          "score_kind": {
+            "const": "probability"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "score": {
+            "minimum": 0,
+            "maximum": 1
+          },
+          "threshold": {
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "object_ref",
+        "frame_ref",
+        "role_id",
+        "label",
+        "bbox",
+        "score",
+        "score_kind",
+        "model_ref"
+      ],
+      "properties": {
+        "kind": {
+          "const": "detection"
+        },
+        "object_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/object_ref"
+        },
+        "frame_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/frame_ref"
+        },
+        "role_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "score": {
+          "type": "number"
+        },
+        "score_kind": {
+          "$ref": "#/$defs/score_kind"
+        },
+        "model_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/model_ref"
+        },
+        "parent_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/object_ref"
+        },
+        "track_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/track_ref"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/score_rules"
+        }
+      ]
+    },
+    "attribute": {
+      "description": "One requested attribute evaluated on one object. A missing crop or occluded region yields unknown, not false. Value records the observed attribute, not an invented default.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "condition_id",
+        "object_ref",
+        "attribute",
+        "value",
+        "truth",
+        "model_ref"
+      ],
+      "properties": {
+        "kind": {
+          "const": "attribute"
+        },
+        "condition_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "object_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/object_ref"
+        },
+        "attribute": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "truth": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/truth"
+        },
+        "model_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/model_ref"
+        },
+        "score": {
+          "type": "number"
+        },
+        "score_kind": {
+          "$ref": "#/$defs/score_kind"
+        },
+        "threshold": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/score_rules"
+        },
+        {
+          "if": {
+            "properties": {
+              "truth": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason",
+              "reason_code"
+            ]
+          }
+        }
+      ]
+    },
+    "text": {
+      "description": "OCR output, before string predicate evaluation. A readable plate without a requested character is still read; the subsequent predicate returns false. Unreadable text must not be represented as an empty readable string.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "object_ref",
+        "model_ref",
+        "status",
+        "text"
+      ],
+      "properties": {
+        "kind": {
+          "const": "text"
+        },
+        "object_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/object_ref"
+        },
+        "model_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/model_ref"
+        },
+        "status": {
+          "enum": [
+            "read",
+            "unreadable"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "score": {
+          "type": "number"
+        },
+        "score_kind": {
+          "$ref": "#/$defs/score_kind"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/score_rules"
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "unreadable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason",
+              "reason_code"
+            ],
+            "properties": {
+              "text": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "condition_result": {
+      "description": "A leaf condition result for the enclosing predicate's object; the evaluator verifies the referenced condition and prohibits combining observations from different objects.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "condition_id",
+        "value"
+      ],
+      "properties": {
+        "condition_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "value": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/truth"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        }
+      },
+      "if": {
+        "properties": {
+          "value": {
+            "const": "unknown"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason",
+          "reason_code"
+        ]
+      }
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "object_ref",
+        "value",
+        "condition_results"
+      ],
+      "properties": {
+        "kind": {
+          "const": "predicate"
+        },
+        "object_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/object_ref"
+        },
+        "value": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/truth"
+        },
+        "condition_results": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition_result"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        }
+      },
+      "if": {
+        "properties": {
+          "value": {
+            "const": "unknown"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason",
+          "reason_code"
+        ]
+      }
+    },
+    "count": {
+      "description": "Count within the declared processed scope. Complete describes processing, not real-world accuracy. Frame counts bind a frame; unique_tracks and appearances bind input/run-session/track_refs. Appearances counts visible segments and is not required to equal the number of tracker IDs. For an identity-conditioned aggregate.count with same_identity=true, multiple matching fragments may count as one reference match or merged appearances; the plan and bound timeline provide that meaning. No score proves real-world identity. Runtime support is governed by capabilities and readiness.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "role_id",
+        "scope",
+        "value",
+        "complete",
+        "evidence_ids"
+      ],
+      "properties": {
+        "kind": {
+          "const": "count"
+        },
+        "role_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "scope": {
+          "enum": [
+            "frame",
+            "unique_tracks",
+            "appearances"
+          ]
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "frame_ref": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/frame_ref"
+        },
+        "input_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "session_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "track_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:efantas:contracts:v0:common#/$defs/track_ref"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "frame"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "frame_ref"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "input_id"
+              ]
+            },
+            {
+              "required": [
+                "session_id"
+              ]
+            },
+            {
+              "required": [
+                "track_refs"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "input_id",
+          "session_id",
+          "track_refs"
+        ],
+        "not": {
+          "required": [
+            "frame_ref"
+          ]
+        }
+      }
+    }
+  }
+}

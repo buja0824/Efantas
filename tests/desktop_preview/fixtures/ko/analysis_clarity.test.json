@@ -1,0 +1,19 @@
+{
+  "status": {
+    "title": "작업 상태",
+    "refresh": "작업 상태 새로고침",
+    "old_sentence": "연결된 서버에서 받은 작업 상태입니다."
+  },
+  "session": {
+    "selected": "선택됨",
+    "clip": "최근 장면을 영상으로 준비",
+    "live": "실시간 영상으로 분석 준비"
+  },
+  "local_models": {
+    "current": "현재 해석용 LLM",
+    "use": "이 모델을 해석용 LLM으로 선택",
+    "install_and_use": "설치하고 해석용 LLM으로 선택",
+    "reapply": "다시 적용할 내용 확인",
+    "old_in_use": "사용 중"
+  }
+}

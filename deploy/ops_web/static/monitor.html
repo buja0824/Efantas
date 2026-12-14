@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-ops-i18n="p5.ops.4b415052e79fb3">Efantas Ops — ② Live monitor</title>
+<link href="/static/styles.css?v=20260907h" rel="stylesheet"/>
+<script src="/static/desktop/locales/en.js"></script>
+<script src="/static/desktop/locales/ko.js"></script>
+<script src="/static/desktop/locales/catalog.js"></script>
+<script src="/static/desktop/locale.js"></script>
+<script src="/static/legacy-locale.js"></script>
+</head>
+<body>
+<header class="top">
+<div class="brand">Efantas <span>Ops</span></div>
+<nav>
+<a href="/"><!--ops-i18n:p5.ops.034999faab0545-->Home</a>
+<a href="/search"><!--ops-i18n:p5.ops.c82fdab17ea8bd-->① Search/commands</a>
+<a class="active" href="/monitor"><!--ops-i18n:p5.ops.1d23e165e2c595-->② Live monitor</a>
+<a href="/logs"><!--ops-i18n:p5.ops.6633a3890a561f-->③ Logs·Chat</a>
+<a href="/device"><!--ops-i18n:p5.ops.8317c34855d59e-->④ Device control</a>
+<a href="/offline"><!--ops-i18n:p5.ops.51290df6a9985c-->⑤ Recorded analysis</a>
+<a href="/review"><!--ops-i18n:p5.ops.7bc734e047d15f-->⑥ Review</a>
+</nav>
+<div class="meta" id="meta"><!--ops-i18n:p5.ops.1eaa373c390c0c-->Connecting…</div>
+<select aria-label="Language" id="ops-language"><option value="en">English</option><option value="ko">Korean</option></select></header>
+<main class="grid mon">
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.00ee6d4fb55f88-->Edge live view <small id="vmeta"></small></h2>
+<div class="tiles" id="tiles">
+<div class="vwrap"><img alt="Edge view" data-ops-i18n-alt="p5.ops.4e7dc1dd409deb" src="/api/monitor/stream.mjpg"/><div class="nosig"><!--ops-i18n:p5.ops.0e089f67ef122c-->No signal: bounding boxes appear here when the search runner is active (start from ① Search/commands)</div></div>
+</div>
+<h2><!--ops-i18n:p5.ops.f9c90c604284df-->Trends <small><!--ops-i18n:p5.ops.4191bc2d6616b8-->Last 10 minutes</small></h2>
+<div class="charts">
+<div><div class="clabel"><!--ops-i18n:p5.ops.d64dcabae6af04-->Pipeline FPS</div><canvas height="70" id="c-fps" width="600"></canvas></div>
+<div><div class="clabel"><!--ops-i18n:p5.ops.724de541978651-->GPU utilization %</div><canvas height="70" id="c-gpu" width="600"></canvas></div>
+<div><div class="clabel"><!--ops-i18n:p5.ops.77b270638b6fec-->Power W (VDD_IN)</div><canvas height="70" id="c-pow" width="600"></canvas></div>
+</div>
+</section>
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.9f37bd1db34142-->Device <small id="dmeta"></small></h2>
+<div class="muted" id="gauges"><!--ops-i18n:p5.ops.72e1d826e1ee04-->Waiting for device agent data…</div>
+<h2><!--ops-i18n:p5.ops.4c9c8efeee9b79-->Search status</h2>
+<div class="card muted" id="search"><!--ops-i18n:p5.ops.3639596456adfe-->Query None</div>
+</section>
+</main>
+<script src="/static/monitor.js?v=20260907h"></script>
+</body>
+</html>

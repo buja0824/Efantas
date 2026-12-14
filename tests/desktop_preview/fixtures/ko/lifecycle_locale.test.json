@@ -1,0 +1,24 @@
+{
+  "locale_changes_repaint_cached_toolbar_status_buttons": {
+    "expected": "수색 실행 중"
+  },
+  "context_routes_and_all_media_states_use": {
+    "pattern": "[가-힣]"
+  },
+  "raw_legacy_errors_reasons_and_recovery_detection": {
+    "raw": "서버 원문 <raw> lifecycle.idle",
+    "status_message": "러너 재기동 대기"
+  },
+  "capture_forwarding_copy_changes_with_locale_while": {
+    "label": "브라우저 <원문>",
+    "raw": "캡처 서버 원문 <raw>",
+    "text": " 전달 중 · 최대 7 FPS"
+  },
+  "native_presentation_keys_repaint_cached_reasons_without": {
+    "raw": "앞선 요청 원문 <보존>",
+    "pattern": "앞선 요청 결과"
+  },
+  "unkeyed_unknown_key_and_unrelated_key_native": {
+    "raw": "원문 해요? <보존> {count}"
+  }
+}

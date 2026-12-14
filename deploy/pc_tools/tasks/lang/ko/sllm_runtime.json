@@ -1,0 +1,15 @@
+{
+ "_about": "Korean texts of deploy/pc_tools/sllm_runtime.py: the default action sentences of the preparation errors (ACTIONS) — the source text SllmError carries and the server compares. The Korean sllm.action.* sentences of the language file are the same text (a test compares them). The code reads this file through langdata and never writes it.",
+ "texts": {
+  "action.binary_missing": "실행 프로그램 설치 필요 — llama-server 를 설치하거나 경로를 지정하십시오(EFANTAS_LLAMA_SERVER 또는 설정 파일의 server)",
+  "action.model_missing": "모델 선택 필요 — edge_llm 레이어를 배포하거나(POST /api/device/deploy {layer: edge_llm}) 요청 서버용 GGUF 를 지정하십시오(PUT /api/sllm/policy request_server.model_path)",
+  "action.memory_insufficient": "메모리 부족 — 다른 작업을 끝내거나 더 작은 양자화 모델을 쓰십시오",
+  "action.port_in_use": "이 런타임의 포트를 다른 프로그램이 쓰고 있습니다 — 그 프로그램을 끝내십시오(해석용 런타임이면 외부 API 를 쓸 수도 있습니다)",
+  "action.start_failed": "기동 실패 — log_tail 을 확인하십시오",
+  "action.timeout": "준비 시간 초과 — log_tail 을 확인하고 다시 시도하십시오",
+  "action.device_unreachable": "분석 기기에 연결할 수 없습니다 — SSH·전원·네트워크를 확인하십시오",
+  "action.manual_mode": "수동 모드 — 자동으로 켜지 않습니다. 준비 명령(POST /api/sllm/prepare)으로 켜십시오",
+  "action.script_outdated": "기기의 start_llm_server.sh 가 옛 버전입니다 — 러너 파일을 갱신하십시오(확인 단계 없이 기동을 시도했습니다)",
+  "action.cancelled": "취소됨"
+ }
+}

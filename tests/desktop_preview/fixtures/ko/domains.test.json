@@ -1,0 +1,17 @@
+{
+  "shared": {
+    "ko": "창고",
+    "ko_2": "운반 장비"
+  },
+  "catalog_supports_arbitrary_target_ids_without_assuming": {
+    "expected": "운반 장비",
+    "includes_text": "이 초안을 서버에 전송하지 않습니다",
+    "includes_text_2": "서버 질의의 도메인</h2><p>창고"
+  },
+  "current_domain_absence_stays_unknown_and_loader": {
+    "includes_text": "이 질의는 도메인 정보를 제공하지 않습니다"
+  },
+  "domain_prompts_remain_read_only_definitions_and": {
+    "pattern": "감지 문장: 서버 정보 없음"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "shared": {
+    "request": "사용자 요청 해요 <원문>"
+  },
+  "monitor_states_use_current_locale_without_changing": {
+    "camera": "카메라 원문 <camera>",
+    "key": "카메라 원문 <camera>",
+    "includes_text": "카메라 원문 &lt;camera&gt;",
+    "pattern": "영상 수신 중"
+  },
+  "score_zero_missing_score_target_and_replay": {
+    "target_type": "대상 원문",
+    "type": "관계 원문",
+    "subject": "주체",
+    "object": "상대",
+    "expected": "대상 원문"
+  },
+  "cached_event_fallbacks_translate_while_identical_server": {
+    "description": "발견 후보",
+    "report": "서버가 제공한 장면 메모가 없습니다.",
+    "label": "정보 없음",
+    "expected": "발견 후보",
+    "expected_2": "서버가 제공한 장면 메모가 없습니다.",
+    "expected_3": "정보 없음",
+    "pattern": "missing: Not provided.*provided: 정보 없음"
+  },
+  "report_limits_replay_omission_pending_state_and": {
+    "report_text": "보존해요 <report>",
+    "pattern": "hourly limit.*보존해요 <report>",
+    "pattern_2": "hourly limit: 0.*보존해요 <report>"
+  },
+  "negated_conditions_localize_as_presentation_and_never": {
+    "label": "모자",
+    "target": "안전모 <target>",
+    "expected": "not 안전모 <target>",
+    "expected_2": "안전모 <target>가 아님",
+    "pattern": "not 안전모 &lt;target&gt;"
+  },
+  "cached_calibration_and_cost_labels_switch_without": {
+    "raw": "보정 원문 해요 <raw>",
+    "changes_text": "옵션 원문 <change>",
+    "model": "모델 원문",
+    "key": "모델 원문",
+    "pattern": "보정 원문 해요 &lt;raw&gt;",
+    "pattern_2": "모델 원문",
+    "pattern_3": "적용할 변경안"
+  },
+  "search_option_fields_retain_values_and_locks": {
+    "pattern": "수색 고급 옵션"
+  },
+  "feedback_status_retranslation_does_not_resubmit_or": {
+    "description": "이벤트 원문",
+    "by": "작성자 해요 <by>",
+    "reason": "서버 사유 해요 <reason>",
+    "at": "원문시각",
+    "pattern": "서버 사유 해요 &lt;reason&gt;",
+    "expected": "사용자",
+    "pattern_2": "알람 판정을 저장하고 있습니다",
+    "expected_2": "작성자 해요 <by>"
+  }
+}

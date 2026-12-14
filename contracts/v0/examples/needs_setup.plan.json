@@ -1,0 +1,169 @@
+{
+  "spec_version": "efantas.plan/v0",
+  "plan_id": "plan_needs_setup",
+  "plan_revision": 1,
+  "task_id": "task_people",
+  "task_sha256": "330ddefabeac215c487c0f21bd7b9e67c396ce49c021411ea716b71748e2d13f",
+  "inputs": [
+    {
+      "input_id": "input_people",
+      "kind": "image",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "src",
+      "block": "source.image",
+      "block_version": "0.1.0",
+      "params": {
+        "input_id": "input_people"
+      }
+    },
+    {
+      "node_id": "det",
+      "block": "detect",
+      "block_version": "0.1.0",
+      "params": {
+        "role_id": "person",
+        "classes": [
+          "person"
+        ],
+        "score_min": 0.5
+      },
+      "model": {
+        "card_id": "fixture:person-detector",
+        "revision": "fixture-r1",
+        "runtime": "fixture",
+        "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      }
+    },
+    {
+      "node_id": "dedup",
+      "block": "objects.deduplicate",
+      "block_version": "0.1.0",
+      "params": {
+        "iou_threshold": 0.5
+      }
+    },
+    {
+      "node_id": "cnt",
+      "block": "aggregate.count",
+      "block_version": "0.1.0",
+      "params": {
+        "role_id": "person",
+        "scope": "frame"
+      }
+    },
+    {
+      "node_id": "out",
+      "block": "output.answer",
+      "block_version": "0.1.0",
+      "params": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "node_id": "src",
+        "port": "frame"
+      },
+      "to": {
+        "node_id": "det",
+        "port": "frame"
+      }
+    },
+    {
+      "from": {
+        "node_id": "det",
+        "port": "objects"
+      },
+      "to": {
+        "node_id": "dedup",
+        "port": "objects"
+      }
+    },
+    {
+      "from": {
+        "node_id": "dedup",
+        "port": "objects"
+      },
+      "to": {
+        "node_id": "cnt",
+        "port": "objects"
+      }
+    },
+    {
+      "from": {
+        "node_id": "cnt",
+        "port": "count"
+      },
+      "to": {
+        "node_id": "out",
+        "port": "count"
+      }
+    },
+    {
+      "from": {
+        "node_id": "dedup",
+        "port": "objects"
+      },
+      "to": {
+        "node_id": "out",
+        "port": "objects"
+      }
+    },
+    {
+      "from": {
+        "node_id": "src",
+        "port": "frame"
+      },
+      "to": {
+        "node_id": "out",
+        "port": "frame"
+      }
+    },
+    {
+      "from": {
+        "node_id": "src",
+        "port": "frame"
+      },
+      "to": {
+        "node_id": "cnt",
+        "port": "frame"
+      }
+    }
+  ],
+  "device": {
+    "device_id": "fixture-device",
+    "execution": "local"
+  },
+  "readiness": {
+    "state": "needs_setup",
+    "reasons": [
+      {
+        "code": "model_artifact_missing",
+        "message": "Preparation is required because the selected model executable is missing.",
+        "node_id": "det",
+        "required_capability": "detect"
+      }
+    ],
+    "alternatives": [
+      "Select another registered detector or prepare the model."
+    ]
+  },
+  "quality": {
+    "confirmed": false,
+    "basis": "none",
+    "scope": "Synthetic contract example; not a result from model execution or accuracy measurement."
+  },
+  "licenses": [
+    {
+      "card_id": "fixture:person-detector",
+      "license": "unknown",
+      "commercial_use": "unknown",
+      "obligations": [],
+      "evidence": []
+    }
+  ]
+}

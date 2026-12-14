@@ -1,0 +1,16 @@
+{
+  "first_unmet_prerequisite_wins_and_optional_model": {
+    "pattern": "선택 사항"
+  },
+  "blocked_actions_name_the_missing_prerequisite_and": {
+    "pattern": "기기 연결",
+    "pattern_2": "영상을 선택",
+    "pattern_3": "입력하지 않았",
+    "pattern_4": "요청 해석 확인",
+    "pattern_5": "블록 구성 확인"
+  },
+  "pending_commands_cannot_be_retried_and_viewing": {
+    "pattern": "결과를 먼저 확인",
+    "pattern_2": "아직 끝나지"
+  }
+}

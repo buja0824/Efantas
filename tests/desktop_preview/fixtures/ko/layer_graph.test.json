@@ -1,0 +1,11 @@
+{
+  "active_runner_and_matching_run_are_not": {
+    "pattern": "모델 로드 여부 미확인"
+  },
+  "developer_researcher_and_guided_modes_expose_different": {
+    "pattern": "모델 연결 파라미터",
+    "pattern_2": "비교할 파라미터",
+    "pattern_3": "입출력 명세",
+    "pattern_4": "장치 sLLM 문장은 상위 보고의 입력에 포함되지 않습니다"
+  }
+}

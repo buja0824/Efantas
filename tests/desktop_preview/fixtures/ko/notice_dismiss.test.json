@@ -1,0 +1,17 @@
+{
+  "a_blocked_control_notice_closes_when_the": {
+    "message": "해석을 먼저 확인해 주십시오."
+  },
+  "after_a_re_render_the_notice_follows": {
+    "message": "요청을 입력해 주세요."
+  },
+  "an_invalid_field_notice_closes_once_the": {
+    "message": "'요청' 항목을 입력해 주십시오."
+  },
+  "plain_status_notices_are_not_closed_by": {
+    "message": "서버로 파일을 보내고 있습니다."
+  },
+  "moving_to_another_screen_closes_the_notice": {
+    "message": "계획을 먼저 확인해 주십시오."
+  }
+}

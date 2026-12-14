@@ -1,0 +1,78 @@
+.connection-card { max-width: 980px; }
+.connection-wording { border:0; display:flex; flex-wrap:wrap; gap:12px; font-size:12px; }
+.connection-wording legend { color:var(--muted); margin-bottom:6px; }
+.connection-wording input { width:16px; height:16px; min-height:0; margin:0; padding:0; box-shadow:none; }
+.connection-wording label { white-space:nowrap; display:flex; align-items:center; gap:5px; }
+.connection-topology { margin:24px 0; }
+.connection-node { display:flex; gap:14px; align-items:center; border:1px solid var(--line,#dce4e5); border-radius:10px; padding:16px; }
+.connection-node>span { display:grid; place-items:center; flex:0 0 32px; height:32px; border-radius:50%; color:#087a80; background:#e3f3f2; font-weight:700; }
+.connection-node h3 { margin:0 0 4px; font-size:15px; }
+.connection-node p { margin:0; color:var(--muted); overflow-wrap:anywhere; }
+.connection-hop { padding:8px 0 8px 31px; color:var(--muted); font-size:12px; }
+.connection-examples { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; }
+.connection-examples h3 { font-size:14px; }
+.connection-examples p { font-size:13px; line-height:1.7; color:var(--muted); }
+
+.welcome-actions { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.welcome-progress { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; padding:4px 10px; font-size:13px; }
+.welcome-progress strong { white-space:nowrap; }
+.welcome-progress span { color:var(--muted); }
+
+/* Connection choices reflow within the available pane, including English labels. */
+#main .setup-panel { container-type:inline-size; }
+.setup-section-title > div { min-width:0; }
+.setup-panel > p,.setup-prepare > p { margin-block:10px; max-width:76ch; }
+#main .setup-choice { min-width:0; padding:18px; gap:8px; }
+.setup-choice strong,.setup-choice span { overflow-wrap:anywhere; }
+.setup-choice svg,.setup-source-tab svg { flex-shrink:0; }
+.setup-status:has(> span:empty):not(:has(.setup-spinner)) { display:none; }
+#main .setup-device { min-width:0; flex-wrap:wrap; gap:8px 16px; }
+.setup-device > :first-child { flex:1 1 220px; min-width:0; }
+#main .setup-device > span:last-child { flex:0 1 auto; max-width:100%; white-space:normal; line-height:1.6; }
+.setup-device strong,.setup-device small,.setup-selected strong { min-width:0; overflow-wrap:anywhere; word-break:normal; }
+.setup-source-tab { max-width:100%; min-width:0; text-align:left; }
+.setup-panel .button,.setup-advanced .button { max-width:100%; white-space:normal; text-align:center; }
+#main .setup-selected { gap:12px; padding:16px; }
+.setup-selected strong { flex:1 1 260px; }
+#main .setup-address label,#main .setup-lan-user { min-width:0; line-height:1.65; }
+.setup-address input,.setup-lan-user input { min-width:0; max-width:100%; }
+.setup-lan-device strong,.setup-lan-device small { overflow-wrap:anywhere; word-break:normal; }
+.setup-lan-device small { display:block; margin-top:10px; }
+.setup-lan-device .button { margin-top:6px; }
+.setup-advanced { margin-top:18px; }
+.setup-advanced summary { padding-block:4px; line-height:1.7; }
+#main .setup-advanced p { margin-block:12px; max-width:76ch; }
+.setup-advanced code { white-space:normal; }
+.connection-node > div { min-width:0; }
+.connection-examples { grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); }
+.connection-wording label { white-space:normal; line-height:1.7; }
+/* Two choices side by side only where each keeps a readable line; narrower panels list them as full-width rows. */
+@container (max-width:720px) { #main .setup-choices { grid-template-columns:1fr; } }
+@container (max-width:520px) {
+  #main .setup-device { align-items:flex-start; }
+  .setup-device > span:last-child { margin-left:auto; }
+  #main .setup-source-tab { padding:10px 12px; }
+}
+/* Simple setup uses the desktop theme and stays inside the current workspace. */
+.setup-panel{padding:24px;margin-bottom:18px}.setup-section-title{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}.setup-section-title h2{margin:0 0 8px}.setup-section-title p{margin:0;color:var(--muted,#667781)}.setup-number{display:grid;place-items:center;background:#d9efeb;color:#155e52;width:34px;height:34px;border-radius:11px;flex:0 0 34px;font-weight:700}.setup-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px}.setup-choice{display:flex;flex-direction:column;text-align:left;gap:10px;padding:22px;border:2px solid #d7e2e4;border-radius:16px;background:var(--panel,#fff);color:inherit;cursor:pointer;font:inherit}.setup-choice strong{font-size:18px}.setup-choice span{font-size:14px;line-height:1.6;color:var(--muted,#526570)}.setup-choice svg{width:36px;height:36px;color:#247768}.setup-choice.selected,.setup-choice:hover{border-color:#297f71;background:#eef8f4}.setup-choice:focus-visible,.setup-device:focus-visible,.setup-source-tab:focus-visible{outline:3px solid #e39b40;outline-offset:3px}.setup-status{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0;line-height:1.6}.setup-spinner{width:18px;height:18px;border:2px solid #d0e3df;border-top-color:#227967;border-radius:50%;animation:setup-spin 1s linear infinite;flex-shrink:0}@keyframes setup-spin{to{transform:rotate(360deg)}}.setup-devices{display:grid;gap:10px;margin-bottom:14px}.setup-device{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #d7e2e4;border-radius:12px;background:var(--panel,#fff);color:inherit;padding:16px;text-align:left;font:inherit;cursor:pointer;overflow-wrap:anywhere}.setup-device small{display:block;margin-top:6px;color:var(--muted,#63767e)}.setup-device>span:last-child{white-space:nowrap;color:#247768}.setup-device:disabled,.setup-choice:disabled{opacity:.6;cursor:wait}.setup-steps{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}.setup-steps span{border-radius:30px;padding:8px 14px;background:#eff3f5;color:#60737d}.setup-steps .active{background:#186a5d;color:white}.setup-steps .done{background:#d9efeb;color:#155e52}.setup-source-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.setup-source-tab{display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid #d7e2e4;border-radius:12px;background:var(--panel,#fff);font:inherit;cursor:pointer;color:inherit}.setup-source-tab svg{width:22px;height:22px}.setup-source-tab.selected{background:#e5f4ef;border-color:#297f71;color:#155e52}.setup-pending{opacity:.65}.setup-selected{border-radius:12px;background:#edf8f2;margin-top:20px;padding:18px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}.setup-advanced{padding:18px}.setup-advanced summary{font-weight:600;cursor:pointer}.setup-advanced p{line-height:1.6;overflow-wrap:anywhere}.setup-prepare{border-radius:12px;padding:16px;background:#f3f6f7;margin-bottom:16px}.setup-address{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin:16px 0}.setup-address label{display:flex;flex-direction:column;gap:8px}.setup-address input{width:100%;box-sizing:border-box}.setup-panel progress{width:100%;height:10px;accent-color:#247768}@media(prefers-reduced-motion:reduce){.setup-spinner{animation:none}}
+
+.setup-connected{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.setup-connected .setup-section-title{margin-bottom:0}
+
+.setup-lan {margin-top:24px; padding-top:20px; border-top:1px solid var(--border,#dde3ec)}
+.setup-lan p {line-height:1.65; margin:10px 0; overflow-wrap:anywhere}
+.setup-lan-user {display:grid; gap:8px; max-width:360px; margin:16px 0}
+.setup-lan-device {border:1px solid var(--border,#dde3ec); border-radius:12px; padding:16px; min-width:0}
+.setup-lan-device>div {display:flex; flex-wrap:wrap; align-items:center; gap:12px}
+.replayed-event {margin:8px 0; background:#fff2cf; color:#714a05; white-space:normal; line-height:1.6}
+/* The camera list and its refresh button share one row. */
+.source-camera-row {display:flex; align-items:flex-start; gap:8px; margin:10px 0 14px}
+.source-camera-row>.source-camera-dropdown {flex:1 1 auto; min-width:0; margin:0}
+.source-icon-button {flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:46px; min-height:46px; padding:0}
+.source-icon-button svg {width:18px; height:18px}
+
+/* The first-run card uses the same breathing room as connected setup cards. */
+#main .welcome-start{padding:20px 24px;margin-block:18px}
+#main .welcome-start>h2{margin:0 0 10px;line-height:1.6}
+#main .welcome-start>p{margin:0 0 18px;line-height:1.75}
+#main .welcome-start>.settings-note{margin:16px 0 0}
+@container (max-width:520px){#main .welcome-start{padding:18px}}

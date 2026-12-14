@@ -1,0 +1,12 @@
+{
+  "shared": {
+    "set_draft_text": "사진에서 사람 수를 알려줘",
+    "set_draft_text_2": "사용자 원문",
+    "includes_text": "9명으로 집계했습니다"
+  },
+  "historical_untranslated_summary_is_kept_and_escaped": {
+    "summary": "이전 기록 <script>원문</script>",
+    "includes_text": "이전 기록 &lt;script&gt;원문&lt;/script&gt;",
+    "includes_text_2": "<script>원문</script>"
+  }
+}

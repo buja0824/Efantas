@@ -1,0 +1,48 @@
+{
+  "domain": "license_plate",
+  "version": "1",
+  "display_name": {
+    "en": "License plate"
+  },
+  "description": "Reports when a license plate is visible at a parking entrance, an access gate or in front of a dashcam. The first pack with an 'object' target unrelated to the person and vehicle vocabulary — it runs with the detector swapped for an HF license plate model. There is no plate reading (OCR): the report is 'a plate was seen + a thumbnail'.",
+  "targets": {
+    "plate": {
+      "kind": "object",
+      "display_name": {
+        "en": "License plate"
+      },
+      "detector_classes": [
+        "license_plate",
+        "License_Plate",
+        "plate",
+        "n_p",
+        "p_p"
+      ],
+      "prompts": [
+        "a license plate",
+        "a vehicle registration plate"
+      ],
+      "regions": {
+        "full": 1.0
+      },
+      "groups": {},
+      "min_h": 20,
+      "note": "min_h: the minimum height for a verdict (px; the person default of 80 does not suit plates). min_conf: the lower bound of detection confidence for this target — for the v1 model (Garon16) it is set after looking at the score distribution on real footage (2026-09-16 starting value 0.5; the earlier 0.7 was measured on the faulty v2 model and is void). n_p · p_p in detector_classes are the class names of Garon16's Russian license plate RT-DETR (v1). prompts: the English sentences the open-vocabulary base detector (OWLv2) uses — for detecting from sentences alone without a fine-tuned model. Without them they are derived from the English name · detector_classes, but 'plate' would resolve to 'a plate' (a dish), so they are stated",
+      "min_conf": 0.5,
+      "aliases": [
+        "plate",
+        "license plate"
+      ]
+    }
+  },
+  "relations": {},
+  "aux_groups": {},
+  "report": {
+    "scene": "Parking entrance camera",
+    "report_style": "When you find a vehicle whose license plate is visible, briefly report where and when. Do not try to read the number — this setup only detects that a plate is there."
+  },
+  "requests": [
+    "Find the license plates of incoming cars",
+    "Tell me when a license plate is visible"
+  ]
+}

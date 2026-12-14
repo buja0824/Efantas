@@ -1,0 +1,283 @@
+{
+  "source_commit": "0fccc13a4194c4ebde41183f5b73219237a96a6f",
+  "outputs": {
+    "document:{": {
+      "ok": false,
+      "error": {
+        "code": "invalid_json",
+        "message": "JSON 형식을 확인해 주세요.",
+        "details": [
+          {
+            "path": "줄 1, 열 2",
+            "message": "Expecting property name enclosed in double quotes"
+          }
+        ]
+      }
+    },
+    "document:[]": {
+      "ok": false,
+      "error": {
+        "code": "invalid_document",
+        "message": "최상위 항목은 JSON 객체여야 합니다.",
+        "details": []
+      }
+    },
+    "document:{\"a\":1,\"a\":2}": {
+      "ok": false,
+      "error": {
+        "code": "invalid_json",
+        "message": "같은 이름의 항목이 중복되어 있습니다.",
+        "details": []
+      }
+    },
+    "document:{\"value\":NaN}": {
+      "ok": false,
+      "error": {
+        "code": "invalid_json",
+        "message": "NaN과 Infinity는 JSON 값으로 사용할 수 없습니다.",
+        "details": []
+      }
+    },
+    "document:{\"spec_version\":\"unknown\"}": {
+      "ok": false,
+      "error": {
+        "code": "unsupported_version",
+        "message": "지원하는 공통 작업 v0 문서인지 spec_version을 확인해 주세요.",
+        "details": [
+          {
+            "path": "$[\"spec_version\"]",
+            "message": "task, plan, run, block, data, evidence의 v0 형식을 지원합니다."
+          }
+        ]
+      }
+    },
+    "stop_generation": "서버가 수색 세대를 제공하지 않습니다. 서버를 업데이트해 주세요.",
+    "stop_missing": "정지할 수색을 확인하지 못했습니다. 현재 상태를 다시 조회해 주세요.",
+    "search_options": "수색 고급 옵션을 확인해 주세요.",
+    "search_calibration": "보정 방식을 확인해 주세요.",
+    "search_range": "수색 고급 옵션의 범위를 확인해 주세요: report_max_per_hour",
+    "search_context": "이전 요청의 확정 조건이 없습니다. 새 수색에서 조건을 확인해 주세요.",
+    "confirm_id": "확인 결과의 식별자를 확인할 수 없습니다.",
+    "confirm_blur": "그림의 얼굴 흐림 상태를 확인할 수 없습니다.",
+    "confirm_note": "얼굴 흐림 안내의 형식을 확인할 수 없습니다.",
+    "identity_id": "항목 번호를 다시 확인해 주세요.",
+    "identity_blur": "얼굴 흐림 설정 상태를 확인할 수 없습니다.",
+    "model_concept": "찾을 대상 이름을 영어로 입력해 주세요.",
+    "collection_empty": "찾을 사람의 이름이나 검색어를 2~80자로 입력해 주세요.",
+    "prompt_empty": "찾고 싶은 대상을 한 문장으로 입력해 주세요 (최대 6,000자).",
+    "prompt_no_domain": "등록된 작업 분야가 없습니다. 도메인 정의를 먼저 등록해 주세요.",
+    "slot_labels": {
+      "edge_llm": "엣지 보고 sLLM",
+      "detector": "기본 감지 단계",
+      "detector2": "추가 감지 단계",
+      "matcher": "주 속성 매칭 단계",
+      "verifier": "조건부 속성 재검증 단계",
+      "owl_verifier": "조건부 개방 어휘 재검증 단계"
+    },
+    "review_plan": {
+      "request": "잎을 찾아줘",
+      "selection": {
+        "domain": "garden",
+        "version": "1",
+        "targets": [
+          "leaf"
+        ],
+        "label": "잎",
+        "context": "정원"
+      },
+      "source": "fixture=0",
+      "models": [
+        {
+          "role": "대상 감지",
+          "card": "new",
+          "mode": "deploy",
+          "reason": "등록된 배포 가능 모델 중 대상 지원·호환 정보로 선택했습니다. 정확도 순위는 아닙니다.",
+          "limits": []
+        }
+      ],
+      "steps": [
+        {
+          "action": "deploy",
+          "layer": "detector",
+          "name": "detector",
+          "card": "new",
+          "card_source": {
+            "card_id": "new",
+            "source": "hf",
+            "family": "rtdetr",
+            "adapter": "rtdetr",
+            "tier": "production",
+            "compat_ok": true,
+            "targets": {
+              "leaf": [
+                "leaf"
+              ]
+            }
+          },
+          "title": "대상 감지 모델 배포"
+        },
+        {
+          "action": "start_search",
+          "title": "요청 해석, 질의 전송, 수색 시작"
+        }
+      ],
+      "domain_source": {
+        "domain": "garden",
+        "version": "1",
+        "display_name": {
+          "ko": "정원"
+        },
+        "targets": {
+          "leaf": {
+            "display_name": {
+              "ko": "잎"
+            },
+            "detector_classes": [
+              "leaf"
+            ],
+            "groups": []
+          }
+        }
+      },
+      "revision": "fixture_revision",
+      "generation": 2,
+      "options": {
+        "max_persons": null,
+        "conf_a": null,
+        "min_person_h": null,
+        "max_fps": null,
+        "idle_fps": null
+      },
+      "replace_running": false
+    },
+    "graph_plan": {
+      "request": "잎을 찾아줘",
+      "selection": {
+        "domain": "garden",
+        "version": "1",
+        "targets": [
+          "leaf"
+        ],
+        "label": "잎",
+        "context": "정원"
+      },
+      "source": "fixture=0",
+      "models": [
+        {
+          "role": "기본 감지 단계",
+          "card": "new",
+          "mode": "deploy",
+          "reason": "등록된 역할·모델과 현재 장치 구성을 대조했습니다."
+        }
+      ],
+      "steps": [
+        {
+          "action": "deploy",
+          "layer": "detector",
+          "name": "detector",
+          "card": "new",
+          "card_source": {
+            "card_id": "new",
+            "source": "hf",
+            "family": "rtdetr",
+            "adapter": "rtdetr",
+            "tier": "production",
+            "compat_ok": true,
+            "targets": {
+              "leaf": [
+                "leaf"
+              ]
+            }
+          },
+          "title": "기본 감지 단계 모델 준비·배포"
+        },
+        {
+          "action": "start_search",
+          "title": "승인한 요청으로 수색 시작"
+        }
+      ],
+      "domain_source": {
+        "domain": "garden",
+        "version": "1",
+        "display_name": {
+          "ko": "정원"
+        },
+        "targets": {
+          "leaf": {
+            "display_name": {
+              "ko": "잎"
+            },
+            "detector_classes": [
+              "leaf"
+            ],
+            "groups": []
+          }
+        }
+      },
+      "revision": "fixture_revision",
+      "generation": 2,
+      "options": {
+        "max_persons": null,
+        "conf_a": null,
+        "min_person_h": null,
+        "max_fps": null,
+        "idle_fps": null
+      },
+      "replace_running": false,
+      "composition": [
+        {
+          "name": "detector",
+          "card": "new",
+          "enabled": true
+        }
+      ],
+      "graph": {
+        "current": [
+          {
+            "name": "detector",
+            "card": "old",
+            "enabled": true
+          }
+        ],
+        "nodes": [
+          {
+            "name": "detector",
+            "card": "new",
+            "enabled": true,
+            "slot": "detector",
+            "label": "기본 감지 단계",
+            "kind": "detect",
+            "editable": true,
+            "required": true,
+            "toggleable": true,
+            "when": "always",
+            "parameters": {}
+          }
+        ],
+        "palette": [
+          {
+            "slot": "detector",
+            "name": "detector",
+            "label": "기본 감지 단계",
+            "cards": [
+              "new"
+            ]
+          }
+        ],
+        "revision": "fixture_revision",
+        "rules": [],
+        "note": "블록 위치는 자유롭게 배치합니다. 연결은 현재 서버가 지원하는 역할에 따라 구성되며 임의 실행 순서·분기는 지원 준비 중입니다."
+      }
+    },
+    "stop_unknown": {
+      "outcome": "unknown",
+      "unresolved": true,
+      "message": "정지 결과 미확인 · 정지를 다시 보내지 않고 처리 기록을 조회합니다."
+    },
+    "stop_progress": {
+      "outcome": "stopping",
+      "unresolved": true,
+      "message": "서버가 정지를 처리 중입니다. 결과를 조회합니다."
+    }
+  }
+}

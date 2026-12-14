@@ -1,0 +1,4 @@
+{
+ "_about": "Chinese wording of copyleft licenses that the license reader (tasks/model_library.py, stamp_tag) looks for — regular-expression alternatives; the code joins the languages with '|' in the order en · ko · ja · zh. The Simplified form first, then the same words in Traditional characters: 公共许可 · 公共許可 is 'public license', as in GNU通用公共许可证 (the GNU General Public License).",
+ "copyleft_words": ["公共许可", "公共許可"]
+}

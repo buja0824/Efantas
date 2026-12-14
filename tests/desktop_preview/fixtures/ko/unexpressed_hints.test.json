@@ -1,0 +1,39 @@
+{
+  "shared": {
+    "request": "17이 들어간 번호판의 차량",
+    "concept": "번호판",
+    "unexpressed_text": "17이 들어간",
+    "message": "원문 경고를 그대로 유지합니다."
+  },
+  "validated_hint_compares_the_original_request_with": {
+    "pattern": "조건 반영 여부를 확인하세요",
+    "pattern_2": "17이 들어간",
+    "pattern_3": "번호판",
+    "pattern_4": "원문 경고를 그대로 유지합니다",
+    "pattern_5": "반영하지 않은 요청",
+    "pattern_6": "이 부분은 분석에 반영하지 않습니다"
+  },
+  "every_unknown_stale_or_mismatched_binding_falls": {
+    "pattern": "17이 들어간"
+  },
+  "all_only_positive_branches_stay_eligible_beside": {
+    "text_0": "<script>17이 들어간</script>"
+  },
+  "null_hint_positions_do_not_shift_a": {
+    "text": "조건으로 옮기지 못한 부분",
+    "text_2": "17이 들어간",
+    "expected": "17이 들어간"
+  },
+  "same_task_polling_preserves_raw_warnings_but": {
+    "unexpressed_text": "새 원문 부분",
+    "unexpressed_text_2": "17이 들어간",
+    "pattern": "17이 들어간",
+    "pattern_2": "새 원문 부분"
+  },
+  "hint_target_literal_value_and_original_request": {
+    "original": "원문 — A–B <img src=x onerror=alert(1)>",
+    "concept": "번호판 — A–B <b>",
+    "pattern": "<span data-preserve-text>원문 — A–B &lt;img",
+    "pattern_2": "<dd data-preserve-text>번호판 — A–B &lt;b&gt;<\\/dd>"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "shared": {
+    "draft": "사용자 요청 원문",
+    "ko": "모델 준비",
+    "ko_2": "한국어만 제공",
+    "ko_3": "안녕하세요 {name} {remaining}"
+  },
+  "t_for_reads_another_installed_language_without": {
+    "expected": "모델 준비"
+  },
+  "t_for_uses_the_installed_language_then": {
+    "expected": "한국어만 제공"
+  },
+  "search_terms_includes_installed_language_labels_and": {
+    "text": "모델 준비"
+  },
+  "english_remains_available_to_search_even_when": {
+    "text": "모델 준비"
+  },
+  "actual_feature_titles_remain_searchable_in_korean": {
+    "includes_text": "새 분석"
+  },
+  "language_selection_is_the_first_settings_card": {
+    "pattern": "<h2 id=\"app-language-heading\">앱 언어<\\/h2>",
+    "pattern_2": "<option value=\"ko\" selected>한국어<\\/option>"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "three_equal_identifiers_preserve_separate_receipt_times": {
+    "text": "장치 구성 조회 시각",
+    "text_2": "시작 시각",
+    "text_3": "시작 기록 세대</dt><dd>0",
+    "text_4": "꺼짐",
+    "pattern": "적용 완료"
+  },
+  "in_sync_true_never_hides_an_older": {
+    "pattern": "실행 시작 기록에 차이가",
+    "pattern_2": "현재 실행 상태를 확인할 수 없습니다"
+  },
+  "missing_device_data_is_unknown_and_transfer": {
+    "pattern": "기록이 부족합니다",
+    "pattern_2": "재시작만으로 요청한 구성이 전달되지는 않습니다",
+    "pattern_3": "실행이 중지된 상태입니다"
+  },
+  "legacy_unknown_states_and_contradictory_fields_never": {
+    "pattern": "장치가 보낸 상태: paused_by_device",
+    "pattern_2": "항목이 서로 맞지 않습니다"
+  },
+  "stale_snapshots_suppress_live_status_even_when": {
+    "pattern": "마지막 정상 수신",
+    "pattern_2": "과거 수신 기록",
+    "pattern_3": "러너 실행도 관측되었습니다",
+    "pattern_4": "현재 적용 상태를 다시 확인"
+  },
+  "restore_preview_distinguishes_replacement_removed_stage_and": {
+    "pattern": "실행 가능 여부는 아직 확인되지 않았습니다",
+    "pattern_2": "현재 구성에 없는 단계",
+    "pattern_3": "현재 설정 정보 없음"
+  },
+  "optional_history_errors_preserve_comparisons_real_empty": {
+    "pattern": "복귀 후보의 응답 형식",
+    "pattern_2": "복귀 후보를 제공하지 않습니다"
+  },
+  "configuration_payload_alone_cannot_certify_a_failed": {
+    "pattern": "장치 구성 조회를 확인하지 못했습니다",
+    "pattern_2": "러너 실행도 관측되었습니다"
+  },
+  "device_query_success_and_attempt_timestamps_remain": {
+    "text": "장치 조회 시도",
+    "text_2": "장치 조회 성공"
+  },
+  "prospective_changes_preserve_false_null_settings_order": {
+    "text": "저장 전 예상 변경",
+    "text_2": "활성 설정",
+    "text_3": "실행 조건",
+    "text_4": "체인 순서"
+  },
+  "legacy_failed_and_malformed_preview_remain_viewable": {
+    "pattern": "계산하지 못했습니다"
+  },
+  "explicit_empty_changes_mean_no_changed_settings": {
+    "pattern": "변경되는 레이어 설정과 체인 순서가 없습니다"
+  }
+}

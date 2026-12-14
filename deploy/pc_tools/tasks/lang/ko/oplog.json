@@ -1,0 +1,10 @@
+{
+ "_about": "Korean words of deploy/pc_tools/oplog.py's summary lines — the log context the operation-log chat gives the LLM. The code reads this file through langdata and never writes it.",
+ "texts": {
+  "event line: tag": "[이벤트 ",
+  "event line: attributes": " 속성: ",
+  "event line: report": " | 보고: ",
+  "edge line: tag": "[엣지 ",
+  "chat line: tag": "[채팅 "
+ }
+}

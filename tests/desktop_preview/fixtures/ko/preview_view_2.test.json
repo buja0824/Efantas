@@ -1,0 +1,14 @@
+{
+  "shared": {
+    "raw": "원문 — 그대로\n<script>window.fixtureInjected=true</script> & detail / fixture <model>",
+    "request": "Unsent request / 미전송 요청",
+    "message": "App fallback / 앱 기본 안내",
+    "pattern": "<p\\b[^>]*data-preserve-text[^>]*>원문 — 그대로\\n&lt;script&gt;"
+  },
+  "llm_profile_guidance_is_shared_across_purposes": {
+    "pattern": "해석용|interpretation(?:-only| profile| LLM)|query_compile"
+  },
+  "fresh_search_native_failure_preserves_an_edited": {
+    "request": "Edited unsent request / 수정한 요청"
+  }
+}

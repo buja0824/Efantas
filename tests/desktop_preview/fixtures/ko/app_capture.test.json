@@ -1,0 +1,11 @@
+{
+  "source_labels_are_escaped_local_preview_clearly": {
+    "pattern": "전송 전 로컬 미리보기",
+    "pattern_2": "확인된 프레임: 4장"
+  },
+  "unsupported_server_still_allows_a_local_preview": {
+    "pattern": "고급 설정",
+    "pattern_2": "아직|전송 없이",
+    "pattern_3": "선택한 장면 보내기"
+  }
+}

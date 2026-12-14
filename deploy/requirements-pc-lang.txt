@@ -1,0 +1,17 @@
+# Analyzers for the modifier check of requests — English · Chinese · Russian · Japanese (deploy/pc_tools/tasks/morph_ud.py, 2026-10-12)
+# install_pc.sh installs them after requirements-pc.txt. **The server runs without them** — a request in a language that is not installed only skips the "check that names missing modifiers".
+# Installed size about 640MB (measured: spaCy and its dependencies about 185MB · English 15 · Chinese 95 · Russian 47 · Japanese 300MB — of which the Sudachi dictionary is 218MB). The download is about half of that.
+# Licenses: the packages and models are all **labeled** MIT · BSD · Apache-2.0 (docs/morph_analyzers_2026-10-12.md). Models labeled GPL · LGPL-LR · non-commercial (Spanish · French · Arabic) are not included.
+# The label and the training data are separate questions: ja_ginza is labeled MIT, but its own metadata lists UD_Japanese-BCCWJ (CC BY-NC-SA) and paid data as training data (released under MIT by a project that includes the owner of that data).
+# The English · Chinese models were trained on OntoNotes 5, the Russian model on data labeled automatically by another model (Nerus). This is not a legal opinion — section 5 of the document.
+# Size when loaded: spaCy about 100MB + models (English 20 · Russian 160 · Japanese 310 · Chinese 330MB). The server keeps at most two analyzers loaded (morph_ud.KEEP).
+# spaCy's language models are **not installed by name** — PyPI may hold another package with the same name. They are pinned by release URL and SHA-256.
+spacy==3.8.16
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
+zh_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/zh_core_web_sm-3.8.0/zh_core_web_sm-3.8.0-py3-none-any.whl#sha256=7de3bd267176b9b2a8defb6997c1cd296da16c57b5e712f72ea44a51755421c8
+spacy-pkuseg==1.0.1                     # Chinese word segmentation (MIT) — used by zh_core_web_sm
+opencc-python-reimplemented==0.1.7      # Traditional → Simplified Chinese (Apache-2.0). Without it Traditional text is analyzed as it is (lower accuracy)
+ginza==5.3.0                            # Japanese (MIT). spaCy's default Japanese models (ja_core_news_*) are CC BY-SA, so they are not used
+ja-ginza==5.3.0
+sudachipy==0.6.11                       # GiNZA requires a version below 0.7 (Apache-2.0)
+sudachidict-core==20260723              # Apache-2.0

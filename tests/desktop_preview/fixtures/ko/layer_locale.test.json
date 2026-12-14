@@ -1,0 +1,26 @@
+{
+  "cached_run_and_stored_graphs_translate_all": {
+    "pattern": "비교할 파라미터",
+    "pattern_2": "[가-힣]|—"
+  },
+  "raw_server_explanations_model_identifiers_custom_conditions": {
+    "raw": "서버 원문 <script>&",
+    "model": "모델 식별자 없음",
+    "when": "항상",
+    "reason": "모델 로드 실패",
+    "pattern": "서버 원문 &lt;script&gt;&amp;",
+    "pattern_2": ">모델 식별자 없음<",
+    "pattern_3": ">항상<",
+    "pattern_4": ">모델 로드 실패<"
+  },
+  "only_absent_model_and_condition_values_use": {
+    "pattern": "모델 로드 여부 미확인"
+  },
+  "host_repaint_after_a_locale_change_preserves": {
+    "pattern": "비교할 파라미터"
+  },
+  "stored_adapter_blockers_and_disabled_settings_retain": {
+    "raw": "지원 불가 <adapter>&",
+    "pattern": "지원 불가 &lt;adapter&gt;&amp;"
+  }
+}

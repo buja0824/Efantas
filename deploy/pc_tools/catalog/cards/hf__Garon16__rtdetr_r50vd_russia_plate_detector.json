@@ -1,0 +1,50 @@
+{
+  "card_id": "hf:Garon16/rtdetr_r50vd_russia_plate_detector",
+  "source": "hf",
+  "name": "Garon16/rtdetr_r50vd_russia_plate_detector",
+  "hf_id": "Garon16/rtdetr_r50vd_russia_plate_detector",
+  "family": "rtdetr",
+  "task": "object-detection",
+  "license": "apache-2.0",
+  "license_tier": "production",
+  "export_supported": true,
+  "known_issue": null,
+  "classes": [
+    "car-plates-and-these-types",
+    "n_p",
+    "p_p"
+  ],
+  "io_contract": {
+    "image_size": 640,
+    "preprocess": "rtdetr_hf",
+    "normalize": false,
+    "num_queries": 300,
+    "output": "logits[1,Q,C] + pred_boxes[1,Q,4] (cxcywh, normalized)"
+  },
+  "adapter": "rtdetr",
+  "targets": null,
+  "known_limits": [],
+  "engines": {},
+  "verified": {},
+  "metrics": {
+    "params_m": 42.9,
+    "weights_mb": 171.5
+  },
+  "provenance": {
+    "library": "transformers",
+    "last_modified": "2024-10-24",
+    "architectures": [
+      "RTDetrForObjectDetection"
+    ],
+    "license_source": "https://huggingface.co/Garon16/rtdetr_r50vd_russia_plate_detector/blob/c1cb6c2fb9a060bc71a910a6e07648a69def63ef/README.md",
+    "revision": "c1cb6c2fb9a060bc71a910a6e07648a69def63ef",
+    "catalog": {
+      "name": "efantas-default",
+      "revision": "c1cb6c2fb9a060bc71a910a6e07648a69def63ef",
+      "checked_at": "2026-10-10",
+      "license_tag_at_revision": "apache-2.0"
+    }
+  },
+  "parent_card": null,
+  "note": ""
+}

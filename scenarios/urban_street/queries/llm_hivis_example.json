@@ -1,0 +1,53 @@
+{
+  "query_id": "hi_vis_vest_black_hair_man",
+  "description": "A request to find a man in a hi-vis vest with dark hair",
+  "model": "openai/clip-vit-base-patch32",
+  "groups": [
+    {
+      "name": "outerwear",
+      "region": "upper",
+      "template": "a photo of a person wearing {}",
+      "labels": [
+        "a jacket or coat",
+        "a t-shirt",
+        "a shirt",
+        "a dress",
+        "a hi-vis vest"
+      ],
+      "target": "a hi-vis vest"
+    },
+    {
+      "name": "hair",
+      "region": "head",
+      "template": "a photo of a person with {} hair",
+      "labels": [
+        "black",
+        "brown",
+        "blond",
+        "gray",
+        "red",
+        "white"
+      ],
+      "target": "black"
+    },
+    {
+      "name": "gender",
+      "region": "full",
+      "template": "a photo of a {}",
+      "labels": [
+        "man",
+        "woman"
+      ],
+      "target": "man"
+    }
+  ],
+  "match_rule": {
+    "min_groups": 2,
+    "min_prob": 0.45
+  },
+  "reference_only": [
+    "worker"
+  ],
+  "note": "Whether someone is a worker is hard to judge reliably from monocular CCTV footage alone, so it is used only as reference information.",
+  "request": "A worker in a hi-vis vest, dark hair, male"
+}

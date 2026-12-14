@@ -1,0 +1,45 @@
+{
+  "missing_input_names_the_previous_stage_in": {
+    "pattern": "data-blocked-message=\"[^\"\\n]*입력 선택",
+    "includes_text": "입력 선택"
+  },
+  "empty_request_shows_a_direct_input_action": {
+    "pattern": "입력하지 않았습니다",
+    "set_draft_text": "사람 수를 세어 줘",
+    "text": "사람 수를 세어 줘"
+  },
+  "missing_input_in_the_results_screen_offers": {
+    "set_draft_text": "이 장면을 설명해 줘",
+    "pattern": "입력 선택"
+  },
+  "transport_failures_explain_connection_permission_or_work": {
+    "pattern": "기기 연결",
+    "pattern_2": "확인하고 있습니다",
+    "pattern_3": "지원하지 않습니다",
+    "pattern_4": "요청 권한",
+    "mutation_blocker": "관리자 승인이 필요해요",
+    "pattern_5": "관리자 승인",
+    "pattern_6": "현재 요청을 처리"
+  },
+  "request_review_and_plan_approval_name_the": {
+    "pattern": "확인란에 체크",
+    "pattern_2": "해석 확인",
+    "pattern_3": "계획 확인"
+  },
+  "model_setup_links_to_preparation_while_unsupported": {
+    "message": "추가 모델 파일이 필요해요",
+    "pattern": "추가 모델 파일"
+  },
+  "pending_command_and_active_run_offer_state": {
+    "pattern": "처리 결과",
+    "pattern_2": "분석이 진행 중",
+    "pattern_3": "분석 중지를 처리"
+  },
+  "camera_choice_then_capture_consent_are_distinct": {
+    "pattern": "카메라를 선택하지",
+    "pattern_2": "동의하지"
+  },
+  "typing_the_first_character_clears_stale_empty": {
+    "value": "사람"
+  }
+}

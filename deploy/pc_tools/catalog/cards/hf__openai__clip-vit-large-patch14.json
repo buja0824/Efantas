@@ -1,0 +1,45 @@
+{
+  "card_id": "hf:openai/clip-vit-large-patch14",
+  "source": "hf",
+  "name": "openai/clip-vit-large-patch14",
+  "hf_id": "openai/clip-vit-large-patch14",
+  "family": "clip",
+  "task": "zero-shot-image-classification",
+  "license": "mit",
+  "license_tier": "production",
+  "export_supported": true,
+  "known_issue": null,
+  "classes": null,
+  "io_contract": {
+    "image_size": 224,
+    "patch_size": 14,
+    "preprocess": "clip",
+    "embed_dim": null
+  },
+  "adapter": "clip",
+  "targets": null,
+  "known_limits": [],
+  "engines": {},
+  "verified": {},
+  "metrics": {
+    "params_m": 427.6,
+    "weights_mb": 1710.7
+  },
+  "provenance": {
+    "library": "transformers",
+    "last_modified": "2023-09-15",
+    "license_source": "https://github.com/openai/CLIP/blob/main/LICENSE",
+    "architectures": [
+      "CLIPModel"
+    ],
+    "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+    "catalog": {
+      "name": "efantas-default",
+      "revision": "32bd64288804d66eefd0ccbe215aa642df71cc41",
+      "checked_at": "2026-10-10",
+      "license_tag_at_revision": null
+    }
+  },
+  "parent_card": null,
+  "note": ""
+}

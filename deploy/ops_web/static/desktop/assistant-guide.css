@@ -1,0 +1,7 @@
+.assistant-guide{margin:0 0 24px;padding:22px 24px;border:1px solid #b8d6cf;border-radius:18px;background:#f1f8f6;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px}
+.assistant-guide h2{font-size:20px;line-height:1.45;margin:8px 0}
+.assistant-guide p{margin:0;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.assistant-guide-actions{display:flex;gap:8px;align-content:center;align-items:center;flex-wrap:wrap;max-width:380px}
+.assistant-guide-actions .button{white-space:normal;line-height:1.45;text-align:center;min-height:40px}
+.assistant-guide .assistant-guide-note{grid-column:1/-1;font-size:13px;color:#4a655d;border-top:1px solid #d4e7e1;padding-top:12px}
+@media(max-width:1050px){.assistant-guide{grid-template-columns:minmax(0,1fr)}.assistant-guide-actions{max-width:none}}

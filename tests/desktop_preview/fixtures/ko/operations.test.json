@@ -1,0 +1,68 @@
+{
+  "shared": {
+    "size_description": "서버가 정의한 크기 설명"
+  },
+  "group_absence_and_explicit_empty_list_remain": {
+    "includes_text": "부착된 보조 그룹이 없습니다"
+  },
+  "arbitrary_auxiliary_groups_retain_subject_unknown_purpose": {
+    "includes_text": "그룹별 모델 적재·실행 여부는 이 목록으로 확인할 수 없습니다",
+    "includes_text_2": "기본 riding 후보 파일",
+    "includes_text_3": "사람과 차량을 함께 찾는"
+  },
+  "off_means_all_groups_disabled_when_server": {
+    "includes_text": "모든 보조 그룹 사용 안 함",
+    "includes_text_2": "기하 규칙만 사용"
+  },
+  "rendered_policy_explains_inactive_class_ordering_and": {
+    "includes_text": "기하 규칙만 사용하도록 설정됨",
+    "includes_text_2": "조회 질의가 다릅니다",
+    "includes_text_3": "정렬에 쓰이지 않습니다"
+  },
+  "current_api_separates_request_last_start_and": {
+    "text": "요청한 설정",
+    "text_2": "마지막 적용 설정",
+    "text_3": "기록이 일치합니다",
+    "text_4": "서버 검사 통과",
+    "text_5": "지금 실행 중인지"
+  },
+  "requesting_off_does_not_rewrite_the_last": {
+    "includes_text": "요청한 설정과 마지막 적용 설정이 다릅니다",
+    "includes_text_2": "마지막 적용 설정</dt><dd>보조 모델 자동 사용",
+    "includes_text_3": "기록이 일치합니다"
+  },
+  "cleared_and_legacy_application_records_are_different": {
+    "includes_text": "적용 기록 없음",
+    "includes_text_2": "중지됨",
+    "includes_text_3": "이 서버는 마지막 적용 기록을 제공하지 않습니다",
+    "includes_text_4": "이 서버는 검증 결과를 제공하지 않습니다",
+    "includes_text_5": "기록이 일치합니다"
+  },
+  "application_query_mismatch_and_unconfirmed_sync_are": {
+    "includes_text": "마지막 적용 기록이 조회 질의와 다릅니다",
+    "includes_text_2": "서버가 설정 일치를 확인하지 않았습니다",
+    "includes_text_3": "기록이 일치합니다"
+  },
+  "file_errors_retain_actionable_reasons_while_removing": {
+    "cases_text": "찾을 수 없습니다",
+    "cases_text_2": "권한이 없습니다",
+    "cases_text_3": "ValueError: 승인되지 않은 후보 — /private/secret",
+    "cases_text_4": "승인 기록이 없습니다",
+    "cases_text_5": "형식 또는 내용",
+    "cases_text_6": "확인하지 못했습니다",
+    "includes_text": "질의에 부착된 후보</dt><dd>sample",
+    "includes_text_2": "서버 검사 통과"
+  },
+  "valid_candidate_and_attached_candidate_remain_separate": {
+    "includes_text": "검증한 후보와 질의에 부착된 후보가 다릅니다",
+    "includes_text_2": "검사할 후보가 설정되지 않았습니다",
+    "includes_text_3": "질의에 부착된 후보</dt><dd>sample",
+    "includes_text_4": "서버 검사 통과"
+  },
+  "current_query_and_separate_endpoint_generations_are": {
+    "includes_text": "수색 화면과 조회 질의가 다릅니다"
+  },
+  "stale_or_disconnected_panels_are_labelled_historical": {
+    "includes_text": "마지막 정상 수신"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "spec_version": "efantas.run/v0",
+  "run_id": "run_zero",
+  "task_id": "task_people",
+  "plan_id": "plan_people",
+  "plan_revision": 1,
+  "plan_sha256": "29fdd0a0f36b1defb983b26efa0df2b65e0ae7f6b228c726d41575d0e430d357",
+  "command_id": "command_zero",
+  "server_instance_id": "server_fixture",
+  "device_id": "fixture-device",
+  "input_ids": [
+    "input_people"
+  ],
+  "state": "succeeded",
+  "readiness": {
+    "state": "ready",
+    "reasons": []
+  },
+  "quality": {
+    "confirmed": false,
+    "basis": "none",
+    "scope": "Synthetic contract example; not a result from model execution or accuracy measurement."
+  },
+  "created_at": "2026-10-08T00:00:00Z",
+  "updated_at": "2026-10-08T00:00:02Z",
+  "started_at": "2026-10-08T00:00:01Z",
+  "finished_at": "2026-10-08T00:00:02Z",
+  "result": {
+    "complete": true,
+    "summary": "Synthetic example: no people were detected.",
+    "data": {
+      "spec_version": "efantas.data/v0",
+      "run_id": "run_zero",
+      "items": [
+        {
+          "kind": "count",
+          "role_id": "person",
+          "scope": "frame",
+          "value": 0,
+          "complete": true,
+          "frame_ref": {
+            "input_id": "input_people",
+            "frame_index": 0,
+            "pts_s": 0,
+            "width": 640,
+            "height": 480
+          },
+          "evidence_ids": []
+        }
+      ]
+    },
+    "evidence_ids": []
+  }
+}

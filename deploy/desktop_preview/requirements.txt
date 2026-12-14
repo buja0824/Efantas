@@ -1,0 +1,8 @@
+# Optional native preview host; the static UI itself has no package dependencies.
+# Locally verified with PySide6 6.9.2. Distribution bundles will pin dependencies separately.
+PySide6>=6.9,<7
+# Offline inspection uses the shared contracts/v0 schemas, never network refs.
+jsonschema>=4.25,<5
+referencing>=0.37,<1
+rfc3339-validator>=0.1.4,<0.2
+rfc3986-validator>=0.1.1,<0.2

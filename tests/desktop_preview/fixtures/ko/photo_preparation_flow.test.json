@@ -1,0 +1,17 @@
+{
+  "dependency_reasons_without_stable_capability_keep_the": {
+    "message": "OCR 엔진, open_detector, 얼굴 모델"
+  },
+  "localized_or_malicious_display_text_cannot_select": {
+    "text": "모델 없음: OCR"
+  },
+  "navigation_to_preparation_and_back_preserves_selected": {
+    "request_text": "사람 수를 세어 줘"
+  },
+  "draft_only_request_survives_a_model_detour": {
+    "set_draft_text": "이 화면에서 핑크색 텀블러를 찾아 줘"
+  },
+  "editing_an_analysis_request_invalidates_its_previous": {
+    "set_draft_text": "다른 요청으로 수정"
+  }
+}

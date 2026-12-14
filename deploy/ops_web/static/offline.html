@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-ops-i18n="p5.ops.9407a491579c0b">Efantas Ops — ⑤ Recorded analysis</title>
+<link href="/static/styles.css?v=20260907h" rel="stylesheet"/>
+<script src="/static/desktop/locales/en.js"></script>
+<script src="/static/desktop/locales/ko.js"></script>
+<script src="/static/desktop/locales/catalog.js"></script>
+<script src="/static/desktop/locale.js"></script>
+<script src="/static/legacy-locale.js"></script>
+</head>
+<body>
+<header class="top">
+<div class="brand">Efantas <span>Ops</span></div>
+<nav>
+<a href="/"><!--ops-i18n:p5.ops.034999faab0545-->Home</a>
+<a href="/search"><!--ops-i18n:p5.ops.c82fdab17ea8bd-->① Search/commands</a>
+<a href="/monitor"><!--ops-i18n:p5.ops.1d23e165e2c595-->② Live monitor</a>
+<a href="/logs"><!--ops-i18n:p5.ops.6633a3890a561f-->③ Logs·Chat</a>
+<a href="/device"><!--ops-i18n:p5.ops.8317c34855d59e-->④ Device control</a>
+<a class="active" href="/offline"><!--ops-i18n:p5.ops.51290df6a9985c-->⑤ Recorded analysis</a>
+<a href="/review"><!--ops-i18n:p5.ops.7bc734e047d15f-->⑥ Review</a>
+</nav>
+<div class="meta" id="meta"><!--ops-i18n:p5.ops.1eaa373c390c0c-->Connecting…</div>
+<select aria-label="Language" id="ops-language"><option value="en">English</option><option value="ko">Korean</option></select></header>
+<main class="grid">
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.928c8153511df0-->Recorded video analysis request <small><!--ops-i18n:p5.ops.e107a42e870d5a-->Run the same chain and query over files at maximum speed: detection list and LLM summary</small></h2>
+<form id="form">
+<textarea data-ops-i18n-placeholder="p5.ops.219e8d39f30083" id="req" placeholder="e.g. find video segments showing a man in a reflective vest" rows="3"></textarea>
+<div class="row wrap">
+<label><!--ops-i18n:p5.ops.d01abf22fc358b-->Video file <input data-ops-i18n-title="p5.ops.b832a73e155ff8" id="source" size="30" title="Path on the Jetson (comma-separated files run simultaneously as channels)" value="testvids/Test(2).mp4"/></label>
+<label><!--ops-i18n:p5.ops.89f81dacd59484-->People per frame <input id="maxp" max="10" min="1" size="3" type="number" value="5"/></label>
+</div>
+<div class="row wrap">
+<label class="chk"><!--ops-i18n:p5.ops.66215659cd71a1-->Detection confidence <input id="conf" max="0.9" min="0.2" placeholder="0.5" size="4" step="0.05" type="number"/></label>
+<label class="chk"><!--ops-i18n:p5.ops.5b4c2eca857571-->Minimum height <input id="minh" max="300" min="30" placeholder="80" size="4" step="10" type="number"/></label>
+<button id="btn-run" type="submit"><!--ops-i18n:p5.ops.45ec3425c8b027-->Analyze</button>
+</div>
+<div class="note"><!--ops-i18n:p5.ops.fcd99c456a9c34-->An active live search stops to share the GPU. Results are recorded once per track. The upper-level LLM is called once per file for its summary.</div>
+</form>
+<h2><!--ops-i18n:p5.ops.bdccfadc64fc91-->Progress <small id="jmeta"></small></h2>
+<div class="card muted" id="job"><!--ops-i18n:p5.ops.fac7752586d2dc-->No active analysis</div>
+<div class="joblog" hidden="" id="joblog"></div>
+</section>
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.edaa6a9e5ac849-->Results <small id="rmeta"></small></h2>
+<div class="feed" id="results"><div class="muted"><!--ops-i18n:p5.ops.c83c881f60b6b5-->Analysis results appear here, newest first.</div></div>
+</section>
+</main>
+<script src="/static/offline.js?v=20260907h"></script>
+</body>
+</html>

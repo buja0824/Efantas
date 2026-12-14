@@ -1,0 +1,36 @@
+{
+  "calibration_shows_sample_counts_without_claiming_overall": {
+    "pattern": "전체 정확도나 재현율"
+  },
+  "newest_first_summary_contract_and_older_disclosure": {
+    "index_of_text": "이전 종합",
+    "pattern": "자동 종합은 꺼져"
+  },
+  "unpriced_usage_is_not_advertised_as_free": {
+    "pattern": "단가 미등록 2회",
+    "pattern_2": "앱 채팅 비용",
+    "pattern_3": "무료"
+  },
+  "negated_targets_and_gate_groups_stay_distinct": {
+    "pattern": "helmet 아님",
+    "pattern_2": "판정 전 확인",
+    "human_summary_text": " - hat ≠ helmet   (영역: head)",
+    "pattern_3": "helmet가 아님"
+  },
+  "event_origin_tracks_caps_and_uncertainty_survive": {
+    "report": "보존할 문장",
+    "pattern": "시간당 상한",
+    "pattern_2": "보존할 문장",
+    "text": "helmet가 아님"
+  },
+  "coverage_warnings_are_explicit_optional_and_escaped": {
+    "pattern": "요청한 조건이 빠졌을 수",
+    "pattern_2": "경고가 있어도 내용을 확인한 뒤 진행"
+  },
+  "manual_preview_distinguishes_blockers_and_follow_up": {
+    "ask": "어떤 모델을 쓸까요?",
+    "pattern": "바로 시작할 수 없습니다",
+    "pattern_2": "어떤 모델",
+    "pattern_3": "실행 가능 여부를 확인해 주지 않았습니다"
+  }
+}

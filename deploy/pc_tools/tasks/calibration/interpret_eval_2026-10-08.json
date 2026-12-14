@@ -1,0 +1,145 @@
+{
+ "date": "2026-10-08",
+ "bench": "deploy/pc_tools/tasks/eval_interpret.py (15 sentences, judged by rules)",
+ "pipeline": "generation grammar (response_schema) · meaning-preserving repair · one retry · ask back when it cannot be expressed",
+ "llama_server": "llama.cpp b9058, ctx 8192, n_gpu_layers 99, RTX 4090",
+ "external": "gpt-5.5 — the operations server's path (llm=external), measured after topping up the credits",
+ "results": [
+  {
+   "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF q4_k_m",
+   "license": "apache-2.0",
+   "size": "1.1GB",
+   "passed": 5,
+   "total": 15,
+   "avg_seconds": 0.9,
+   "failures": [
+    {
+     "text": "count the cars whose plate contains 098",
+     "why": "count · contains 098 · the counted target = car",
+     "error": "interpretation_invalid"
+    },
+    {
+     "text": "is there a car with plate 12-ga-3456",
+     "why": "equals 12-ga-3456 (the plate in the request, romanized)",
+     "error": null
+    },
+    {
+     "text": "find the cars whose plate contains 7 or 8",
+     "why": "contains 7 · contains 8 under any",
+     "error": null
+    },
+    {
+     "text": "find a person in a red hat and a black leather jacket",
+     "why": "hat red · jacket black · jacket leather, all three under all",
+     "error": null
+    },
+    {
+     "text": "count the people without a hat",
+     "why": "no hat (not · not_equals · none)",
+     "error": null
+    },
+    {
+     "text": "find the white car",
+     "why": "a color white attribute condition on the car",
+     "error": null
+    },
+    {
+     "text": "count the motorcycles with commercial-use models only",
+     "why": "count · motorcycle · commercial_only",
+     "error": null
+    },
+    {
+     "text": "count the people in jeans",
+     "why": "count · bottom denim",
+     "error": null
+    },
+    {
+     "text": "count the bicycles or motorcycles",
+     "why": "ask back (counting them together cannot be expressed in v0)",
+     "error": null
+    },
+    {
+     "text": "find something strange in this photo",
+     "why": "the target is unclear — ask back",
+     "error": "interpretation_invalid"
+    }
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-7B-Instruct-GGUF q4_k_m (the PC runtime's default at the time)",
+   "license": "apache-2.0",
+   "size": "4.7GB",
+   "passed": 12,
+   "total": 15,
+   "avg_seconds": 1.0,
+   "failures": [
+    {
+     "text": "is there a car with plate 12-ga-3456",
+     "why": "equals 12-ga-3456 (the plate in the request, romanized)",
+     "error": null
+    },
+    {
+     "text": "count the people without a hat",
+     "why": "no hat (not · not_equals · none)",
+     "error": null
+    },
+    {
+     "text": "find something strange in this photo",
+     "why": "the target is unclear — ask back",
+     "error": null
+    }
+   ]
+  },
+  {
+   "model": "Qwen/Qwen3-14B-GGUF Q4_K_M, --reasoning-budget 0",
+   "license": "apache-2.0",
+   "size": "9.0GB",
+   "passed": 15,
+   "total": 15,
+   "avg_seconds": 1.8,
+   "failures": []
+  },
+  {
+   "model": "ggml-org/gpt-oss-20b-GGUF MXFP4",
+   "license": "apache-2.0",
+   "size": "12.1GB",
+   "passed": 13,
+   "total": 15,
+   "avg_seconds": 2.3,
+   "failures": [
+    {
+     "text": "is there a car with plate 12-ga-3456",
+     "why": "equals 12-ga-3456 (the plate in the request, romanized)",
+     "error": "interpretation_invalid"
+    },
+    {
+     "text": "count the motorcycles with commercial-use models only",
+     "why": "count · motorcycle · commercial_only",
+     "error": null
+    }
+   ],
+   "rescored": "2026-10-08 (12 → 13)"
+  }
+ ],
+ "rubric_change": "The 'person without a hat' item: the 'none' values of the capability list (no hat · bare head) count as correct too — the rule was fixed after confirming that gpt-5.5's headwear.type=no hat resolves to the same labels as none. Every result below was re-scored with the new rule (eval_interpret.py --rescore)",
+ "server_path": [
+  {
+   "profile": "external",
+   "model": "gpt-5.5",
+   "passed": 15,
+   "total": 15,
+   "avg_seconds": 4.6,
+   "failures": []
+  },
+  {
+   "profile": "local",
+   "model": "Qwen3-14B Q4_K_M (edge_llm deployment, ctx 8192)",
+   "passed": 15,
+   "total": 15,
+   "avg_seconds": 2.0,
+   "failures": []
+  }
+ ],
+ "latest_local": "The latest measurements of 15 local models (llama.cpp b11499 official build, the pipeline with the grounding check) are in deploy/pc_tools/local_llm_catalog.json (local_llm.py bench) — this file's results are the records from b9058, before the grounding check",
+ "note_failures": "failures[].text is the case's English name — its Korean sentence is in tasks/lang/ko/eval_interpret.json (texts)"
+}

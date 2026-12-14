@@ -1,0 +1,58 @@
+{
+  "all_roles_can_find_every_function_while": {
+    "pattern": "이 화면 유형에 추천",
+    "pattern_2": "초보자",
+    "pattern_3": "일반 사용자"
+  },
+  "keyword_search_handles_aliases_and_multiple_terms": {
+    "search_features_text": "화면 캡처",
+    "search_features_text_2": "번호판",
+    "render_catalog_text": "없는기능",
+    "pattern": "검색어와 맞는 기능을 찾지 못했습니다",
+    "pattern_2": "실제 지원 여부는"
+  },
+  "input_cards_only_navigate_and_never_start": {
+    "pattern": "입력을 선택하면 분석 화면으로 이동합니다",
+    "pattern_2": "이 PC의 카메라·화면",
+    "pattern_3": "연결한 기기의 입력을 사용할 수 있습니다"
+  },
+  "home_requests_connection_and_preparation_without_inventing": {
+    "pattern": "필수 준비 완료|서버 연결됨",
+    "pattern_2": "서버 연결됨",
+    "pattern_3": "필수 준비 완료",
+    "pattern_4": "확인 필요",
+    "expected": "필수 준비 완료",
+    "expected_2": "필수 준비 2/3",
+    "pattern_5": "확인 중"
+  },
+  "next_action_respects_unresolved_commands_readonly_review": {
+    "pattern": "조회만",
+    "expected": "계획 확인하기",
+    "expected_2": "요청 확인하기",
+    "expected_3": "분석 이어가기"
+  },
+  "history_counts_are_deduplicated_current_records_without": {
+    "pattern": "목록의 실행<\\/dt><dd>3",
+    "pattern_2": "완료<\\/dt><dd>1",
+    "pattern_3": "진행 중<\\/dt><dd>1",
+    "pattern_4": "전체 누적 횟수나 탐지한 대상 수가 아닙니다",
+    "pattern_5": "진행 중인 작업을 이어서",
+    "pattern_6": "정확도|탐지율|100%"
+  },
+  "activity_distinguishes_a_running_analysis_live_capture": {
+    "pattern": "공통 분석",
+    "pattern_2": "장면 수신 끊김",
+    "pattern_3": "기기 수색",
+    "pattern_4": "서로 다른 작업",
+    "pattern_5": "직접 선택"
+  },
+  "capture_without_selected_session_does_not_claim": {
+    "pattern": "다른 캡처가 실행 중인지는 분석 화면에서 확인",
+    "pattern_2": "캡처가 모두 꺼져|모든 캡처 종료"
+  },
+  "cached_active_records_while_disconnected_are_labeled": {
+    "pattern": "진행 중인 작업을 이어서",
+    "pattern_2": "지금은 서버와 연결되지 않아",
+    "pattern_3": "마지막 조회 상태이며 현재 상태를 뜻하지 않습니다"
+  }
+}

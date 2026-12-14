@@ -1,0 +1,33 @@
+{
+  "chain_editing_stale_draft_guidance_disabled_controls": {
+    "pattern": "실행 단계 편집",
+    "pattern_2": "[가-힣]|—"
+  },
+  "chain_confirmation_keeps_opening_language_checkbox_consent": {
+    "pattern": "저장 전 변경 내용을 확인합니다",
+    "pattern_2": "단계 설정을 저장하시겠어요"
+  },
+  "deployment_reason_predicates_remain_language_independent_including": {
+    "pattern": "이미 같은 모델"
+  },
+  "deployment_review_preserves_impact_warnings_raw_resource": {
+    "pattern": "[가-힣]",
+    "raw": "서버 원문 <script>&",
+    "pattern_2": "서버 원문 &lt;script&gt;&amp;"
+  },
+  "server_chain_and_deployment_status_progress_revisions": {
+    "raw": "서버 원문 <script>&",
+    "pattern": "서버 원문 &lt;script&gt;&amp;"
+  },
+  "registration_forms_local_source_validation_and_locally": {
+    "pattern": "[가-힣]|—",
+    "pattern_2": "이 앱에 초안을 저장했습니다"
+  },
+  "registration_preparation_and_consent_survive_locale_changes": {
+    "pattern": "[가-힣]|—"
+  },
+  "server_registration_explanations_comparison_values_license_strings": {
+    "raw": "서버 원문 <script>&",
+    "pattern": "서버 원문 &lt;script&gt;&amp;"
+  }
+}

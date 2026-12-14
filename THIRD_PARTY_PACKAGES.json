@@ -1,0 +1,2042 @@
+{
+ "schema": 1,
+ "about": "Python packages that the pinned requirement files resolved to in the examined environments. Not a legal review. See THIRD_PARTY_NOTICES.md.",
+ "environments": [
+  {
+   "label": "server",
+   "python": "CPython 3.12.3",
+   "platform": "linux",
+   "machine": "x86_64",
+   "requirement_files": [
+    "deploy/requirements-pc-lang-nodeps.txt",
+    "deploy/requirements-pc-lang.txt",
+    "deploy/requirements-pc-local.txt",
+    "deploy/requirements-pc-ocr-nodeps.txt",
+    "deploy/requirements-pc-ocr.txt",
+    "deploy/requirements-pc.txt"
+   ],
+   "packages": [
+    {
+     "name": "annotated-doc",
+     "version": "0.0.5",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "annotated_doc-0.0.5.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "typer"
+    },
+    {
+     "name": "annotated-types",
+     "version": "0.8.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pydantic"
+    },
+    {
+     "name": "antlr4-python3-runtime",
+     "version": "4.9.3",
+     "license": "BSD",
+     "license_from": "license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-ocr.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "anyio",
+     "version": "4.15.1",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "anyio-4.15.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "httpx"
+    },
+    {
+     "name": "attrs",
+     "version": "26.1.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "attrs-26.1.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "jsonschema"
+    },
+    {
+     "name": "blis",
+     "version": "1.3.3",
+     "license": "BSD License",
+     "license_from": "classifier",
+     "license_files": [
+      "blis-1.3.3.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "thinc"
+    },
+    {
+     "name": "catalogue",
+     "version": "2.0.10",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "catalogue-2.0.10.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "srsly"
+    },
+    {
+     "name": "certifi",
+     "version": "2026.7.22",
+     "license": "Mozilla Public License 2.0 (MPL 2.0)",
+     "license_from": "classifier",
+     "license_files": [
+      "certifi-2026.7.22.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "httpx"
+    },
+    {
+     "name": "cffi",
+     "version": "2.1.1",
+     "license": "MIT-0",
+     "license_from": "expression",
+     "license_files": [
+      "cffi-2.1.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "cryptography"
+    },
+    {
+     "name": "charset-normalizer",
+     "version": "3.5.1",
+     "license": "MIT",
+     "license_from": "license-field",
+     "license_files": [
+      "charset_normalizer-3.5.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "requests"
+    },
+    {
+     "name": "click",
+     "version": "8.5.0",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "click-8.5.0.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "cloudpathlib",
+     "version": "0.26.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "cloudpathlib-0.26.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "weasel"
+    },
+    {
+     "name": "colorlog",
+     "version": "6.12.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "colorlog-6.12.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-ocr.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "confection",
+     "version": "1.3.3",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "confection-1.3.3.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "thinc"
+    },
+    {
+     "name": "cryptography",
+     "version": "50.0.1",
+     "license": "Apache-2.0 OR BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "cryptography-50.0.1.dist-info/licenses/LICENSE",
+      "cryptography-50.0.1.dist-info/licenses/LICENSE.APACHE",
+      "cryptography-50.0.1.dist-info/licenses/LICENSE.BSD"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "PyJWT"
+    },
+    {
+     "name": "cymem",
+     "version": "2.0.13",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "cymem-2.0.13.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "en_core_web_sm",
+     "version": "3.8.0",
+     "license": "MIT",
+     "license_from": "license-field",
+     "license_files": [
+      "en_core_web_sm-3.8.0.dist-info/LICENSE",
+      "en_core_web_sm-3.8.0.dist-info/LICENSES_SOURCES"
+     ],
+     "source": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "fastapi",
+     "version": "0.141.1",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "fastapi-0.141.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "filelock",
+     "version": "4.0.3",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "filelock-4.0.3.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "huggingface_hub"
+    },
+    {
+     "name": "flatbuffers",
+     "version": "25.12.19",
+     "license": "Apache Software License; License field: Apache 2.0",
+     "license_from": "classifier+license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "onnxruntime"
+    },
+    {
+     "name": "fsspec",
+     "version": "2026.9.0",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "fsspec-2026.9.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "huggingface_hub"
+    },
+    {
+     "name": "ginza",
+     "version": "5.3.0",
+     "license": "MIT",
+     "license_from": "license-field",
+     "license_files": [
+      "ginza-5.3.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "h11",
+     "version": "0.16.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "httpcore"
+    },
+    {
+     "name": "hf-xet",
+     "version": "1.6.0",
+     "license": "Apache-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "hf_xet-1.6.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "huggingface_hub"
+    },
+    {
+     "name": "httpcore",
+     "version": "1.0.9",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "httpx"
+    },
+    {
+     "name": "httpcore2",
+     "version": "2.13.1",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "httpcore2-2.13.1.dist-info/licenses/LICENSE.md"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "httpx2"
+    },
+    {
+     "name": "httpx",
+     "version": "0.28.1",
+     "license": "BSD License; License field: BSD-3-Clause",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "httpx-0.28.1.dist-info/licenses/LICENSE.md"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "weasel"
+    },
+    {
+     "name": "httpx2",
+     "version": "2.13.1",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "httpx2-2.13.1.dist-info/licenses/LICENSE.md"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "mcp"
+    },
+    {
+     "name": "huggingface_hub",
+     "version": "1.3.5",
+     "license": "Apache Software License",
+     "license_from": "classifier",
+     "license_files": [
+      "huggingface_hub-1.3.5.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "idna",
+     "version": "3.20",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "idna-3.20.dist-info/licenses/LICENSE.md"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "anyio"
+    },
+    {
+     "name": "ja_ginza",
+     "version": "5.3.0",
+     "license": "MIT License",
+     "license_from": "license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "Jinja2",
+     "version": "3.1.6",
+     "license": "BSD License",
+     "license_from": "classifier",
+     "license_files": [
+      "jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "jsonschema",
+     "version": "4.26.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "jsonschema-4.26.0.dist-info/licenses/COPYING"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "jsonschema-specifications",
+     "version": "2025.9.1",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "jsonschema"
+    },
+    {
+     "name": "kiwipiepy",
+     "version": "0.24.0",
+     "license": "Apache-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "kiwipiepy-0.24.0.dist-info/licenses/LICENSE.txt",
+      "kiwipiepy-0.24.0.dist-info/licenses/Kiwi/third_party/cpp-btree/LICENSE",
+      "kiwipiepy-0.24.0.dist-info/licenses/Kiwi/third_party/cpuinfo/LICENSE",
+      "kiwipiepy-0.24.0.dist-info/licenses/Kiwi/third_party/eigen/COPYING.MPL2",
+      "kiwipiepy-0.24.0.dist-info/licenses/Kiwi/third_party/json/LICENSE.MIT",
+      "kiwipiepy-0.24.0.dist-info/licenses/Kiwi/third_party/mimalloc/LICENSE",
+      "kiwipiepy-0.24.0.dist-info/licenses/Kiwi/third_party/streamvbyte/LICENSE",
+      "kiwipiepy-0.24.0.dist-info/licenses/NOTICE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "kiwipiepy_model",
+     "version": "0.24.0",
+     "license": "Apache-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "kiwipiepy_model-0.24.0.dist-info/licenses/LICENSE.txt",
+      "kiwipiepy_model-0.24.0.dist-info/licenses/NOTICE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "Mako",
+     "version": "1.4.3",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "mako-1.4.3.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pycuda"
+    },
+    {
+     "name": "markdown-it-py",
+     "version": "4.2.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "markdown_it_py-4.2.0.dist-info/licenses/LICENSE",
+      "markdown_it_py-4.2.0.dist-info/licenses/LICENSE.markdown-it"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "rich"
+    },
+    {
+     "name": "MarkupSafe",
+     "version": "3.0.3",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "markupsafe-3.0.3.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "Jinja2"
+    },
+    {
+     "name": "mcp",
+     "version": "2.1.1",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "mcp-2.1.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "mcp-types",
+     "version": "2.1.1",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "mcp_types-2.1.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "mcp"
+    },
+    {
+     "name": "mdurl",
+     "version": "0.1.2",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "mdurl-0.1.2.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "markdown-it-py"
+    },
+    {
+     "name": "ml_dtypes",
+     "version": "0.5.4",
+     "license": "Apache-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "ml_dtypes-0.5.4.dist-info/licenses/LICENSE",
+      "ml_dtypes-0.5.4.dist-info/licenses/LICENSE.eigen"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "onnx"
+    },
+    {
+     "name": "mpmath",
+     "version": "1.3.0",
+     "license": "BSD License",
+     "license_from": "classifier",
+     "license_files": [
+      "mpmath-1.3.0.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "sympy"
+    },
+    {
+     "name": "murmurhash",
+     "version": "1.0.15",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "murmurhash-1.0.15.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "networkx",
+     "version": "3.7",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "networkx-3.7.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "numpy",
+     "version": "1.26.0",
+     "license": "BSD License",
+     "license_from": "classifier",
+     "license_files": [
+      "numpy-1.26.0.dist-info/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "nvidia-cublas-cu12",
+     "version": "12.6.4.1",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cublas_cu12-12.6.4.1.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "nvidia-cudnn-cu12"
+    },
+    {
+     "name": "nvidia-cuda-cupti-cu12",
+     "version": "12.6.80",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cuda_cupti_cu12-12.6.80.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-cuda-nvrtc-cu12",
+     "version": "12.6.77",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cuda_nvrtc_cu12-12.6.77.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-cuda-runtime-cu12",
+     "version": "12.6.77",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cuda_runtime_cu12-12.6.77.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "tensorrt_cu12_libs"
+    },
+    {
+     "name": "nvidia-cudnn-cu12",
+     "version": "9.5.1.17",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cudnn_cu12-9.5.1.17.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-cufft-cu12",
+     "version": "11.3.0.4",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cufft_cu12-11.3.0.4.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-cufile-cu12",
+     "version": "1.11.1.6",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cufile_cu12-1.11.1.6.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-curand-cu12",
+     "version": "10.3.7.77",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_curand_cu12-10.3.7.77.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-cusolver-cu12",
+     "version": "11.7.1.2",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cusolver_cu12-11.7.1.2.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-cusparse-cu12",
+     "version": "12.5.4.2",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_cusparse_cu12-12.5.4.2.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "nvidia-cusolver-cu12"
+    },
+    {
+     "name": "nvidia-cusparselt-cu12",
+     "version": "0.6.3",
+     "license": "NVIDIA Proprietary Software",
+     "license_from": "license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-nccl-cu12",
+     "version": "2.26.2",
+     "license": "Other/Proprietary License; License field: BSD-3-Clause",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_nccl_cu12-2.26.2.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "nvidia-nvjitlink-cu12",
+     "version": "12.6.85",
+     "license": "Other/Proprietary License; License field: NVIDIA Proprietary Software",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_nvjitlink_cu12-12.6.85.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "nvidia-cufft-cu12"
+    },
+    {
+     "name": "nvidia-nvtx-cu12",
+     "version": "12.6.77",
+     "license": "Other/Proprietary License; License field: Apache 2.0",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "nvidia_nvtx_cu12-12.6.77.dist-info/License.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "omegaconf",
+     "version": "2.3.1",
+     "license": "BSD License",
+     "license_from": "classifier",
+     "license_files": [
+      "omegaconf-2.3.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-ocr.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "onnx",
+     "version": "1.22.0",
+     "license": "Apache-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "onnx-1.22.0.dist-info/licenses/LICENSE",
+      "onnx-1.22.0.dist-info/licenses/NOTICE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "onnxconverter-common",
+     "version": "1.16.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "onnxconverter_common-1.16.0.dist-info/licenses/LICENSE",
+      "onnxconverter_common-1.16.0.dist-info/licenses/NOTICE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "onnxruntime",
+     "version": "1.30.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "opencc-python-reimplemented",
+     "version": "0.1.7",
+     "license": "Apache Software License",
+     "license_from": "classifier",
+     "license_files": [
+      "opencc_python_reimplemented-0.1.7.dist-info/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "opencv-python-headless",
+     "version": "4.10.0.84",
+     "license": "Apache Software License; License field: Apache 2.0",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "opencv_python_headless-4.10.0.84.dist-info/LICENSE.txt",
+      "opencv_python_headless-4.10.0.84.dist-info/LICENSE-3RD-PARTY.txt"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "opentelemetry-api",
+     "version": "1.44.0",
+     "license": "Apache-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "opentelemetry_api-1.44.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "mcp"
+    },
+    {
+     "name": "packaging",
+     "version": "26.3",
+     "license": "Apache-2.0 OR BSD-2-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "packaging-26.3.dist-info/licenses/LICENSE",
+      "packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "packaging-26.3.dist-info/licenses/LICENSE.BSD"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "thinc"
+    },
+    {
+     "name": "pandas",
+     "version": "2.3.0",
+     "license": "BSD License; License field: BSD 3-Clause License",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "pandas-2.3.0.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "pillow",
+     "version": "11.2.1",
+     "license": "MIT-CMU",
+     "license_from": "expression",
+     "license_files": [
+      "pillow-11.2.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "plac",
+     "version": "1.4.7",
+     "license": "BSD License",
+     "license_from": "classifier",
+     "license_files": [
+      "plac-1.4.7.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "ginza"
+    },
+    {
+     "name": "platformdirs",
+     "version": "4.11.12",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "platformdirs-4.11.12.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pytools"
+    },
+    {
+     "name": "preshed",
+     "version": "3.0.13",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "preshed-3.0.13.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "protobuf",
+     "version": "7.36.2",
+     "license": "3-Clause BSD License",
+     "license_from": "license-field",
+     "license_files": [
+      "protobuf-7.36.2.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "onnx"
+    },
+    {
+     "name": "pyclipper",
+     "version": "1.4.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "pyclipper-1.4.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-ocr.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "pycparser",
+     "version": "3.0",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "pycparser-3.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "cffi"
+    },
+    {
+     "name": "pycuda",
+     "version": "2026.1",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "pycuda-2026.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-local.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "pydantic",
+     "version": "2.13.5",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "pydantic-2.13.5.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "thinc"
+    },
+    {
+     "name": "pydantic_core",
+     "version": "2.46.5",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "pydantic_core-2.46.5.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pydantic"
+    },
+    {
+     "name": "Pygments",
+     "version": "2.21.0",
+     "license": "BSD-2-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "pygments-2.21.0.dist-info/licenses/LICENSE",
+      "pygments-2.21.0.dist-info/licenses/AUTHORS"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "rich"
+    },
+    {
+     "name": "PyJWT",
+     "version": "2.15.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "pyjwt-2.15.0.dist-info/licenses/LICENSE",
+      "pyjwt-2.15.0.dist-info/licenses/AUTHORS.rst"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "mcp"
+    },
+    {
+     "name": "python-dateutil",
+     "version": "2.9.0.post0",
+     "license": "BSD License, Apache Software License; License field: Dual License",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "python_dateutil-2.9.0.post0.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pandas"
+    },
+    {
+     "name": "python-multipart",
+     "version": "0.0.32",
+     "license": "Apache-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "python_multipart-0.0.32.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "pytools",
+     "version": "2026.1.1",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "pytools-2026.1.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pycuda"
+    },
+    {
+     "name": "pytz",
+     "version": "2026.4",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "pytz-2026.4.dist-info/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pandas"
+    },
+    {
+     "name": "PyYAML",
+     "version": "6.0.3",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "pyyaml-6.0.3.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "omegaconf"
+    },
+    {
+     "name": "rapidocr",
+     "version": "3.9.2",
+     "license": "Apache-2.0",
+     "license_from": "expression",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-ocr-nodeps.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "referencing",
+     "version": "0.37.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "referencing-0.37.0.dist-info/licenses/COPYING"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "regex",
+     "version": "2026.9.10",
+     "license": "Apache-2.0 AND CNRI-Python",
+     "license_from": "expression",
+     "license_files": [
+      "regex-2026.9.10.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "transformers"
+    },
+    {
+     "name": "requests",
+     "version": "2.31.0",
+     "license": "Apache Software License; License field: Apache 2.0",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "requests-2.31.0.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "rfc3339-validator",
+     "version": "0.1.4",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "rfc3339_validator-0.1.4.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "rfc3986-validator",
+     "version": "0.1.1",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "rfc3986_validator-0.1.1.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "rich",
+     "version": "15.0.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "rich-15.0.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "typer"
+    },
+    {
+     "name": "rpds-py",
+     "version": "2026.6.3",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "rpds_py-2026.6.3.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "referencing"
+    },
+    {
+     "name": "ru_core_news_sm",
+     "version": "3.8.0",
+     "license": "MIT",
+     "license_from": "license-field",
+     "license_files": [
+      "ru_core_news_sm-3.8.0.dist-info/LICENSE",
+      "ru_core_news_sm-3.8.0.dist-info/LICENSES_SOURCES"
+     ],
+     "source": "https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl",
+     "named_in": [
+      "deploy/requirements-pc-lang-nodeps.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "safetensors",
+     "version": "0.8.0",
+     "license": "Apache Software License",
+     "license_from": "classifier",
+     "license_files": [
+      "safetensors-0.8.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "transformers"
+    },
+    {
+     "name": "setuptools",
+     "version": "84.0.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "setuptools-84.0.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "thinc"
+    },
+    {
+     "name": "shapely",
+     "version": "2.2.0",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "shapely-2.2.0.dist-info/licenses/LICENSE.txt",
+      "shapely-2.2.0.dist-info/licenses/LICENSE_GEOS"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-ocr.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "shellingham",
+     "version": "1.5.4",
+     "license": "ISC License (ISCL)",
+     "license_from": "classifier",
+     "license_files": [
+      "shellingham-1.5.4.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "typer"
+    },
+    {
+     "name": "siphash24",
+     "version": "1.9",
+     "license": "Apache-2.0 OR LGPL-2.1-or-later",
+     "license_from": "expression",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pytools"
+    },
+    {
+     "name": "six",
+     "version": "1.17.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "six-1.17.0.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "rfc3339-validator"
+    },
+    {
+     "name": "smart_open",
+     "version": "8.0.2",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "smart_open-8.0.2.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "weasel"
+    },
+    {
+     "name": "spacy",
+     "version": "3.8.16",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "spacy-3.8.16.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "spacy-legacy",
+     "version": "3.0.12",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "spacy_legacy-3.0.12.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "spacy-loggers",
+     "version": "1.0.5",
+     "license": "MIT",
+     "license_from": "license-field",
+     "license_files": [
+      "spacy_loggers-1.0.5.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "spacy_pkuseg",
+     "version": "1.0.1",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "spacy_pkuseg-1.0.1.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "srsly",
+     "version": "2.5.4",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "srsly-2.5.4.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "thinc"
+    },
+    {
+     "name": "sse-starlette",
+     "version": "3.4.11",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "sse_starlette-3.4.11.dist-info/licenses/LICENSE",
+      "sse_starlette-3.4.11.dist-info/licenses/AUTHORS"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "mcp"
+    },
+    {
+     "name": "starlette",
+     "version": "1.7.0",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "starlette-1.7.0.dist-info/licenses/LICENSE.md"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "fastapi"
+    },
+    {
+     "name": "SudachiDict-core",
+     "version": "20260723",
+     "license": "Apache-2.0",
+     "license_from": "license-field",
+     "license_files": [
+      "sudachidict_core-20260723.dist-info/licenses/LICENSE-2.0.txt"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "SudachiPy",
+     "version": "0.6.11",
+     "license": "Apache-2.0",
+     "license_from": "license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "sympy",
+     "version": "1.14.0",
+     "license": "BSD License",
+     "license_from": "classifier",
+     "license_files": [
+      "sympy-1.14.0.dist-info/licenses/LICENSE",
+      "sympy-1.14.0.dist-info/licenses/AUTHORS"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "tensorrt",
+     "version": "10.12.0.36",
+     "license": "Other/Proprietary License",
+     "license_from": "classifier",
+     "license_files": [
+      "tensorrt-10.12.0.36.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc-local.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "tensorrt_cu12",
+     "version": "10.12.0.36",
+     "license": "Other/Proprietary License",
+     "license_from": "classifier",
+     "license_files": [
+      "tensorrt_cu12-10.12.0.36.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "tensorrt"
+    },
+    {
+     "name": "tensorrt_cu12_bindings",
+     "version": "10.12.0.36",
+     "license": "Other/Proprietary License",
+     "license_from": "classifier",
+     "license_files": [
+      "tensorrt_cu12_bindings-10.12.0.36.dist-info/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "tensorrt_cu12"
+    },
+    {
+     "name": "tensorrt_cu12_libs",
+     "version": "10.12.0.36",
+     "license": "Other/Proprietary License",
+     "license_from": "classifier",
+     "license_files": [
+      "tensorrt_cu12_libs-10.12.0.36.dist-info/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "tensorrt_cu12"
+    },
+    {
+     "name": "thinc",
+     "version": "8.3.13",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "thinc-8.3.13.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "tokenizers",
+     "version": "0.22.2",
+     "license": "Apache Software License",
+     "license_from": "classifier",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "transformers"
+    },
+    {
+     "name": "torch",
+     "version": "2.7.1",
+     "license": "BSD License; License field: BSD-3-Clause",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "torch-2.7.1.dist-info/LICENSE",
+      "torch-2.7.1.dist-info/NOTICE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "tqdm",
+     "version": "4.70.1",
+     "license": "MPL-2.0 AND MIT",
+     "license_from": "license-field",
+     "license_files": [
+      "tqdm-4.70.1.dist-info/licenses/LICENCE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "transformers",
+     "version": "5.0.0",
+     "license": "Apache 2.0 License",
+     "license_from": "license-field",
+     "license_files": [
+      "transformers-5.0.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "triton",
+     "version": "3.3.1",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "torch"
+    },
+    {
+     "name": "truststore",
+     "version": "0.10.4",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "truststore-0.10.4.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "httpcore2"
+    },
+    {
+     "name": "typer",
+     "version": "0.27.2",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "typer-0.27.2.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "weasel"
+    },
+    {
+     "name": "typer-slim",
+     "version": "0.24.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "typer_slim-0.24.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "huggingface_hub"
+    },
+    {
+     "name": "typing_extensions",
+     "version": "4.16.0",
+     "license": "PSF-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pydantic_core"
+    },
+    {
+     "name": "typing-inspection",
+     "version": "0.4.4",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "typing_inspection-0.4.4.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pydantic"
+    },
+    {
+     "name": "tzdata",
+     "version": "2026.4",
+     "license": "Apache-2.0",
+     "license_from": "license-field",
+     "license_files": [
+      "tzdata-2026.4.dist-info/licenses/LICENSE",
+      "tzdata-2026.4.dist-info/licenses/licenses/LICENSE_APACHE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pandas"
+    },
+    {
+     "name": "urllib3",
+     "version": "2.8.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "urllib3-2.8.0.dist-info/licenses/LICENSE.txt"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "requests"
+    },
+    {
+     "name": "uvicorn",
+     "version": "0.52.4",
+     "license": "BSD-3-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "uvicorn-0.52.4.dist-info/licenses/LICENSE.md"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/requirements-pc.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "wasabi",
+     "version": "1.1.3",
+     "license": "MIT",
+     "license_from": "license-field",
+     "license_files": [
+      "wasabi-1.1.3.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "thinc"
+    },
+    {
+     "name": "weasel",
+     "version": "1.0.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "weasel-1.0.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "spacy"
+    },
+    {
+     "name": "wrapt",
+     "version": "2.5.0",
+     "license": "BSD-2-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "wrapt-2.5.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "smart_open"
+    },
+    {
+     "name": "zh_core_web_sm",
+     "version": "3.8.0",
+     "license": "MIT",
+     "license_from": "license-field",
+     "license_files": [
+      "zh_core_web_sm-3.8.0.dist-info/LICENSE",
+      "zh_core_web_sm-3.8.0.dist-info/LICENSES_SOURCES"
+     ],
+     "source": "https://github.com/explosion/spacy-models/releases/download/zh_core_web_sm-3.8.0/zh_core_web_sm-3.8.0-py3-none-any.whl",
+     "named_in": [
+      "deploy/requirements-pc-lang.txt"
+     ],
+     "required_by": null
+    }
+   ],
+   "examined": "reference",
+   "measured_at": "2026-11-09"
+  },
+  {
+   "label": "app",
+   "python": "CPython 3.10.12",
+   "platform": "linux",
+   "machine": "x86_64",
+   "requirement_files": [
+    "deploy/desktop_preview/packaging/requirements.txt",
+    "deploy/desktop_preview/requirements.txt"
+   ],
+   "packages": [
+    {
+     "name": "altgraph",
+     "version": "0.17.5",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "altgraph-0.17.5.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pyinstaller"
+    },
+    {
+     "name": "attrs",
+     "version": "26.1.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "attrs-26.1.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "jsonschema"
+    },
+    {
+     "name": "jsonschema",
+     "version": "4.25.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "jsonschema-4.25.0.dist-info/licenses/COPYING"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/desktop_preview/packaging/requirements.txt",
+      "deploy/desktop_preview/requirements.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "jsonschema-specifications",
+     "version": "2025.9.1",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "jsonschema"
+    },
+    {
+     "name": "packaging",
+     "version": "26.3",
+     "license": "Apache-2.0 OR BSD-2-Clause",
+     "license_from": "expression",
+     "license_files": [
+      "packaging-26.3.dist-info/licenses/LICENSE",
+      "packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+      "packaging-26.3.dist-info/licenses/LICENSE.BSD"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pyinstaller"
+    },
+    {
+     "name": "pyinstaller",
+     "version": "6.22.2",
+     "license": "GNU General Public License v2 (GPLv2); License field: GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+     "license_from": "classifier+license-field",
+     "license_files": [
+      "pyinstaller-6.22.2.dist-info/licenses/COPYING.txt"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/desktop_preview/packaging/requirements.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "pyinstaller-hooks-contrib",
+     "version": "2026.7",
+     "license": "Apache Software License, GNU General Public License v2 (GPLv2)",
+     "license_from": "classifier",
+     "license_files": [
+      "pyinstaller_hooks_contrib-2026.7.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/desktop_preview/packaging/requirements.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "PySide6",
+     "version": "6.9.2",
+     "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+     "license_from": "license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [
+      "deploy/desktop_preview/packaging/requirements.txt",
+      "deploy/desktop_preview/requirements.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "PySide6_Addons",
+     "version": "6.9.2",
+     "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+     "license_from": "license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "PySide6"
+    },
+    {
+     "name": "PySide6_Essentials",
+     "version": "6.9.2",
+     "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+     "license_from": "license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "PySide6"
+    },
+    {
+     "name": "referencing",
+     "version": "0.37.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "referencing-0.37.0.dist-info/licenses/COPYING"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/desktop_preview/packaging/requirements.txt",
+      "deploy/desktop_preview/requirements.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "rfc3339-validator",
+     "version": "0.1.4",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "rfc3339_validator-0.1.4.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/desktop_preview/packaging/requirements.txt",
+      "deploy/desktop_preview/requirements.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "rfc3986-validator",
+     "version": "0.1.1",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "rfc3986_validator-0.1.1.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [
+      "deploy/desktop_preview/packaging/requirements.txt",
+      "deploy/desktop_preview/requirements.txt"
+     ],
+     "required_by": null
+    },
+    {
+     "name": "rpds-py",
+     "version": "0.30.0",
+     "license": "MIT",
+     "license_from": "expression",
+     "license_files": [
+      "rpds_py-0.30.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "referencing"
+    },
+    {
+     "name": "setuptools",
+     "version": "59.6.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "setuptools-59.6.0.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "pyinstaller"
+    },
+    {
+     "name": "shiboken6",
+     "version": "6.9.2",
+     "license": "LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only",
+     "license_from": "license-field",
+     "license_files": [],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "PySide6"
+    },
+    {
+     "name": "six",
+     "version": "1.17.0",
+     "license": "MIT License",
+     "license_from": "classifier",
+     "license_files": [
+      "six-1.17.0.dist-info/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "rfc3339-validator"
+    },
+    {
+     "name": "typing_extensions",
+     "version": "4.16.0",
+     "license": "PSF-2.0",
+     "license_from": "expression",
+     "license_files": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+     ],
+     "source": "package index",
+     "named_in": [],
+     "required_by": "referencing"
+    }
+   ]
+  }
+ ],
+ "not_examined": [
+  {
+   "name": "fastapi",
+   "named_in": "tests/desktop_preview/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 0.141.1 of the same project"
+  },
+  {
+   "name": "jsonschema",
+   "named_in": "tests/contracts/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 4.26.0 of the same project"
+  },
+  {
+   "name": "numpy",
+   "named_in": "deploy/jetson_active/requirements_jetson.txt",
+   "why": "no jetson environment was examined; the server table lists version 1.26.0 of the same project"
+  },
+  {
+   "name": "numpy",
+   "named_in": "tests/desktop_preview/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 1.26.0 of the same project"
+  },
+  {
+   "name": "opencv-python-headless",
+   "named_in": "deploy/jetson_active/requirements_jetson.txt",
+   "why": "no jetson environment was examined; the server table lists version 4.10.0.84 of the same project"
+  },
+  {
+   "name": "PyGObject",
+   "named_in": "deploy/jetson_active/requirements_jetson.txt",
+   "why": "no jetson environment was examined"
+  },
+  {
+   "name": "python-multipart",
+   "named_in": "tests/desktop_preview/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 0.0.32 of the same project"
+  },
+  {
+   "name": "referencing",
+   "named_in": "tests/contracts/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 0.37.0 of the same project"
+  },
+  {
+   "name": "requests",
+   "named_in": "deploy/jetson_active/requirements_jetson.txt",
+   "why": "no jetson environment was examined; the server table lists version 2.31.0 of the same project"
+  },
+  {
+   "name": "requests",
+   "named_in": "tests/desktop_preview/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 2.31.0 of the same project"
+  },
+  {
+   "name": "rfc3339-validator",
+   "named_in": "tests/contracts/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 0.1.4 of the same project"
+  },
+  {
+   "name": "rfc3986-validator",
+   "named_in": "tests/contracts/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 0.1.1 of the same project"
+  },
+  {
+   "name": "starlette",
+   "named_in": "tests/desktop_preview/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 1.7.0 of the same project"
+  },
+  {
+   "name": "uvicorn",
+   "named_in": "tests/desktop_preview/requirements.txt",
+   "why": "no tests environment was examined; the server table lists version 0.52.4 of the same project"
+  }
+ ]
+}

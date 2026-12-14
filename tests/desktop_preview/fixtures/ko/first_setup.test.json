@@ -1,0 +1,49 @@
+{
+  "shared": {
+    "message": "필수 준비 확인",
+    "title": "기본 감지기",
+    "needed_for": "사람 수",
+    "title_2": "번호판 감지기",
+    "needed_for_2": "글자"
+  },
+  "required_versus_optional_unverified_license_and_consent": {
+    "pattern": "필수",
+    "pattern_2": "선택",
+    "pattern_3": "상업 이용 확인 필요",
+    "pattern_4": "checked_revision|확인한 버전"
+  },
+  "advanced_role_shows_revisions_while_all_roles": {
+    "pattern": "라이선스"
+  },
+  "api_preparation_notes_are_expert_only_while": {
+    "note": "사용자 안내 <b>원문</b>",
+    "note_2": "command_id 와 async:true API 안내 <script>technical</script>",
+    "includes_text": "사용자 안내 &lt;b&gt;원문&lt;/b&gt;",
+    "includes_text_2": "command_id 와 async:true"
+  },
+  "unknown_command_state_never_invents_percent_or": {
+    "pattern": "처리 기록 확인",
+    "pattern_2": "처리 결과를 확인했습니다"
+  },
+  "download_progress_and_cancel_appear_only_when": {
+    "pattern": "남은 시간 약 2분",
+    "pattern_2": "취소 요청됨",
+    "pattern_3": "취소됨",
+    "pattern_4": "받은 파일 확인"
+  },
+  "deployment_waits_for_environment_while_optional_downloads": {
+    "deploy_blocker": "실행 환경 확인 중",
+    "pattern": "확인되면 단추가 켜집니다"
+  },
+  "preparation_stays_readable_before_connection_and_on": {
+    "message": "서버 연결과 지원 범위를 확인해 주세요",
+    "pattern": "서버 연결과 지원 범위를"
+  },
+  "optional_person_relinking_displays_direct_model_metadata": {
+    "title": "사람 재식별 모델",
+    "note": "한 영상·한 세션 안에서만 조각을 잇습니다.",
+    "pattern": "한 영상 안에서 사람의 추적 조각 잇기",
+    "pattern_2": "모델 출처",
+    "pattern_3": "한 영상·한 세션 안에서만"
+  }
+}

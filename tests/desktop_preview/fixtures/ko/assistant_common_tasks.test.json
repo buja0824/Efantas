@@ -1,0 +1,9 @@
+{
+  "common_context_exposes_approved_metadata_and_counts": {
+    "pattern": "사용자가 메시지를 보낼 때",
+    "pattern_2": "새 서버 조회나 실시간 영상이 아니에요"
+  },
+  "proposal_is_inert_until_applied_and_only": {
+    "request": "번호판에 7이 들어간 차를 찾아 줘"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Dockview",
+  "version": "8.6.1",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2021 mathuo",
+  "upstream": "https://github.com/dockview/dockview",
+  "public_entry_package": "dockview",
+  "bundling_note": "The public dockview 8.6.1 ESM entry re-exports dockview-core in full. dockview.js is the unchanged dependency ESM bundle distributed with that public package, stored under a local browser-loadable filename. This is an offline distribution of the public Dockview API, not a separately maintained core API. Enterprise modules are not included.",
+  "usage": {
+    "javascript": "import { createDockview, themeDark } from \"./vendor/dockview/dockview.js\";",
+    "stylesheet": "./vendor/dockview/styles.css"
+  },
+  "packages": [
+    {
+      "name": "dockview",
+      "version": "8.6.1",
+      "registry_tarball": "https://registry.npmjs.org/dockview/-/dockview-8.6.1.tgz",
+      "registry_integrity": "sha512-2WZyTw+Wln7ZX7er4XhH6S9i3InfdbdQZZo/tK26GdQudKn913ctbRN2tkZgXCN9mToGSd5aj8ANp1Lid/MMEQ=="
+    },
+    {
+      "name": "dockview-core",
+      "version": "8.6.1",
+      "registry_tarball": "https://registry.npmjs.org/dockview-core/-/dockview-core-8.6.1.tgz",
+      "registry_integrity": "sha512-DayOT2iM66kwlhxUYgP490UE1moxL8yZD6DVIXcX+LPowE7x537S6gwF/K8iWog+XR+aRvgwI3FJhLn90FJHTQ=="
+    }
+  ],
+  "files": [
+    {
+      "path": "dockview.js",
+      "source_package": "dockview-core",
+      "source_path": "dist/package/main.esm.mjs",
+      "version": "8.6.1",
+      "sha256": "8a502bb840261969b551a4304a482a3f13f1c120ad579cfa52096beac8641e22",
+      "size_bytes": 793783,
+      "modified": false
+    },
+    {
+      "path": "styles.css",
+      "source_package": "dockview",
+      "source_path": "dist/styles/dockview.css",
+      "version": "8.6.1",
+      "sha256": "72a757b4d2d0d0f1e38b928b1343c85a7b09766bb2dc2c16c9e3c880f231545d",
+      "size_bytes": 159552,
+      "modified": false
+    },
+    {
+      "path": "LICENSE.txt",
+      "source_package": "dockview",
+      "source_path": "LICENCE.md",
+      "version": "8.6.1",
+      "sha256": "1d56757fdc06c9b33c0f80821efe4f4b11960dd7fb6544232cff61752101f513",
+      "size_bytes": 1063,
+      "modified": false
+    }
+  ],
+  "dependency_checks": {
+    "external_javascript_imports": false,
+    "dynamic_javascript_imports": false,
+    "css_external_resources": false
+  },
+  "license_note": "LICENSE.txt is copied byte-for-byte from dockview/LICENCE.md; dockview-core supplies the same license text."
+}

@@ -1,0 +1,25 @@
+{
+  "shared": {
+    "app_capture_source_label": "표시 이름(선택)",
+    "app_capture_source_mode": "full|window|region(화면, 선택)",
+    "app_capture_how": "source.from = 'app' 으로 세션을 시작하면 서버는 아무것도 열지 않습니다. 응답의 ingest(경로·토큰)대로 앱이 JPEG 프레임을 보냅니다 — 캡처·클립·실행은 서버가 직접 잡는 세션과 같습니다. 서버의 OS·화면 환경과 상관없습니다",
+    "app_capture_ingest": "GET /api/v1/sessions/sources 의 app.ingest",
+    "how": "GET /api/v1/sessions/sources(모니터·창·카메라) → POST /api/v1/sessions {kind, source, fps?, buffer_s?, consent: {capture: true}} → session.input_id 를 작업 명세의 inputs 로(kind camera|screen). 정지 POST /api/v1/sessions/{id}/stop",
+    "use_0": "POST /api/v1/inputs {from_session, seconds_ago?} → 질문 시점 사진 입력",
+    "use_1": "POST /api/v1/inputs {from_session, clip_s} → 최근 N초 영상 입력(영상 경로로 분석)",
+    "use_2": "세션 입력으로 count·find·track 계획 → source.session 이 duration_s(계획 수정, 기본 20초) 동안 지켜봅니다",
+    "use_3": "세션 입력으로 count + aggregate.scope frame → source.session_frame 이 '지금' 장면 한 장을 잡아 사진 경로로 셉니다(잡은 장면은 성공한 실행의 근거로만 남습니다. 결과의 frame_index 는 세션의 프레임 번호입니다)",
+    "consent": "세션 시작은 사용자가 앱에서 켤 때만(consent.capture=true). MCP 에는 시작 도구가 없습니다",
+    "preview": "POST /api/v1/sessions/preview {source, consent: {capture: true}, max_side?, select?} → 화면 한 장(JPEG, 저장 안 함) + X-Efantas-Preview 헤더(screen_rect·preview_size·scale·region_rect). 영역을 고르는 용도이고 1분에 6번까지",
+    "storage": "프레임은 메모리 버퍼에만 — 캡처·클립·실행 근거로 고른 장면만 저장. 유휴 5분·최대 60분에 스스로 꺼집니다",
+    "also": "카메라 안내",
+    "how_2": "앱 입력 방법",
+    "note": "앱 입력 안내",
+    "note_2": "전송 안내",
+    "storage_2": "저장 안내"
+  },
+  "capture_guidance_outside_the_existing_session_consent": {
+    "how": "번역된 캡처 안내",
+    "then_text": "다음 안내"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:efantas:contracts:v0:run",
+  "title": "Efantas RunRecord v0",
+  "description": "One server-owned execution of an immutable plan snapshot. Transport connectivity is not an execution state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "run_id",
+    "task_id",
+    "plan_id",
+    "plan_revision",
+    "plan_sha256",
+    "command_id",
+    "server_instance_id",
+    "device_id",
+    "input_ids",
+    "state",
+    "readiness",
+    "quality",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "spec_version": { "const": "efantas.run/v0" },
+    "run_id": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" },
+    "task_id": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" },
+    "plan_id": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" },
+    "plan_revision": { "type": "integer", "minimum": 1 },
+    "plan_sha256": {
+      "$ref": "urn:efantas:contracts:v0:common#/$defs/sha256",
+      "description": "SHA-256 of the immutable plan snapshot used by this run, not a reference to the latest editable plan."
+    },
+    "command_id": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" },
+    "server_instance_id": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" },
+    "device_id": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" },
+    "input_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" }
+    },
+    "state": {
+      "enum": [
+        "queued",
+        "preparing",
+        "running",
+        "cancelling",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "interrupted"
+      ]
+    },
+    "readiness": { "$ref": "urn:efantas:contracts:v0:common#/$defs/readiness" },
+    "quality": { "$ref": "urn:efantas:contracts:v0:common#/$defs/quality" },
+    "created_at": { "$ref": "urn:efantas:contracts:v0:common#/$defs/timestamp" },
+    "updated_at": { "$ref": "urn:efantas:contracts:v0:common#/$defs/timestamp" },
+    "started_at": { "$ref": "urn:efantas:contracts:v0:common#/$defs/timestamp" },
+    "finished_at": { "$ref": "urn:efantas:contracts:v0:common#/$defs/timestamp" },
+    "cancellation_reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional explanation of a cancellation request; it is not an execution error."
+    },
+    "recovery": { "$ref": "#/$defs/recovery" },
+    "node_states": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/node_state" }
+    },
+    "error": { "$ref": "urn:efantas:contracts:v0:common#/$defs/error" },
+    "result": { "$ref": "#/$defs/result" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "state": { "enum": ["succeeded", "failed", "cancelled", "interrupted"] } },
+        "required": ["state"]
+      },
+      "then": { "required": ["finished_at"] },
+      "else": { "not": { "required": ["finished_at"] } }
+    },
+    {
+      "if": {
+        "properties": { "state": { "const": "succeeded" } },
+        "required": ["state"]
+      },
+      "then": {
+        "required": ["result"],
+        "properties": {
+          "result": { "properties": { "complete": { "const": true } } }
+        }
+      },
+      "else": {
+        "properties": {
+          "result": { "properties": { "complete": { "const": false } } }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "state": { "enum": ["failed", "interrupted"] } },
+        "required": ["state"]
+      },
+      "then": { "required": ["error"] },
+      "else": { "not": { "required": ["error"] } }
+    }
+  ],
+  "$defs": {
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "attempt", "limit"],
+      "properties": {
+        "state": { "enum": ["none", "pending", "retrying", "recovered", "exhausted"] },
+        "attempt": { "type": "integer", "minimum": 0 },
+        "limit": { "type": "integer", "minimum": 0 },
+        "reason": { "type": "string", "minLength": 1 }
+      },
+      "description": "Recovery metadata does not change a terminal run into a live run. The service validates attempt <= limit and its retry policy."
+    },
+    "node_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node_id", "state"],
+      "properties": {
+        "node_id": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" },
+        "state": { "enum": ["pending", "running", "succeeded", "failed", "skipped", "cancelled"] },
+        "started_at": { "$ref": "urn:efantas:contracts:v0:common#/$defs/timestamp" },
+        "finished_at": { "$ref": "urn:efantas:contracts:v0:common#/$defs/timestamp" },
+        "error": { "$ref": "urn:efantas:contracts:v0:common#/$defs/error" },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "state": { "const": "failed" } },
+            "required": ["state"]
+          },
+          "then": { "required": ["error"] },
+          "else": { "not": { "required": ["error"] } }
+        }
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["complete", "summary", "data", "evidence_ids"],
+      "properties": {
+        "complete": {
+          "type": "boolean",
+          "description": "True only after all requested processing finishes successfully. This is not a claim that observations are correct or that quality is confirmed."
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "data": { "$ref": "urn:efantas:contracts:v0:data" },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "urn:efantas:contracts:v0:common#/$defs/id" }
+        }
+      }
+    }
+  }
+}

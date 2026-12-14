@@ -1,0 +1,13 @@
+{
+ "Helpers.test_scoring_helpers.1": "15:05 정문 왼쪽에서 검은 상의 인물을 확인했습니다.",
+ "Helpers.test_scoring_helpers.2": "정문에서 확인했습니다. 확신도 0.86입니다.\n현장 확인을 권합니다.",
+ "Helpers.test_scoring_helpers.3": "<think>음</think> 답",
+ "FakeRound.test_report_and_chat_rules.1": "2026-10-09 15:05 정문 왼쪽에서 검은 상의 인물이 확인됐습니다. 상의 색 확신도는 0.86입니다. 현장 확인을 권합니다.",
+ "FakeRound.test_report_and_chat_rules.2": "15:07 주차장 가운데에서 검은 상의 인물이 확인됐습니다. 하의는 흰색이 아니라 파란색일 가능성이 있습니다. 질의 수정을 제안합니다.",
+ "FakeRound.test_report_and_chat_rules.3": "15:09 입구 오른쪽에서 번호판이 감지됨(신뢰도 0.62)입니다. 추가 카메라 확인을 권합니다.",
+ "FakeRound.test_report_and_chat_rules.4": "일치 이벤트는 3건입니다. cam1 2건, cam2 1건입니다.",
+ "FakeRound.test_report_and_chat_rules.5": "로그에 없음 — 빨간 차 기록은 없습니다.",
+ "FakeRound.test_report_rule_rejects_internal_names.1": "정문에서 top_color label=black prob=0.86 hit=true 인 인물이 있습니다. 확인 바랍니다.",
+ "NoFallback.test_external_measurement_blocks_local_fallback.1": "외부 API",
+ "NoFallback.test_external_measurement_blocks_local_fallback.2": "로컬 sLLM"
+}

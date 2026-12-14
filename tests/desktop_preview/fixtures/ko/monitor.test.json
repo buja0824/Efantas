@@ -1,0 +1,14 @@
+{
+  "freshness_is_based_on_elapsed_observation_time": {
+    "expected": "영상 수신 중",
+    "pattern": "지연",
+    "expected_2": "마지막 수신 화면",
+    "pattern_2": "연결 확인"
+  },
+  "missing_or_malformed_ages_never_claim_a": {
+    "expected": "수신 영상 없음"
+  },
+  "camera_ids_and_non_numeric_metrics_remain": {
+    "includes_text": "추론 정보 없음"
+  }
+}

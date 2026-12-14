@@ -1,0 +1,29 @@
+{
+  "shared": {
+    "request_text": "사람을 찾아줘"
+  },
+  "guide_covers_llm_and_device_connection_before": {
+    "pattern": "지금은 앱의 기본 안내입니다",
+    "pattern_2": "서버의 로컬 LLM은 요청 해석에 사용할 수 있습니다"
+  },
+  "next_step_preserves_order_from_request_through": {
+    "request_text": "사람 수를 세어줘",
+    "request_text_2": "새 조건",
+    "questions_text": "무슨 색인가요?"
+  },
+  "busy_and_active_runs_pause_guidance_terminal": {
+    "pattern": "실행 현황 보기"
+  },
+  "server_input_task_plan_revision_and_run": {
+    "reason": "시작 확인"
+  },
+  "approved_guide_proposals_reveal_controls_and_focus": {
+    "reason": "현재 단계를 확인하세요."
+  },
+  "asking_the_llm_opens_its_pane_but": {
+    "value": "작성 중인 질문을 남겨 주세요.",
+    "expected": "작성 중인 질문을 남겨 주세요.",
+    "pattern": "연결부터 분석 결과 확인까지 안내",
+    "pattern_2": "분석 시작"
+  }
+}

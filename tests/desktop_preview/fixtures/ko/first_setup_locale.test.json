@@ -1,0 +1,23 @@
+{
+  "shared": {
+    "message": "서버 상태 원문",
+    "title": "서버 기본 감지기 원문",
+    "needed_for": "서버 쓰임 원문",
+    "note": "서버 고지 원문",
+    "note_2": "원래 고지",
+    "command": "<서버 파이썬> install.py",
+    "note_3": "서버 설명"
+  },
+  "english_preparation_labels_cover_all_roles_while": {
+    "command": "<서버 파이썬> install.py",
+    "text": "서버 기본 감지기 원문",
+    "text_2": "서버 고지 원문",
+    "text_3": "&lt;서버 파이썬&gt;",
+    "includes_text": "서버 설명",
+    "includes_text_2": "원래 고지"
+  },
+  "locale_repaint_preserves_checked_consent_and_does": {
+    "message": "필수 준비와 선택 기능을 확인해 주십시오.",
+    "text": "필수 준비와 선택 기능을 확인해 주세요."
+  }
+}

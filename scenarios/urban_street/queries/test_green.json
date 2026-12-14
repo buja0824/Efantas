@@ -1,0 +1,50 @@
+{
+  "query_id": "test_green_worker",
+  "description": "Green (fluorescent) top, dark hair, male — for checking against the test video",
+  "model": "openai/clip-vit-base-patch32",
+  "groups": [
+    {
+      "name": "top_color",
+      "region": "upper",
+      "template": "a photo of a person wearing a {} top",
+      "labels": [
+        "red",
+        "green",
+        "blue",
+        "yellow",
+        "black",
+        "white",
+        "orange",
+        "gray"
+      ],
+      "target": "green"
+    },
+    {
+      "name": "hair",
+      "region": "head",
+      "template": "a photo of a person with {} hair",
+      "labels": [
+        "blond",
+        "black",
+        "brown",
+        "gray",
+        "red"
+      ],
+      "target": "black"
+    },
+    {
+      "name": "gender",
+      "region": "full",
+      "template": "a photo of a {}",
+      "labels": [
+        "man",
+        "woman"
+      ],
+      "target": "man"
+    }
+  ],
+  "match_rule": {
+    "min_groups": 2,
+    "min_prob": 0.45
+  }
+}

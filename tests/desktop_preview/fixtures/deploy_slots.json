@@ -1,0 +1,62 @@
+{
+  "SLOTS": {
+    "edge_llm": {
+      "name": "edge_llm",
+      "families": [
+        "gguf"
+      ],
+      "label": "Edge reporting sLLM"
+    },
+    "detector": {
+      "name": "detector",
+      "families": [
+        "rtdetr",
+        "owlvit"
+      ],
+      "label": "Primary detection stage",
+      "requires_role": {
+        "owlvit": "detect"
+      }
+    },
+    "detector2": {
+      "name": "detector2",
+      "families": [
+        "rtdetr",
+        "owlvit"
+      ],
+      "label": "Additional detection stage",
+      "requires_role": {
+        "owlvit": "detect"
+      }
+    },
+    "matcher": {
+      "name": "attribute_matcher",
+      "families": [
+        "clip"
+      ],
+      "label": "Primary attribute matching stage"
+    },
+    "verifier": {
+      "name": "verifier",
+      "families": [
+        "clip"
+      ],
+      "label": "Conditional attribute verification stage"
+    },
+    "owl_verifier": {
+      "name": "owl_verifier",
+      "families": [
+        "owlvit"
+      ],
+      "label": "Conditional open-vocabulary verification stage"
+    }
+  },
+  "SLOT_LABEL_KEYS": {
+    "edge_llm": "compatibility.slot.edge_llm",
+    "detector": "native.p2.analysis.model_deploy.2153dab431",
+    "detector2": "native.p2.analysis.model_deploy.3f70327329",
+    "matcher": "native.p2.analysis.model_deploy.c6106eedf4",
+    "verifier": "native.p2.analysis.model_deploy.48650f29b8",
+    "owl_verifier": "native.p2.analysis.model_deploy.4f80b64173"
+  }
+}

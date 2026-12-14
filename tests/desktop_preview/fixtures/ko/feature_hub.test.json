@@ -1,0 +1,33 @@
+{
+  "six_purpose_categories_preserve_every_function_and": {
+    "pattern": "서로 다른 실행 기록과 모델 설정"
+  },
+  "search_reaches_concrete_nested_camera_model_llm": {
+    "text": "USB캠",
+    "text_2": "창 캡처",
+    "text_3": "로컬 LLM",
+    "text_4": "검수",
+    "text_5": "비용",
+    "text_6": "자동 시작",
+    "search_text": "없는 기능 이름"
+  },
+  "search_and_purpose_filtering_retain_keyboard_links": {
+    "search_text": "검수"
+  },
+  "ime_composition_updates_query_once_it_ends": {
+    "value": "모델"
+  },
+  "photo_navigation_obeys_the_existing_prerequisite_guard": {
+    "pattern": "이전 단계\\(입력 선택\\)"
+  },
+  "capture_unsupported_by_the_connected_server_explains": {
+    "pattern": "실시간 입력을 아직 사용할 수 없습니다"
+  },
+  "missing_conditional_sections_show_a_specific_temporary": {
+    "pattern": "수색 계획이 아직 없습니다"
+  },
+  "context_navigation_is_brief_labels_mixed_engines": {
+    "pattern": "공통 분석과 기기 수색",
+    "includes_text": "함께 쓰는 기능"
+  }
+}

@@ -1,0 +1,644 @@
+{
+  "assistant_request_fills_only_the_local_draft": {
+    "prepare_request_text": "번호판에 7이 들어간 차량을 찾아 줘",
+    "pattern": "분석은 아직 시작하지 않았습니다"
+  },
+  "assistant_draft_changes_are_blocked_during_active": {
+    "prepare_request_text": "새 요청"
+  },
+  "assistant_never_overwrites_unsent_local_work_and": {
+    "set_draft_text": "내가 쓰던 요청",
+    "prepare_request_text": "다른 요청",
+    "expected": "내가 쓰던 요청",
+    "prepare_request_text_2": "내가 쓰던 요청",
+    "request_text": "이전 요청",
+    "set_draft_text_2": "수정 중인 요청",
+    "prepare_request_text_3": "추천 요청",
+    "expected_2": "수정 중인 요청",
+    "prepare_request_text_4": "새 요청"
+  },
+  "natural_request_and_explicit_confirmation_never_start": {
+    "set_draft_text": "이 사진에 사람이 몇 명 있어?",
+    "text": "이 사진에 사람이 몇 명 있어?"
+  },
+  "changed_input_invalidates_both_local_confirmation_and": {
+    "set_draft_text": "번호판 7을 찾아줘",
+    "pattern": "입력 내용을 수정했습니다"
+  },
+  "clarification_choices_keep_original_text_and_require": {
+    "request_text": "이거 뭐야?",
+    "action_text": "사람 수",
+    "set_draft_text": "사람 수를 세어 줘",
+    "text": "이거 뭐야?",
+    "text_2": "사람 수를 세어 줘",
+    "set_draft_text_2": "가려진 사람도 포함",
+    "text_3": "가려진 사람도 포함"
+  },
+  "periodic_native_snapshots_preserve_unsent_text_and": {
+    "set_draft_text": "아직 작성 중인 요청",
+    "set_draft_text_2": "12가3456",
+    "message": "조회 갱신",
+    "pattern": "아직 작성 중인 요청",
+    "pattern_2": "12가3456",
+    "text": "12가3456"
+  },
+  "quota_exhausted_has_no_retry_and_llm": {
+    "pattern": "결제 정보와 사용 한도",
+    "request_text": "사람 수",
+    "message": "잠시 실패",
+    "pattern_2": "다시 해석하기",
+    "text": "사람 수"
+  },
+  "unsupported_plans_retain_reasons_and_alternatives_while": {
+    "pattern": "지원하지 않는 요청",
+    "pattern_2": "다른 방법"
+  },
+  "collected_reference_policy_refusal_preserves_server_reason": {
+    "pattern": "설정에서 수집 참조 사용 켜기",
+    "pattern_2": "직접 넣은 참조 더하기",
+    "pattern_3": "녹화 영상이나 사진에서는 사용할 수 있습니다",
+    "pattern_4": "새 계획을 만들어 주세요",
+    "message": "서버에서 거절한 사유",
+    "includes_text": "서버에서 거절한 사유"
+  },
+  "plan_quality_prominently_quotes_collected_reference_exclusions": {
+    "scope": "실시간 입력이라 인터넷에서 수집한 참조 12장은 쓰지 않았다('수집한 참조로 실시간 식별'이 꺼져 있다).",
+    "pattern": "수집한 참조 12장은 쓰지 않았다",
+    "pattern_2": "제외한 이유를 확인하지 못했습니다",
+    "pattern_3": "직접 넣은 참조만 사용합니다",
+    "scope_2": "수집한 참조의 정확도는 확인되지 않았다",
+    "scope_3": "수집한 참조 1장은 쓰지 않았다(<script>bad</script>)"
+  },
+  "live_camera_and_screen_input_are_not": {
+    "text": "실시간 카메라",
+    "text_2": "실시간 화면 캡처",
+    "pattern": "실시간 입력 선택됨",
+    "pattern_2": "연결한 서버의 캡처 세션",
+    "pattern_3": "사진 등록됨"
+  },
+  "tracking_choices_follow_advertised_input_and_condition": {
+    "includes_text": ">이 대상 추적</button>"
+  },
+  "missing_appearance_scope_does_not_claim_advertised": {
+    "pattern": "속성 조건",
+    "pattern_2": "번호판 글자",
+    "pattern_3": "등장 횟수 집계를 지원하지",
+    "pattern_4": "의상·글자 조건, 타임라인은 아직"
+  },
+  "task_review_preserves_every_role_condition_strict": {
+    "text": "빈 키 제거",
+    "pattern": "엄격한 판정",
+    "pattern_2": "상업적 이용 가능 모델만",
+    "pattern_3": "해석에 사용한 가정",
+    "pattern_4": "형식 보정 내역",
+    "pattern_5": "샘플 규칙으로 해석"
+  },
+  "ready_and_unconfirmed_quality_are_shown_together": {
+    "pattern": "실행 가능",
+    "pattern_2": "정확도 확인 안 됨",
+    "pattern_3": "실행 가능 여부와 결과의 정확도는 다릅니다"
+  },
+  "successful_zero_remains_zero_and_complete_incomplete": {
+    "pattern": "분석 완료",
+    "pattern_2": "완료 결과",
+    "pattern_3": "부분 결과",
+    "pattern_4": "부분 집계"
+  },
+  "plate_groups_associate_by_full_input_frame": {
+    "pattern": "판단할 수 없는 대상 4개는 집계에서 제외",
+    "pattern_2": "번호판을 찾지 못했습니다"
+  },
+  "literal_request_comparison_value_and_ocr_text": {
+    "request": "문자 A—B 찾기",
+    "pattern": "문자 A—B 찾기",
+    "pattern_2": "글자 <span data-preserve-text data-task-condition-value>A—B<\\/span>"
+  },
+  "read_only_old_server_disconnected_and_busy": {
+    "pattern": "서버를 업데이트",
+    "pattern_2": "조회만 가능"
+  },
+  "every_workspace_role_uses_the_native_connection": {
+    "pattern": "분석할 서버에 먼저 연결해 주세요"
+  },
+  "cancelling_is_not_complete_and_cannot_issue": {
+    "pattern": "취소 요청을 처리하고 있습니다",
+    "pattern_2": "자동으로 재실행하지 않습니다"
+  },
+  "reconnection_and_history_only_select_existing_runs": {
+    "pattern": "실행이 중복되지 않습니다"
+  },
+  "shared": {
+    "reason": "서버 상세 근거: 기준 0.85, 측정 정밀도 0.87",
+    "note": "아직 측정하지 않음",
+    "request": "모자를 쓴 사람 찾기",
+    "policy": "사용자 선택만 실행",
+    "title": "외부 VLM으로 다시 보기",
+    "what_is_sent": "객체 크롭과 질문",
+    "basis": "시험 기록",
+    "title_2": "직접 보고 고르기",
+    "meaning": "등록 탐지기 또는 개방 어휘",
+    "meaning_2": "탐지 점수 기준",
+    "meaning_3": "재검증기 사용",
+    "note_2": "영상 count(unique_tracks)·find, 조건 없음",
+    "scope": "요청 가운데 소파 위인지는 반영하지 않았다. 또렷한 인쇄 글자만 읽는다.",
+    "summary": "글자를 읽었습니다."
+  },
+  "attribute_observations_remain_with_the_exact_same": {
+    "pattern": "최종 판정",
+    "pattern_2": "측정상 신뢰 부족",
+    "pattern_3": "서버 상세 근거",
+    "pattern_4": "관측된 1위 라벨",
+    "pattern_5": "이 대상의 정확도나 측정 정밀도를 뜻하지 않습니다"
+  },
+  "quality_table_distinguishes_measured_precision_unreliable_unmeasured": {
+    "scope": "서로 다른 공개 데이터셋의 측정이며 이 사진의 정확도가 아닙니다.",
+    "pattern": "측정 정밀도",
+    "pattern_2": "측정상 신뢰 부족",
+    "pattern_3": "측정 없음",
+    "pattern_4": "이 사진의 정확도는 확인되지 않았습니다",
+    "pattern_5": "서로 다른 공개 데이터셋",
+    "pattern_6": ">서버 측정값<\\/span>"
+  },
+  "profile_selection_sends_the_literal_choice_and": {
+    "set_draft_text": "모자 쓴 사람을 찾아줘",
+    "text": "모자 쓴 사람을 찾아줘",
+    "request_text": "모자 쓴 사람을 찾아줘",
+    "question": "어떤 모자?",
+    "options_text": "헬멧",
+    "action_text": "헬멧",
+    "text_2": "헬멧",
+    "request_text_2": "모자 요청",
+    "message": "연결 실패",
+    "text_3": "모자 요청",
+    "pattern": "앱을 실행한 PC와 다른 기기일 수 있습니다"
+  },
+  "old_servers_do_not_silently_ignore_an": {
+    "set_draft_text": "사람 수",
+    "pattern": "서버를 업데이트",
+    "text": "사람 수"
+  },
+  "profiles_use_the_published_interpretation_contract_independently": {
+    "set_draft_text": "사람 수",
+    "text": "사람 수",
+    "pattern": "서버 PC"
+  },
+  "unavailable_local_profile_is_disabled_and_links": {
+    "set_draft_text": "사람 수"
+  },
+  "sample_allows_only_auto_and_unknown_or": {
+    "pattern": "실제 LLM을 호출하지 않습니다",
+    "set_draft_text": "사람 수"
+  },
+  "legacy_unbound_cancel_requires_explicit_server_verification": {
+    "pattern": "서버 확인 후 중지 다시 요청"
+  },
+  "published_cancel_mismatch_preserves_its_explanation_and": {
+    "pattern": "서버가 바뀌었습니다"
+  },
+  "response_labels_use_actual_profile_model_and": {
+    "pattern": "연결한 서버의 로컬 LLM",
+    "pattern_2": "크레딧·사용 한도 문제",
+    "pattern_3": "외부 LLM 연결에 실패",
+    "pattern_4": "응답에 해석 경로가 없습니다",
+    "pattern_5": "연결한 서버에서 로컬 LLM"
+  },
+  "attribute_form_submits_exact_capability_values_as": {
+    "pattern": "같은 대상의 모든 조건",
+    "pattern_2": "상의 색"
+  },
+  "unsupported_values_cannot_be_widened_or_silently": {
+    "pattern": "다른 값으로 자동 대체하지 않습니다"
+  },
+  "person_and_vehicle_crop_evidence_is_shown": {
+    "pattern": "<img[^>]+alt=\"대상 영역\"",
+    "pattern_2": "번호판 영역"
+  },
+  "text_and_profile_edits_made_while_interpretation": {
+    "set_draft_text": "사람 수를 세어줘",
+    "set_draft_text_2": "차량 수를 세어줘",
+    "pattern": "입력 내용을 수정했습니다",
+    "text": "차량 수를 세어줘"
+  },
+  "native_submission_rejection_cannot_revive_the_previously": {
+    "message": "128자 이내로 입력해 주세요."
+  },
+  "interpretation_warnings_precede_consent_escape_remote_text": {
+    "message": "<img src=x> 자전거가 빠짐",
+    "message_2": "상업 조건 누락",
+    "index_of_text": "요청에서 빠진 내용",
+    "pattern": "찾을 대상이 빠졌을 수",
+    "pattern_2": "실행 제약이 빠졌을 수",
+    "pattern_3": "상업 조건 누락"
+  },
+  "new_interpretation_warnings_revoke_old_consent_for": {
+    "message": "추가 확인"
+  },
+  "a_new_warning_on_an_already_prepared": {
+    "message": "상업 조건 누락"
+  },
+  "open_vocabulary_plan_names_english_queries_and": {
+    "pattern": "개방 어휘 탐지",
+    "pattern_2": "영어 이름으로 찾음: <strong>tumbler",
+    "pattern_3": "속성을 확인할 물건"
+  },
+  "new_object_color_form_follows_server_capability": {
+    "pattern": "찾을 물건의 영어 이름",
+    "pattern_2": "아직 측정하지 않음",
+    "pattern_3": "분홍"
+  },
+  "object_nouns_are_not_translated_lowercased_injected": {
+    "text": "텀블러",
+    "set_draft_text": "텀블러",
+    "expected": "텀블러"
+  },
+  "beanie_and_material_values_remain_capability_driven": {
+    "pattern": "비니",
+    "pattern_2": "겉옷 재질",
+    "pattern_3": "가죽"
+  },
+  "dataset_source_and_extended_unreliable_reasons_stay": {
+    "pattern": "측정상 신뢰 부족",
+    "pattern_2": "측정 자료"
+  },
+  "improvement_options_costs_and_trial_evidence_render": {
+    "pattern": "모름 개선하기",
+    "pattern_2": "선택 사항",
+    "pattern_3": "예상 비용 \\(USD\\)",
+    "pattern_4": "‘아니오’ 정밀도",
+    "pattern_5": "현재 사진의 정확도를 뜻하지 않습니다",
+    "pattern_6": "외부로 이미지 전송"
+  },
+  "identical_polling_keeps_current_consent_and_edited": {
+    "set_draft_text": "작성 중",
+    "message": "상태 갱신",
+    "expected": "작성 중"
+  },
+  "same_frame_annotated_preview_uses_original_bbox": {
+    "pattern": "분석 표시가 포함된 사진",
+    "pattern_2": "서버에 모인 보정 기록",
+    "pattern_3": "20건 이상이면"
+  },
+  "negative_comparison_is_shown_as_requested_predicate": {
+    "pattern": "모자.*\\(해당하지 않음\\)",
+    "pattern_2": "원래 요청"
+  },
+  "review_targets_paginate_24_conditions_and_embed": {
+    "pattern": "80개 조건 중 1~24",
+    "pattern_2": "80개 조건 중 25~48"
+  },
+  "receipt_only_history_shows_unknown_state_permits": {
+    "pattern": "저장된 기록: 내용 확인 필요",
+    "pattern_2": "개선 기록 완료"
+  },
+  "vlm_answers_and_reviewed_results_stay_separate": {
+    "pattern": "원래 결과",
+    "pattern_2": "개선 기록의 결과",
+    "pattern_3": "확인 오류",
+    "pattern_4": "‘아니오’와 ‘모름’은 원래 판정을 바꾸지 않습니다"
+  },
+  "unknown_saved_statuses_block_a_new_costly": {
+    "pattern": "진행 상태를 확인한 뒤"
+  },
+  "plan_editing_offers_only_declared_safe_fields": {
+    "pattern": "실행 방법 조정",
+    "pattern_2": "등록 탐지기",
+    "pattern_3": "개방 어휘 탐지",
+    "pattern_4": "모델 버전",
+    "pattern_5": "확인할 계획 버전"
+  },
+  "plan_edits_remain_local_on_polls_clear": {
+    "message": "조회 갱신"
+  },
+  "new_plan_approval_is_an_explicit_action": {
+    "message": "최신 r2",
+    "pattern": "다시 승인해 주세요"
+  },
+  "a_plan_null_unsupported_edit_has_readable": {
+    "message": "이 방법으로 실행할 수 없음",
+    "pattern": "지원하지 않는 요청",
+    "pattern_2": "계획 버전 undefined|data-photo-action=\"confirm-plan\""
+  },
+  "plan_writes_and_confirmation_stay_blocked_for": {
+    "set_draft_text": "새 의도"
+  },
+  "config_changes_explain_the_blocked_old_run": {
+    "message": "도메인 설정 변경",
+    "pattern": "모델이나 판정 설정이 바뀌어",
+    "pattern_2": "새 계획 만들기로 이동",
+    "pattern_3": "자동으로 다시 시작하지 않습니다"
+  },
+  "declared_clean_crop_never_falls_back_to": {
+    "pattern": "대상 영역 불러오기",
+    "pattern_2": "대상 영역"
+  },
+  "changed_quotes_clear_consent_show_fresh_estimate": {
+    "message": "새 견적",
+    "pattern": "새 예상 비용"
+  },
+  "missing_and_malformed_vlm_quotes_cannot_authorize": {
+    "pattern": "유효한 견적을 받지 못했습니다"
+  },
+  "translated_quote_error_messages_preserve_manual_choices": {
+    "message": "견적이 바뀌었어요.",
+    "text": "견적이 바뀌었어요."
+  },
+  "server_improvement_records_are_visible_without_local": {
+    "pattern": "서버의 개선 기록 mcp-one"
+  },
+  "legacy_improvement_records_remain_readable_but_do": {
+    "pattern": "이전 기록에는 서버·견적 확인 정보가 없어",
+    "pattern_2": "최신 방법과 견적을 다시 확인"
+  },
+  "interrupted_improvements_stay_terminal_explain_restart_and": {
+    "message": "중단",
+    "pattern": "개선 중단",
+    "pattern_2": "자동으로 다시 실행하지 않습니다"
+  },
+  "lost_improvement_receipt_offers_read_only_by": {
+    "pattern": "처리 결과 확인"
+  },
+  "video_input_extension_and_upload_limits_follow": {
+    "pattern": "사진·영상 분석",
+    "pattern_2": "512 MB가 넘는 영상",
+    "pattern_3": "영상 등록됨"
+  },
+  "video_form_submits_exact_generic_target_with": {
+    "pattern": "사진·영상",
+    "pattern_2": "영상 양식",
+    "pattern_3": "등장 횟수 집계를 지원하지 않습니다"
+  },
+  "video_target_capability_rejects_unsafe_or_translated": {
+    "text": "개"
+  },
+  "video_natural_language_keeps_original_request_and": {
+    "set_draft_text": "이 영상에 개가 몇 번 등장해?",
+    "text": "이 영상에 개가 몇 번 등장해?",
+    "pattern": "지원하지 않는 요청"
+  },
+  "video_block_view_shows_sample_cap_and": {
+    "text": "영상 읽기",
+    "text_2": "영상 대상 추적",
+    "text_3": "목표 표본 속도",
+    "text_4": "최대 표본 장수",
+    "text_5": "상자 겹침 기준",
+    "text_6": "끊김 허용 시간",
+    "text_7": "최소 관측 장수",
+    "pattern": "실제 처리 속도는 완료된 실행 기록",
+    "pattern_2": "읽기 전용",
+    "pattern_3": "속성 재검증기",
+    "pattern_4": "등록 탐지기"
+  },
+  "default_automatic_score_survives_polls_and_manual": {
+    "message": "갱신"
+  },
+  "video_count_and_task_scope_explicitly_mean": {
+    "pattern": "서로 다른 추적 수",
+    "pattern_2": "실제 개체 수를 확정한 값이 아닙니다",
+    "pattern_3": "한 장면에 동시에 보인 최대 수는 12개",
+    "pattern_4": "동시 최대 수와 처리 범위는 위 서버 요약",
+    "pattern_5": "집계 기준<\\/dt><dd>서로 다른 추적 수",
+    "pattern_6": "표시할 추적이 없습니다"
+  },
+  "video_evidence_loads_only_on_user_click": {
+    "pattern": "대표 시각 \\(초\\)",
+    "pattern_2": "탐지 점수",
+    "pattern_3": "대표 장면 \\(0.4초\\)"
+  },
+  "video_progress_exposes_actual_block_state_and": {
+    "pattern": "지금 처리하는 작업",
+    "pattern_2": "영상 대상 추적",
+    "pattern_3": "서버에서 처리 비율을 제공하지 않습니다"
+  },
+  "video_result_keeps_photo_only_improvements_hidden": {
+    "pattern": "모름 개선하기|개선 방법 확인"
+  },
+  "video_track_pagination_renders_at_most_24": {
+    "pattern": "80개 추적 중 1~24",
+    "pattern_2": "80개 추적 중 25~48"
+  },
+  "bound_timeline_renders_segment_times_appearance_scope": {
+    "pattern": "등장 횟수",
+    "pattern_2": "0.00초.*24.60초",
+    "pattern_3": "흑백: 재등장",
+    "pattern_4": "7.80초까지만 처리한 부분 결과",
+    "pattern_5": "최대 표본 장수에 도달",
+    "pattern_6": "목표 표본 속도"
+  },
+  "progress_uses_largest_seq_with_exact_session": {
+    "pattern": "208 \\/ 301장",
+    "pattern_2": "전체 길이를 아직 확인하지 못했습니다"
+  },
+  "evidence_pages_are_metadata_only_user_actions": {
+    "pattern": "1 \\/ 300건|2 \\/ 300건"
+  },
+  "appearance_form_preserves_explicit_scope_and_allows": {
+    "pattern": "영상 집계 기준"
+  },
+  "other_domain_vocabulary_stays_literal_clears_old": {
+    "pattern": "창고 안전 \\(예시\\)"
+  },
+  "pixel_heuristic_and_similarity_scores_remain_distinct": {
+    "pattern": "픽셀 색의 비율|요청 색의 픽셀 비율",
+    "pattern_2": "내장 픽셀 색 규칙",
+    "pattern_3": "builtin:pixel-color.*상업적 이용.*unknown",
+    "pattern_4": "유사도",
+    "pattern_5": "정확도"
+  },
+  "capture_is_a_deliberate_frame_request_and": {
+    "pattern": "이 화면에서는 영상을 재생하지 않습니다"
+  },
+  "numbered_capture_selection_is_bound_to_current": {
+    "pattern": "따라갈 대상 선택"
+  },
+  "session_start_requires_explicit_matching_source_consent": {
+    "pattern": "연결한 서버 PC의 화면과 카메라",
+    "pattern_2": "이 PC의 화면이 캡처되지 않습니다"
+  },
+  "screen_window_and_region_use_advertised_server": {
+    "pattern": "창 제목은 이 앱 화면에만",
+    "pattern_2": "이 서버는 영역 미리보기를 제공하지 않습니다"
+  },
+  "active_session_has_visible_capture_stop_and": {
+    "pattern": "● 캡처 켜짐",
+    "pattern_2": "30초로 수정",
+    "pattern_3": "입력 끊김"
+  },
+  "future_n_choice_stages_only_matching_session": {
+    "pattern": "새로 만들어지거나 변경됐습니다"
+  },
+  "external_quick_question_requires_exact_quote_input": {
+    "pattern": "영상 파일 전체",
+    "set_draft_text": "다른 질문"
+  },
+  "quote_changes_invalidate_consent_and_quick_answer": {
+    "pattern": "블록 근거 없음"
+  },
+  "same_identity_timeline_is_labeled_uncertain_identity": {
+    "pattern": "얼굴 식별은 틀릴 수 있습니다",
+    "pattern_2": "참조 인물로 판정한 등장 구간",
+    "pattern_3": "등장 횟수",
+    "pattern_4": "실제 사람 5명"
+  },
+  "identity_plan_displays_server_pinned_centroid_or": {
+    "pattern": "참조 얼굴 수<\\/dt><dd>5<\\/dd>",
+    "pattern_2": "참조 특징의 평균과 비교",
+    "pattern_3": "여러 참조 얼굴의 특징을 평균",
+    "pattern_4": "정확도를 보증하지 않습니다",
+    "pattern_5": "참조 얼굴 수<\\/dt><dd>1<\\/dd>",
+    "pattern_6": "참조별 최고 점수로 비교",
+    "pattern_7": "참조 특징의 평균과 비교|참조별 최고 점수로 비교"
+  },
+  "identity_counts_use_pinned_plan_grouping_instead": {
+    "pattern": "<span>참조 인물로 판정한 등장 횟수: 집계 완료<\\/span>",
+    "pattern_2": "<strong>1<\\/strong><span>참조 인물로 판정한 대상 수:",
+    "pattern_3": "<strong>1<\\/strong><span>서로 다른 추적 수:"
+  },
+  "safe_evidence_export_is_explicit_run_bound": {
+    "pattern": "얼굴을 흐린 사본 저장",
+    "pattern_2": "탐지되지 않은 얼굴은 남을 수"
+  },
+  "session_receipt_recovery_reads_only_and_distinguishes": {
+    "pattern": "결과를 알 수 없습니다",
+    "pattern_2": "명령 번호로 처리 결과 확인",
+    "pattern_3": "서버가 이전 캡처 명령을 받지 못했습니다"
+  },
+  "focused_views_preserve_one_shared_draft_and": {
+    "set_draft_text": "아직 보내지 않은 조건",
+    "pattern": "이전 실행 이어 보기",
+    "pattern_2": "분석 중지"
+  },
+  "compose_marks_current_mandatory_stage_and_defers": {
+    "pattern": "입력을 선택해 주세요",
+    "pattern_2": "필수 단계"
+  },
+  "results_keep_completed_zero_quality_and_evidence": {
+    "pattern": "완료 결과"
+  },
+  "live_source_choice_is_a_local_selection": {
+    "pattern": "실시간 화면·카메라"
+  },
+  "camera_source_invalid_surfaces_actual_server_devices": {
+    "message": "메타데이터 장치",
+    "name": "검증한 USB 카메라",
+    "pattern": "검증한 USB 카메라",
+    "pattern_2": "자동으로 다시 켜지 않습니다"
+  },
+  "all_four_roles_reach_common_execution_and": {
+    "pattern": "이 계획으로 분석 시작"
+  },
+  "restored_completion_requires_exact_task_plan_revision": {
+    "set_draft_text": "다른 요청"
+  },
+  "history_uses_optional_validated_label_sidecar_and": {
+    "request": "사람 수를 세어 줘",
+    "name": "회의실.jpg",
+    "pattern": "사람 수를 세어 줘",
+    "pattern_2": "회의실.jpg",
+    "pattern_3": "10월 11일",
+    "pattern_4": "실행 정보",
+    "summary": "3명을 찾았어요.",
+    "pattern_5": "3명을 찾았어요",
+    "pattern_6": "입력 이름 없음",
+    "pattern_7": "시각 정보 없음",
+    "pattern_8": "개인정보가 포함될 수 있는 요청"
+  },
+  "positive_counts_omit_the_zero_helper_and": {
+    "pattern": "0개도 정상 결과입니다"
+  },
+  "ordinary_result_explanations_fold_reason_codes_and": {
+    "pattern": "<summary>판정 세부 정보<\\/summary>",
+    "pattern_2": "<summary>대상 세부 정보<\\/summary>",
+    "pattern_3": "번호판을 찾지 못했습니다",
+    "pattern_4": "판단할 수 없는 대상 4개는 집계에서 제외"
+  },
+  "inexpressible_and_incomplete_replies_show_limits_without": {
+    "text": "이 부분은 지금 할 수 없습니다",
+    "text_2": "요청의 조건을 모두 옮기지 못했습니다",
+    "text_3": "조금 더 자세히 입력하세요",
+    "question": "개 전체를 셀까요?",
+    "options_text": "개 전체 세기",
+    "request_text": "소파 위 개",
+    "action_text": "개 전체 세기",
+    "text_4": "소파 위 개",
+    "text_5": "개 전체 세기"
+  },
+  "missing_reply_transport_cannot_silently_concatenate_or": {
+    "question": "다시 알려 주세요",
+    "request_text": "원래 요청",
+    "set_draft_text": "추가 설명",
+    "pattern": "앱을 업데이트"
+  },
+  "live_frame_scope_is_advertised_and_submitted": {
+    "pattern": "지금 장면 한 장"
+  },
+  "nonzero_live_snapshot_frames_show_evidence_actual": {
+    "pattern": "소파 위인지는 반영하지 않았다",
+    "pattern_2": "읽은 글자",
+    "pattern_3": "글자 줄 text_1",
+    "pattern_4": "글자 줄 text_2",
+    "pattern_5": "번호판 text_",
+    "pattern_6": "대상 속성 조건",
+    "pattern_7": "모름|판단할 수 없음",
+    "pattern_8": "지금 장면",
+    "pattern_9": "글자 줄 찾기"
+  },
+  "parentless_ambiguous_text_retains_its_own_reading": {
+    "pattern": "어느 대상에 속하는지 확정하지 못했습니다",
+    "pattern_2": "글자를 읽지 못했습니다",
+    "pattern_3": "읽은 글자"
+  },
+  "unexpressed_requests_stay_near_the_answer_and": {
+    "unexpressed_text": "소파 위에 있는",
+    "pattern": "이 결과에 반영하지 않은 요청",
+    "pattern_2": "반영하지 않은 요청",
+    "text": "소파 위에 있는",
+    "pattern_3": "소파 위에 있는"
+  },
+  "reading_forms_require_capability_and_use_current": {
+    "what": "보이는 글자 읽기",
+    "scripts": "한글",
+    "quality": "정확도 미측정",
+    "pattern": "의미|날짜·가격"
+  },
+  "collected_reference_exclusions_follow_their_declared_cause": {
+    "scope": "수집한 참조 3장은 쓰지 않았다.",
+    "pattern": "이번 분석에 사용하지 않은 참조",
+    "pattern_2": "수집 기능이 꺼져 있거나 동의가 보류",
+    "pattern_3": "이번 실시간 분석|녹화 영상이나 사진에서는 사용할 수",
+    "pattern_4": "이번 실시간 분석",
+    "pattern_5": "참조 3장",
+    "pattern_6": "제외한 이유를 확인하지 못했습니다",
+    "pattern_7": "이번 실시간 분석|수집 기능이 꺼져",
+    "pattern_8": "이번 실시간 분석|직접 넣은 참조만 사용|수집 기능이 꺼져"
+  },
+  "a_disabled_collection_policy_does_not_promise": {
+    "pattern": "현재 분석에는 사용할 수 없습니다",
+    "pattern_2": "설정에서 수집 기능의 사용·동의 상태",
+    "pattern_3": "녹화 영상이나 사진에서는 사용할 수 있습니다"
+  },
+  "plan_quality_keeps_a_short_accuracy_caution": {
+    "pattern": "<p class=\"pt-quality-notice\" data-quality-notice>실행 준비나 완료는 결과의 정확도를 보장하지 않습니다",
+    "pattern_2": "정확도 확인 안 됨"
+  },
+  "face_blur_annotations_use_validated_server_labels": {
+    "pattern": "완전한 익명화를 보장하지 않습니다"
+  },
+  "face_blur_unavailable_reasons_stay_actionable_and": {
+    "text": "얼굴 감지 모델이 없어",
+    "text_2": "사본이 없어",
+    "text_3": "처리에 실패",
+    "text_4": "규칙을 지킬 수 없어",
+    "message": "서버의 원래 이유 <script>unsafe</script>",
+    "pattern": "서버의 원래 이유 &lt;script&gt;"
+  },
+  "quick_answer_sends_the_exact_blur_specific": {
+    "text": "합성 질문",
+    "what_is_sent": "흐린 장면만 보냅니다",
+    "quick_text": "합성 질문",
+    "pattern": "흐린 장면만 보냅니다"
+  },
+  "user_and_external_improvement_options_expose_their": {
+    "pattern": "얼굴 흐림은 서버 설정을 따릅니다",
+    "pattern_2": "표시 없는 원본 크롭|여백이 없는 원본 대상 영역"
+  }
+}

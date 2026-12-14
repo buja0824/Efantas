@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-ops-i18n="p5.ops.b2c51116978e50">Efantas Ops — ③ Logs·Chat</title>
+<link href="/static/styles.css?v=20260907h" rel="stylesheet"/>
+<script src="/static/desktop/locales/en.js"></script>
+<script src="/static/desktop/locales/ko.js"></script>
+<script src="/static/desktop/locales/catalog.js"></script>
+<script src="/static/desktop/locale.js"></script>
+<script src="/static/legacy-locale.js"></script>
+</head>
+<body>
+<header class="top">
+<div class="brand">Efantas <span>Ops</span></div>
+<nav>
+<a href="/"><!--ops-i18n:p5.ops.034999faab0545-->Home</a>
+<a href="/search"><!--ops-i18n:p5.ops.c82fdab17ea8bd-->① Search/commands</a>
+<a href="/monitor"><!--ops-i18n:p5.ops.1d23e165e2c595-->② Live monitor</a>
+<a class="active" href="/logs"><!--ops-i18n:p5.ops.6633a3890a561f-->③ Logs·Chat</a>
+<a href="/device"><!--ops-i18n:p5.ops.8317c34855d59e-->④ Device control</a>
+<a href="/offline"><!--ops-i18n:p5.ops.51290df6a9985c-->⑤ Recorded analysis</a>
+<a href="/review"><!--ops-i18n:p5.ops.7bc734e047d15f-->⑥ Review</a>
+</nav>
+<div class="meta" id="meta"><!--ops-i18n:p5.ops.1eaa373c390c0c-->Connecting…</div>
+<select aria-label="Language" id="ops-language"><option value="en">English</option><option value="ko">Korean</option></select></header>
+<main class="grid logs">
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.db20d941b9c8e6-->Logs <small id="count"></small></h2>
+<div class="row wrap">
+<label><!--ops-i18n:p5.ops.0fcbd44275bb7d-->Store
+        <select id="store">
+<option value="events"><!--ops-i18n:p5.ops.115bad48048684-->Matching events · upper-level LLM reports</option>
+<option value="edge"><!--ops-i18n:p5.ops.10e8b14a79aec7-->Edge sLLM reports (internal inference)</option>
+<option value="llm_cv"><!--ops-i18n:p5.ops.af96c1cce35b9b-->LLM ↔ CV decisions (compile, model selection, deployment, fallback)</option>
+<option value="chat"><!--ops-i18n:p5.ops.242d44f0fcf82e-->Chat history</option>
+</select></label>
+<label><!--ops-i18n:p5.ops.40e431307d4c02-->Camera <input id="camera" placeholder="cam2" size="6"/></label>
+<label><!--ops-i18n:p5.ops.71b593f8528fba-->Search <input data-ops-i18n-placeholder="p5.ops.fce314a9a495f3" id="q" placeholder="Contains text" size="16"/></label>
+<label><!--ops-i18n:p5.ops.89f621f648f3bb-->Count <input id="limit" max="1000" min="10" size="4" type="number" value="100"/></label>
+<button class="ghost" id="btn-load" type="button"><!--ops-i18n:p5.ops.f8d240bf18a665-->Load</button>
+<button class="ghost" id="btn-sync" title="Jetson ~/safety_alerts.jsonl → PC" type="button"><!--ops-i18n:p5.ops.c0cdd906b4704f-->Edge log synchronization</button>
+<label class="chk"><input checked="" id="live" type="checkbox"/><!--ops-i18n:p5.ops.7d9290d73022b4--> Live</label>
+</div>
+<div class="rows" id="rows"><div class="muted"><!--ops-i18n:p5.ops.285ad9c90cecaf-->Loading…</div></div>
+</section>
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.79621fbd685136-->Ask about logs <small id="chatmeta"></small></h2>
+<div class="row wrap">
+<label class="chk"><input checked="" class="st" type="checkbox" value="events"/><!--ops-i18n:p5.ops.d2784ef5b070df--> Events</label>
+<label class="chk"><input checked="" class="st" type="checkbox" value="edge"/><!--ops-i18n:p5.ops.1a67e93518bf02--> Edge sLLM</label>
+<label class="chk"><input checked="" class="st" type="checkbox" value="llm_cv"/> LLM↔CV</label>
+<label class="chk"><input class="st" type="checkbox" value="chat"/><!--ops-i18n:p5.ops.7dd3bc625f0030--> Chat</label>
+<label><!--ops-i18n:p5.ops.af1ae82b9f5d2b-->Evidence items/store <input id="perstore" max="200" min="5" size="4" type="number" value="40"/></label>
+</div>
+<div class="chat" id="chat"><div class="muted"><!--ops-i18n:p5.ops.dd80c19660a068-->e.g. "How often was a white SUV reported on cam2 today?", "Why was that model chosen for the last replacement?", "Has a fallback occurred?"</div></div>
+<form id="ask">
+<input data-ops-i18n-placeholder="p5.ops.13f285af5beabf" id="question" placeholder="Answers use the logs (external API first, local fallback)"/>
+<button id="btn-ask" type="submit"><!--ops-i18n:p5.ops.32729cc3f7b6d4-->Ask</button>
+</form>
+</section>
+</main>
+<script src="/static/logs.js?v=20260907h"></script>
+</body>
+</html>

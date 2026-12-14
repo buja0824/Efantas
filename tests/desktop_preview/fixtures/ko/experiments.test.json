@@ -1,0 +1,42 @@
+{
+  "shared": {
+    "request": "빨간 차",
+    "name": "카메라"
+  },
+  "baseline_plan_and_observations_are_separate_immutable": {
+    "create_text": "교체 실험",
+    "create_text_2": "무엇이 바뀌나",
+    "add_variant_text": "파란 차",
+    "add_variant_text_2": "요청 색상만 변경",
+    "expected": "빨간 차",
+    "expected_2": "파란 차",
+    "observe_text": "메모"
+  },
+  "storage_failure_never_advances_in_memory_state": {
+    "create_text": "실험",
+    "create_text_2": "질문",
+    "pattern": "저장에 실패"
+  },
+  "corrupt_persisted_data_is_blocked_and_preserved": {
+    "create_text": "실험",
+    "create_text_2": "질문"
+  },
+  "unknown_variant_and_missing_query_cannot_attach": {
+    "create_text": "실험",
+    "create_text_2": "질문"
+  },
+  "bound_notebook_sizes_and_delete_only_selected": {
+    "create_text": "실험",
+    "create_text_2": "질문",
+    "add_variant_text": "조건",
+    "pattern": "최대 10",
+    "create_text_3": "다른 실험"
+  },
+  "truncated_observation_data_cannot_crash_a_restored": {
+    "create_text": "실험",
+    "create_text_2": "질문"
+  },
+  "timing_panel_uses_provided_stage_metrics_and": {
+    "includes_text": "정보 없음"
+  }
+}

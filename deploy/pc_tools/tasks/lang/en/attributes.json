@@ -1,0 +1,29 @@
+{
+ "_about": "The English (and other ASCII) part of mixed-language word sets of tasks/attributes.py; the Korean part is in tasks/lang/ko/attributes.json. kind_attrs is joined English first, then Korean (that is its order); the others are sets.",
+ "kind_attrs": [
+  "breed",
+  "species",
+  "kind",
+  "type",
+  "variety",
+  "model"
+ ],
+ "_free_false": [
+  "false",
+  "no",
+  "none"
+ ],
+ "true_words": [
+  "true",
+  "yes",
+  "1",
+  "o"
+ ],
+ "false_words": [
+  "false",
+  "no",
+  "0",
+  "none",
+  "x"
+ ]
+}

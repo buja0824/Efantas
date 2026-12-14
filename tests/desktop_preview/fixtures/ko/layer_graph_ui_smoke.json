@@ -1,0 +1,10 @@
+{
+  "text_001": "모델 로드 여부 미확인",
+  "text_002": "모델 연결 파라미터",
+  "text_003": ".lg-inspector .term-help-word[data-term=\"입력 텐서\"]",
+  "text_004": ".lg-inspector .term-help-word[data-term=\"감지 임계값\"]",
+  "text_005": "점수",
+  "text_006": "비교할 파라미터",
+  "text_007": "입력에 포함되지 않습니다",
+  "text_008": ".lg-inspector .term-help-word[data-term=\"최대 출력 토큰\"]"
+}

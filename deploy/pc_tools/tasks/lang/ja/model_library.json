@@ -1,0 +1,4 @@
+{
+ "_about": "Japanese wording of copyleft licenses that the license reader (tasks/model_library.py, stamp_tag) looks for — regular-expression alternatives; the code joins the languages with '|' in the order en · ko · ja · zh. 公衆利用許諾 is 'public license', as in the Japanese name of the GNU General Public License (GNU 一般公衆利用許諾書).",
+ "copyleft_words": ["公衆利用許諾"]
+}

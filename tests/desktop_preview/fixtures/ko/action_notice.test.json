@@ -1,0 +1,26 @@
+{
+  "missing_prerequisite_remains_visible_for_reading_then": {
+    "show_text": "이전 단계인 영상 선택을 마쳐 주세요.",
+    "pattern": "영상 선택"
+  },
+  "only_one_message_remains_and_repeated_blocked": {
+    "message": "사진을 선택해 주세요.",
+    "message_2": "요청을 입력해 주세요.",
+    "expected": "요청을 입력해 주세요."
+  },
+  "showing_timing_out_or_closing_a_notice": {
+    "message": "계획을 먼저 확인해 주세요.",
+    "message_2": "기기에 먼저 연결해 주세요."
+  },
+  "empty_status_updates_cannot_erase_a_useful": {
+    "message": "대상을 선택해 주세요.",
+    "message_text": "다"
+  },
+  "destroy_removes_queued_callbacks_and_prevents_a": {
+    "show_text": "모델 준비를 먼저 마쳐 주세요.",
+    "show_text_2": "늦은 응답"
+  },
+  "missing_fields_in_another_screen_fall_back": {
+    "message": "입력 선택을 마쳐 주세요."
+  }
+}

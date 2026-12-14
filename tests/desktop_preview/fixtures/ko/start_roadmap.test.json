@@ -1,0 +1,16 @@
+{
+  "korean_labels": {
+    "steps": {"server": "서버 연결", "models": "분석 모델 준비", "llm": "LLM 준비", "input": "입력 선택", "request": "요청 작성", "interpretation": "해석 확인", "plan": "계획 확인"},
+    "left_seven": "준비 필요 (7단계 남음)",
+    "left_one": "준비 필요 (1단계 남음)",
+    "ready": "사용 준비 완료",
+    "final_title": "분석 시작",
+    "final_ready": "지금 분석을 시작할 수 있습니다.",
+    "final_button": "분석 시작으로 이동",
+    "route": "시작 로드맵",
+    "next": "다음 단계: 서버 연결",
+    "optional": "선택",
+    "missing": "남은 항목: 기본 검출기",
+    "detector_title": "기본 검출기"
+  }
+}

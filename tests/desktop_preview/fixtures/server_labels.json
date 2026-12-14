@@ -1,0 +1,36 @@
+{
+  "ko": {
+    "address": "연결 주소",
+    "mode": "서버 모드",
+    "code": "서버 코드",
+    "started": "서버 시작 기록",
+    "uptime": "서버 가동 시간",
+    "last_contact": "장치 마지막 접촉",
+    "last_error": "장치 마지막 오류",
+    "config": "현재 구성 식별자",
+    "runner_started": "러너 시작 기록",
+    "runner_config": "러너 시작 구성",
+    "search_state": "서버의 수색 상태",
+    "job": "서버 처리 작업",
+    "command": "작업의 명령 식별자",
+    "kept": "처리 기록 보존 한도",
+    "evicted": "보존 한도로 지운 기록"
+  },
+  "en": {
+    "address": "Connection address",
+    "mode": "Server mode",
+    "code": "Server code",
+    "started": "Server started at",
+    "uptime": "Server uptime",
+    "last_contact": "Last device contact",
+    "last_error": "Last device error",
+    "config": "Current configuration ID",
+    "runner_started": "Runner started at",
+    "runner_config": "Runner start configuration",
+    "search_state": "Server search state",
+    "job": "Server operation",
+    "command": "Operation command ID",
+    "kept": "Retained command limit",
+    "evicted": "Records evicted by limit"
+  }
+}

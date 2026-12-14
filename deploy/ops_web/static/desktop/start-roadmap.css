@@ -1,0 +1,63 @@
+/* Start roadmap: a vertical path of steps that ends in the "Start analysis" milestone. Colors come from the shell tokens (light and dark). */
+.roadmap-overall{display:flex;align-items:center;gap:16px;padding:20px 24px;margin-block:20px;line-height:1.65}
+.roadmap-overall>div{flex:1 1 auto;min-width:0}
+.roadmap-overall h2{margin:0;font-size:18px;line-height:1.5}
+.roadmap-overall p{margin:4px 0 0;color:var(--muted,#74817f)}
+.roadmap-overall-mark{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--wb-warning,#775112);background:var(--wb-warning-bg,#fff3d9)}
+.panel.roadmap-overall[data-ready=true]{border-color:var(--green,#137c66)}
+.roadmap-overall[data-ready=true] .roadmap-overall-mark{color:var(--wb-success,#21613e);background:var(--wb-success-bg,#e4f3e8)}
+.roadmap-overall-mark svg,.roadmap-marker svg{width:20px;height:20px}
+
+.roadmap-steps{list-style:none;margin:8px 0 20px;padding:0}
+.roadmap-step{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 16px;align-items:start;padding:12px 0 20px}
+/* The connector line between markers; it turns green below a finished step. */
+.roadmap-step::before{content:"";position:absolute;left:17px;top:50px;bottom:-2px;width:2px;background:var(--line,#e2e8e4)}
+.roadmap-step:last-child::before{display:none}
+.roadmap-step[data-state=done]::before{background:var(--green,#137c66)}
+.roadmap-marker{width:36px;height:36px;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;border:2px solid var(--line,#e2e8e4);background:var(--white,#fff);color:var(--muted,#74817f);font-weight:700;font-size:14px}
+.roadmap-step[data-state=done] .roadmap-marker{border-color:var(--green,#137c66);background:var(--green,#137c66);color:var(--white,#fff)}
+.roadmap-step[aria-current=step] .roadmap-marker{border-color:var(--green,#137c66);color:var(--green,#137c66);box-shadow:0 0 0 4px var(--mint,#eaf3ee)}
+.roadmap-copy{min-width:0;line-height:1.65}
+.roadmap-copy h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 2px;font-size:15px;line-height:1.5}
+.roadmap-help,.roadmap-detail,.roadmap-extra,.roadmap-final-text{margin:2px 0 0;overflow-wrap:anywhere;word-break:keep-all}
+.roadmap-help{color:var(--muted,#74817f);font-size:13px}
+.roadmap-detail{color:var(--ink,#202c30)}
+.roadmap-extra{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--muted,#74817f);font-size:13px}
+.roadmap-chip,.roadmap-current{display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;border:1px solid var(--line,#e2e8e4);font-size:12px;font-weight:600;line-height:1.7;white-space:nowrap;color:var(--muted,#74817f)}
+.roadmap-chip[data-state=done]{border-color:transparent;color:var(--wb-success,#21613e);background:var(--wb-success-bg,#e4f3e8)}
+.roadmap-chip[data-state=todo]{border-color:transparent;color:var(--wb-warning,#775112);background:var(--wb-warning-bg,#fff3d9)}
+.roadmap-current{border-color:var(--green,#137c66);color:var(--green,#137c66)}
+/* Every step opens with the same compact button: the next step is primary, the others are quiet outlines. */
+.roadmap-open{align-self:center;white-space:nowrap}
+.roadmap-open.button{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:30px;padding:4px 12px;font-size:13px;line-height:1.4}
+.roadmap-open.roadmap-quiet{background:transparent;color:var(--wb-text-secondary,#4d5d55);border-color:var(--wb-border,#cfd8d2)}
+.roadmap-open.roadmap-quiet:hover{background:var(--wb-surface-hover,#eef3f0);color:var(--wb-text,#1c2a22)}
+
+/* The final milestone: muted until every required step is done, then the path ends in an active card. */
+.roadmap-final{margin-top:4px;padding:18px 20px;border:2px dashed var(--line,#e2e8e4);border-radius:var(--radius,14px);background:var(--white,#fff);grid-template-columns:40px minmax(0,1fr) auto}
+.roadmap-final .roadmap-marker{width:40px;height:40px}
+.roadmap-final .roadmap-copy h3{font-size:17px}
+.roadmap-final[data-state=ready],.roadmap-final[data-state=running],.roadmap-final[data-state=finished]{border-style:solid;border-color:var(--green,#137c66);background:var(--mint,#eaf3ee)}
+.roadmap-final[data-state=ready] .roadmap-marker,.roadmap-final[data-state=finished] .roadmap-marker{border-color:var(--green,#137c66);background:var(--green,#137c66);color:var(--white,#fff)}
+.roadmap-final[data-state=running] .roadmap-marker{border-color:var(--green,#137c66);color:var(--green,#137c66)}
+.roadmap-final[data-state=ready] .roadmap-final-text{font-weight:700;color:var(--ink,#202c30)}
+.roadmap-final-actions{display:flex;flex-wrap:wrap;gap:8px;align-self:center}
+.roadmap-note{color:var(--muted,#74817f);font-size:13px;line-height:1.7}
+
+/* Home: one line with the overall state, a dot per step and the link. */
+.roadmap-summary{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;padding:16px 24px;margin-bottom:24px}
+.roadmap-summary-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 220px;line-height:1.6}
+.roadmap-summary-copy span:not(.eyebrow){color:var(--muted,#74817f);font-size:13px}
+.roadmap-dots{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.roadmap-dots li{width:10px;height:10px;border-radius:50%;border:2px solid var(--line,#e2e8e4);background:var(--white,#fff)}
+.roadmap-dots li[data-state=done]{border-color:var(--green,#137c66);background:var(--green,#137c66)}
+.roadmap-dots li[data-state=skipped]{border-style:dashed}
+.roadmap-dots .roadmap-dot-final{width:14px;height:14px;border-radius:4px}
+.roadmap-dots .roadmap-dot-final:is([data-state=ready],[data-state=running],[data-state=finished]){border-color:var(--green,#137c66);background:var(--green,#137c66)}
+
+@media (max-width:640px){
+  .roadmap-step,.roadmap-final{grid-template-columns:36px minmax(0,1fr)}
+  .roadmap-step>.roadmap-open,.roadmap-final-actions{grid-column:2;justify-self:start}
+  .roadmap-overall{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:no-preference){.roadmap-marker{transition:background-color .2s,border-color .2s}}

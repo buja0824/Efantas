@@ -1,0 +1,12 @@
+# (optional) the systemd path — when sudo is available. Runs the same script as the cron method on a 1-minute timer.
+#   sed "s|__USER__|$USER|g; s|__HOME__|$HOME|g" efantas-watchdog.service | sudo tee /etc/systemd/system/efantas-watchdog.service >/dev/null
+#   sudo cp efantas-watchdog.timer /etc/systemd/system/ && sudo systemctl enable --now efantas-watchdog.timer
+# without sudo: ops/install_user_systemd.sh (user timer — recommended)
+[Unit]
+Description=Efantas edge watchdog (sLLM / device agent / runner autostart / log rotation)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+ExecStart=__HOME__/projects/Efantas/jetson_alpha/ops/efantas_watchdog.sh

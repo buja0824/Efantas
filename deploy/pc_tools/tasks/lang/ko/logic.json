@@ -1,0 +1,13 @@
+{
+ "_about": "Korean texts of tasks/logic.py: the source text of the match-expression issues, kept next to each issue's sentence. The code reads this file through langdata and never writes it.",
+ "texts": {
+  "expr_issue_pairs.walk.1": "식 깊이가 ",
+  "expr_issue_pairs.walk.2": " 을 넘습니다",
+  "expr_issue_pairs.walk.3": "없는 조건 참조: ",
+  "expr_issue_pairs.walk.4": " 이 인자 수 ",
+  "expr_issue_pairs.walk.5": " 보다 큽니다",
+  "expr_issue_pairs.walk.6": "모르는 연산: ",
+  "expr_issue_pairs.1": "식 노드가 ",
+  "expr_issue_pairs.2": " 개를 넘습니다"
+ }
+}

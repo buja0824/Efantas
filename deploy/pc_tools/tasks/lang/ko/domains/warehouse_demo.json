@@ -1,0 +1,36 @@
+{
+ "display_name": {
+  "ko": "창고 안전(예시)"
+ },
+ "description": "사람 이외 대상이 있는 작은 예시 도메인 — 화면이 실제 모델·장치 없이 도메인 선택을 붙여 볼 수 있게 합니다. 정확도를 검증한 적 없습니다.",
+ "targets": {
+  "person": {
+   "display_name": {
+    "ko": "작업자"
+   },
+   "aliases": [
+    "작업자",
+    "근로자",
+    "사람",
+    "$pack"
+   ]
+  },
+  "forklift": {
+   "display_name": {
+    "ko": "지게차"
+   },
+   "aliases": [
+    "지게차",
+    "$pack"
+   ]
+  }
+ },
+ "relations": {
+  "near": {
+   "description": "작업자가 지게차 바로 옆에 있음"
+  }
+ },
+ "report": {
+  "scene_default": "물류창고"
+ }
+}

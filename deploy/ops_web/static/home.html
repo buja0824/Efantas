@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-ops-i18n="p5.ops.d2b9f93994aa4e">Efantas Ops — Home</title>
+<link href="/static/styles.css?v=20260907h" rel="stylesheet"/>
+<script src="/static/desktop/locales/en.js"></script>
+<script src="/static/desktop/locales/ko.js"></script>
+<script src="/static/desktop/locales/catalog.js"></script>
+<script src="/static/desktop/locale.js"></script>
+<script src="/static/legacy-locale.js"></script>
+</head>
+<body>
+<header class="top">
+<div class="brand">Efantas <span>Ops</span></div>
+<nav>
+<a class="active" href="/"><!--ops-i18n:p5.ops.034999faab0545-->Home</a>
+<a href="/search"><!--ops-i18n:p5.ops.c82fdab17ea8bd-->① Search/commands</a>
+<a href="/monitor"><!--ops-i18n:p5.ops.1d23e165e2c595-->② Live monitor</a>
+<a href="/logs"><!--ops-i18n:p5.ops.6633a3890a561f-->③ Logs·Chat</a>
+<a href="/device"><!--ops-i18n:p5.ops.8317c34855d59e-->④ Device control</a>
+<a href="/offline"><!--ops-i18n:p5.ops.51290df6a9985c-->⑤ Recorded analysis</a>
+<a href="/review"><!--ops-i18n:p5.ops.7bc734e047d15f-->⑥ Review</a>
+</nav>
+<div class="meta" id="meta"><!--ops-i18n:p5.ops.1eaa373c390c0c-->Connecting…</div>
+<select aria-label="Language" id="ops-language"><option value="en">English</option><option value="ko">Korean</option></select></header>
+<main class="home">
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.73751a21d36118-->Search <small id="smeta"></small></h2>
+<div class="card muted" id="search"><!--ops-i18n:p5.ops.3639596456adfe-->Query None</div>
+<form class="row wrap" id="quick" style="margin-top:10px">
+<input data-ops-i18n-placeholder="p5.ops.43847229ed32c5" id="qreq" placeholder="Quick search: e.g. find a white SUV" style="flex:1 1 220px"/>
+<button type="submit"><!--ops-i18n:p5.ops.b1f28cd21af730-->Start</button>
+<button class="ghost" id="qstop" type="button"><!--ops-i18n:p5.ops.7a39039ca2ca3a-->Stopped</button>
+</form>
+</section>
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.9f37bd1db34142-->Device <small id="dmeta"></small></h2>
+<div class="chips muted" id="device"><!--ops-i18n:p5.ops.8a884d25aeeb68-->Waiting for device agent…</div>
+<div class="muted" id="chain" style="margin-top:10px"><!--ops-i18n:p5.ops.279b23a9e86c2d-->Loading the chain…</div>
+</section>
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.77f79d7bc846ea-->Today <small id="tmeta"></small></h2>
+<div class="kpis" id="stats"></div>
+<div class="muted" id="byq"></div>
+</section>
+<section class="panel span2">
+<h2><!--ops-i18n:p5.ops.89e9f38921d60d-->Live <small id="lmeta"></small></h2>
+<div class="tiles" id="live"></div>
+</section>
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.7df3e3adc5cc2f-->Jobs · recorded analysis <small id="jmeta"></small></h2>
+<div class="card muted" id="job"><!--ops-i18n:p5.ops.010093605611c9-->No active job</div>
+<div class="rows" id="offline" style="max-height:none"></div>
+</section>
+<section class="panel span3">
+<h2><!--ops-i18n:p5.ops.af85636c42e1a1-->Recent matching events <small id="emeta"></small></h2>
+<div class="evgrid" id="events"></div>
+</section>
+</main>
+<script src="/static/home.js?v=20260907h"></script>
+</body>
+</html>

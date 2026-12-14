@@ -1,0 +1,21 @@
+{
+  "shared": {
+    "label": "합성 카메라 <fixture>"
+  },
+  "feature_library_and_shortcuts_support_ko_en": {
+    "pattern": "원하는 화면이나 설정을 검색해",
+    "pattern_2": "[가-힣]",
+    "text": "USB캠",
+    "text_2": "검수"
+  },
+  "related_navigation_starts_folded_with_a_stable": {
+    "pattern": "[가-힣]"
+  },
+  "capture_separates_required_consent_and_optional_settings": {
+    "message": "원문 오류 <script>fixture</script>",
+    "message_2": "장치 원문 <fixture>",
+    "text": "장치 원문 &lt;fixture&gt;",
+    "text_2": "원문 오류 &lt;script&gt;fixture&lt;/script&gt;",
+    "text_3": "합성 카메라 &lt;fixture&gt;"
+  }
+}

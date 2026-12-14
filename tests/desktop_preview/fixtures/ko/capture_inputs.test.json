@@ -1,0 +1,10 @@
+{
+  "labels": {
+    "capture.refresh_cameras": "카메라 목록 새로고침",
+    "source.refresh_cameras": "카메라 목록 새로고침",
+    "capture.crop_reset": "영역 초기화",
+    "capture.zoom_level": "돋보기 ×3",
+    "capture.camera_restart": "연결한 카메라가 목록에 없으면 앱을 다시 시작하세요."
+  },
+  "hangul": "[가-힣]"
+}

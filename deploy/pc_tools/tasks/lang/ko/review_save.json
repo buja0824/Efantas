@@ -1,0 +1,6 @@
+{
+ "_about": "Korean text of deploy/pc_tools/review/review_save.py: the reviewer mark put in front of a saved label's note. The code reads this file through langdata and never writes it.",
+ "texts": {
+  "reviewer mark": " 판독] "
+ }
+}

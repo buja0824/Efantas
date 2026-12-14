@@ -1,0 +1,29 @@
+{
+  "query_id": "scenario1_missing_person",
+  "description": "Yellow hair, male, red top (a height of about 180 cannot be estimated with a monocular camera — a reference attribute)",
+  "model": "openai/clip-vit-base-patch32",
+  "groups": [
+    {
+      "name": "top_color",
+      "region": "upper",
+      "template": "a photo of a person wearing a {} top",
+      "labels": ["red", "green", "blue", "yellow", "black", "white", "orange", "gray"],
+      "target": "red"
+    },
+    {
+      "name": "hair",
+      "region": "head",
+      "template": "a photo of a person with {} hair",
+      "labels": ["blond", "black", "brown", "gray", "red"],
+      "target": "blond"
+    },
+    {
+      "name": "gender",
+      "region": "full",
+      "template": "a photo of a {}",
+      "labels": ["man", "woman"],
+      "target": "man"
+    }
+  ],
+  "match_rule": { "min_groups": 2, "min_prob": 0.45 }
+}

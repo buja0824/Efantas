@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:efantas:contracts:v0:common",
+  "title": "Common references for Efantas task contracts v0",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+    },
+    "truth": {
+      "enum": [
+        "true",
+        "false",
+        "unknown"
+      ]
+    },
+    "object_ref": {
+      "type": "object",
+      "properties": {
+        "input_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "frame_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "object_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        }
+      },
+      "required": [
+        "input_id",
+        "frame_index",
+        "object_id"
+      ],
+      "additionalProperties": false
+    },
+    "frame_ref": {
+      "type": "object",
+      "properties": {
+        "input_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "frame_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pts_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "captured_at": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "input_id",
+        "frame_index",
+        "pts_s",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "track_ref": {
+      "type": "object",
+      "properties": {
+        "input_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "session_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "track_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        }
+      },
+      "required": [
+        "input_id",
+        "session_id",
+        "track_id"
+      ],
+      "additionalProperties": false
+    },
+    "model_ref": {
+      "type": "object",
+      "properties": {
+        "card_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "runtime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "artifact_sha256": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/sha256"
+        }
+      },
+      "required": [
+        "card_id",
+        "revision",
+        "runtime"
+      ],
+      "additionalProperties": false
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "\\S"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "node_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "details": {
+          "type": "object",
+          "maxProperties": 32
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ],
+      "additionalProperties": false
+    },
+    "input_ref": {
+      "type": "object",
+      "properties": {
+        "input_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "video",
+            "camera",
+            "screen"
+          ]
+        }
+      },
+      "required": [
+        "input_id",
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "input_binding": {
+      "type": "object",
+      "properties": {
+        "input_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "video",
+            "camera",
+            "screen"
+          ]
+        },
+        "sha256": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/sha256"
+        },
+        "session_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        }
+      },
+      "required": [
+        "input_id",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "image",
+                  "video"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sha256"
+            ],
+            "not": {
+              "required": [
+                "session_id"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "camera",
+                  "screen"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "session_id"
+            ],
+            "not": {
+              "required": [
+                "sha256"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "confirmed": {
+          "type": "boolean"
+        },
+        "basis": {
+          "enum": [
+            "measured",
+            "probe",
+            "none"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "\\S"
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ]
+          },
+          "maxProperties": 32
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "confirmed",
+        "basis",
+        "scope"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "confirmed": {
+                "const": true
+              }
+            },
+            "required": [
+              "confirmed"
+            ]
+          },
+          "then": {
+            "properties": {
+              "basis": {
+                "enum": [
+                  "measured",
+                  "probe"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "readiness": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "ready",
+            "needs_setup",
+            "needs_clarification",
+            "unsupported"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": "\\S"
+              },
+              "node_id": {
+                "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+              },
+              "required_capability": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "state",
+        "reasons"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "needs_setup",
+                  "needs_clarification",
+                  "unsupported"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reasons": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "card_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "\\S"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "commercial_use": {
+          "enum": [
+            "allowed",
+            "conditional",
+            "noncommercial",
+            "unknown"
+          ]
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https?://"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "url",
+              "description"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 32
+        },
+        "checked_at": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "card_id",
+        "license",
+        "commercial_use",
+        "obligations",
+        "evidence"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "commercial_use": {
+                "enum": [
+                  "allowed",
+                  "conditional",
+                  "noncommercial"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

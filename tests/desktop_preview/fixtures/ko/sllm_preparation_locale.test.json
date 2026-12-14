@@ -1,0 +1,16 @@
+{
+  "shared": {
+    "message": "서버 응답 원문 <img>",
+    "model": "원문/model <img>"
+  },
+  "automatic_preparation_labels_review_and_progress_switch": {
+    "pattern": "서버에 적용할 내용 확인",
+    "text": "원문/model &lt;img&gt;"
+  },
+  "server_errors_and_local_status_notes_remain": {
+    "message": "준비 실패 <script>",
+    "action": "서버 고유 안내 <img>",
+    "includes_text": "서버 고유 안내 &lt;img&gt;",
+    "includes_text_2": "준비 실패 &lt;script&gt;"
+  }
+}

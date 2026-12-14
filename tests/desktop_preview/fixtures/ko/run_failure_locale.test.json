@@ -1,0 +1,11 @@
+{
+  "shared": {
+    "message": "탐지기를 불러오지 못했습니다: RuntimeError: CUDA error",
+    "reason": "v0은 자동 재시도하지 않습니다",
+    "includes_text": "탐지기를 불러오지 못했습니다"
+  },
+  "historical_untranslated_error_text_remains_visible_in": {
+    "message": "이전 기록 <script>원문</script>",
+    "includes_text": "이전 기록 &lt;script&gt;원문&lt;/script&gt;"
+  }
+}

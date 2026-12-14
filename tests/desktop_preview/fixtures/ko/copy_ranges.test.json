@@ -1,0 +1,8 @@
+{
+  "number_ranges_keep_their_en_dash_while": {
+    "apply_text": "등장 구간: t1 0.0–1.8초; t2 2.0–3.2초",
+    "expected": "등장 구간: t1 0.0–1.8초; t2 2.0–3.2초",
+    "apply_text_2": "사람 6명을 찾았습니다 — 아님 0명",
+    "expected_2": "사람 6명을 찾았습니다: 아님 0명"
+  }
+}

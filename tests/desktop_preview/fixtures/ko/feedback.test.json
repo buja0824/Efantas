@@ -1,0 +1,10 @@
+{
+  "feedback_and_source_coordinates_survive_api_normalization": {
+    "by": "사용자",
+    "reason": "다름"
+  },
+  "server_feedback_text_is_escaped_and_unlinked": {
+    "includes_text": "마지막 수신",
+    "includes_text_2": "연결되지 않은"
+  }
+}

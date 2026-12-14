@@ -1,0 +1,42 @@
+{
+  "without_a_locale_service_controls_render_english": {
+    "pattern": "[가-힣]"
+  },
+  "server_tool_labels_switch_live_bilingual_discovery": {
+    "groups_text": "검수",
+    "pattern": "녹화",
+    "pattern_2": "[가-힣]",
+    "pattern_3": "검수"
+  },
+  "model_discovery_labels_and_pending_notices_change": {
+    "name": "원본 <model>",
+    "reason": "서버 원문 <script>",
+    "message": "서버 상태 원문",
+    "expected": "LLM 추천",
+    "pattern": "서버 원문 &lt;script&gt;",
+    "pattern_2": "찾고 싶은 대상이나 모델 이름",
+    "pattern_3": "원본 &lt;model&gt;"
+  },
+  "prompt_timeline_has_readable_localized_labels_and": {
+    "pattern": "aria-label=\"1단계 기기·영상로 이동\"",
+    "pattern_2": "data-current-label=\" · 지금 할 일\"",
+    "pattern_3": "이전 단계인 요청 입력",
+    "pattern_4": "[가-힣]"
+  },
+  "current_runtime_titles_cannot_inherit_the_idle": {
+    "raw": "원본 <script>&",
+    "pattern": ">탐색 중<",
+    "pattern_2": "원본 &lt;script&gt;&amp;",
+    "title": "서버 원본 제목",
+    "pattern_3": "서버 원본 제목"
+  },
+  "restoration_controls_localize_app_authored_status_and": {
+    "pattern": "복귀 연습 서버를 확인",
+    "message": "서버 원문 <script>",
+    "pattern_2": "서버 원문 &lt;script&gt;"
+  },
+  "source_bound_local_llm_progress_accepts_only": {
+    "raw": "모델을 삭제했습니다. 실제 확보된 공간: 12 MB.",
+    "pattern": "[가-힣]"
+  }
+}

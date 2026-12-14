@@ -1,0 +1,17 @@
+{
+  "ssh_failed": "SSH 연결이 끊겼거나 완료되지 않았습니다. 기기 주소, 네트워크/VPN, SSH 키를 확인하세요.",
+  "ssh_identity_failed": "서버 신원을 확인하지 못했습니다. 터미널 SSH에서 서버 키를 확인·등록한 뒤 다시 연결하세요.",
+  "ssh_auth_failed": "SSH 로그인이 거절됐습니다. 사용자·키를 확인하거나 ssh-agent에 키를 먼저 등록하세요. 앱은 비밀번호를 저장하지 않습니다.",
+  "ssh_port_failed": "이 PC의 연결 포트가 사용 중입니다. 다시 연결하면 새 포트를 선택합니다.",
+  "ssh_refused": "SSH 접속이 거절됐습니다. 해당 기기의 SSH 서비스와 접속 포트를 확인하세요.",
+  "ssh_connecting": "SSH로 서버에 연결하는 중…",
+  "ssh_timeout": "SSH 연결 시간이 초과됐습니다. 기기 주소, SSH 서비스, 네트워크를 확인하세요.",
+  "ssh_closed": "앱의 SSH 통로를 닫았습니다. 서버·장치 작업은 별도로 유지됩니다.",
+  "ssh_client_missing": "OpenSSH 클라이언트를 찾지 못했습니다. 운영체제의 SSH 클라이언트를 설치한 뒤 다시 연결하세요.",
+  "ssh_key_missing": "선택한 SSH 키 파일이 없습니다. 연결 설정에서 파일 경로를 다시 선택하세요.",
+  "ssh_ready": "SSH 통로 연결됨",
+  "ssh_start_failed": "SSH 프로그램을 실행하지 못했습니다. OpenSSH 설치를 확인하세요.",
+  "probe_ok": "Efantas 서버 응답 확인 · 장치 실행 상태는 별도 확인합니다.",
+  "ssh_bind_failed": "이 PC에서 연결 포트를 열지 못했습니다. 네트워크 상태를 확인하세요.",
+  "probe_failed": "Efantas 서버 응답을 확인하지 못했습니다. 서버 실행 여부, 포트, SSH 원격 서버 위치를 확인하세요."
+}

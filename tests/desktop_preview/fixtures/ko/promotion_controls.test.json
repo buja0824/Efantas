@@ -1,0 +1,27 @@
+{
+  "shared": {
+    "name": "잎"
+  },
+  "declaration_draft_needs_a_reviewer_and_different": {
+    "pattern": "승인자",
+    "by": "사용자",
+    "pattern_2": "2개 이상"
+  },
+  "revision_change_blocks_reuse_while_declaration_inputs": {
+    "name": "내 초안",
+    "by": "사용자",
+    "pattern": "카드 기록이 바뀌",
+    "expected": "내 초안"
+  },
+  "request_contains_selected_positions_and_exact_source": {
+    "by": "사용자"
+  },
+  "g1_insufficient_and_invalid_evidence_cannot_become": {
+    "by": "사용자",
+    "pattern": "오프라인 평가 통과",
+    "pattern_2": "근거 기록"
+  },
+  "candidate_to_canary_requires_g1_but_not": {
+    "by": "사용자"
+  }
+}

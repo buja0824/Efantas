@@ -1,0 +1,9 @@
+{
+  "known_code_without_a_server_sentence_keeps": {
+    "pattern": "틀릴 수 있.*직접 확인"
+  },
+  "shared": {
+    "packet_text": "한국어 합성 사유",
+    "reason_text": "한국어 합성 사유"
+  }
+}

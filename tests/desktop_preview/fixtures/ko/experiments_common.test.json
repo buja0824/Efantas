@@ -1,0 +1,64 @@
+{
+  "freshness_is_the_native_successful_read_timestamp": {
+    "pattern": "새로 조회"
+  },
+  "camera_and_screen_bindings_require_matching_session": {
+    "pattern": "캡처 세션"
+  },
+  "unknown_results_stay_unknown_without_saving_individual": {
+    "pattern": "미확인"
+  },
+  "common_baseline_and_comparison_preserve_copies_exact": {
+    "create_text": "공통 분석 비교",
+    "create_text_2": "어떤 차이가 있나",
+    "add_variant_text": "변형 B",
+    "add_variant_text_2": "탐지 점수 기준 변경",
+    "observe_text": "측정 확인"
+  },
+  "legacy_observations_and_common_records_cannot_be": {
+    "create_text": "공통",
+    "create_text_2": "기준",
+    "pattern": "섞을 수 없습니다",
+    "create_text_3": "기기 수색"
+  },
+  "tampered_common_persisted_metadata_is_blocked_and": {
+    "create_text": "공통",
+    "create_text_2": "기준",
+    "add_variant_text": "수정",
+    "pattern": "저장에 실패"
+  },
+  "quality_and_licensing_statements_do_not_imply": {
+    "pattern": "서버의 실행 상태 갱신 시각",
+    "pattern_2": "마지막 정상 조회 시각",
+    "pattern_3": "재현 완료|정확도 검증 완료",
+    "includes_text": "네이티브 라이브러리 고지",
+    "includes_text_2": "모름 판정"
+  },
+  "common_notebook_screen_renders_alongside_legacy_notes": {
+    "create_text": "공통 기준",
+    "create_text_2": "무엇이 달라지나",
+    "pattern": "공통 분석 기록",
+    "pattern_2": "기기 수색 기록",
+    "pattern_3": "계획 ID \\/ 버전",
+    "pattern_4": "직접 입력한 실험 질문과 메모",
+    "pattern_5": "공통 분석의 요청은 사진·영상 분석 화면에서 직접 확인"
+  },
+  "common_refresh_is_explicit_coalesces_clicks_and": {
+    "fill_text": "조회 후에도 남는 이름",
+    "fill_text_2": "조회 후에도 남는 실험 질문",
+    "pattern": "조회 중…",
+    "pattern_2": "상태를 새로 조회했습니다",
+    "pattern_3": "조회 후에도 남는 실험 질문",
+    "expected": "조회 후에도 남는 이름",
+    "expected_2": "조회 후에도 남는 실험 질문"
+  },
+  "refresh_callback_acknowledgement_cannot_enable_stale_capture": {
+    "fill_text": "제외할 기록",
+    "fill_text_2": "검사"
+  },
+  "refresh_failure_keeps_recording_blocked_and_a": {
+    "fill_text": "기준",
+    "fill_text_2": "질문",
+    "pattern": "상태를 조회하지 못했습니다"
+  }
+}

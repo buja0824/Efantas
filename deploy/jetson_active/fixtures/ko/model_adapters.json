@@ -1,0 +1,8 @@
+{
+ "self_test.4": "무엇인가",
+ "self_test.11": "통과",
+ "self_test.12": "거부",
+ "self_test.14": "질의 npz",
+ "self_test.17": "어댑터가 없다",
+ "self_test.19": "쓸 수 없다"
+}

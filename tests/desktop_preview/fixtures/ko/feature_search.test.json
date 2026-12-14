@@ -1,0 +1,19 @@
+{
+  "installed_route_names_and_descriptions_are_searchable": {
+    "text": "연결",
+    "text_2": "분석 모델",
+    "text_3": "실험"
+  },
+  "the_feature_library_resolves_translated_nested_actions": {
+    "text": "언어",
+    "text_2": "서버의 로컬 LLM",
+    "text_3": "기본 모델"
+  },
+  "empty_unmatched_and_nfkc_queries_keep_bounded": {
+    "expected": "작업"
+  },
+  "translated_descriptions_never_truncate_the_original_feature": {
+    "text": "번호판",
+    "text_2": "다운로드"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "shared": {
+    "text": "이 요청에 필수",
+    "text_2": "선택 항목",
+    "text_3": "분석 준비",
+    "text_4": "분석 모델",
+    "text_5": "해석 확인",
+    "original": "분석 준비 OCR /private/fixture.onnx hf:fixture/model"
+  },
+  "selected_preparation_terms_have_concise_offline_ko": {
+    "pattern": "[가-힣]"
+  },
+  "detection_threshold_now_provides_an_english_explanation": {
+    "pattern": "[가-힣]"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "card_id": "hf:google/owlv2-base-patch16-ensemble",
+  "source": "hf",
+  "name": "google/owlv2-base-patch16-ensemble",
+  "hf_id": "google/owlv2-base-patch16-ensemble",
+  "family": "owlvit",
+  "task": "zero-shot-object-detection",
+  "license": "apache-2.0",
+  "license_tier": "production",
+  "export_supported": true,
+  "known_issue": null,
+  "classes": null,
+  "io_contract": {
+    "preprocess": "owlvit",
+    "image_size": null,
+    "embed_dim": null
+  },
+  "adapter": "owlvit",
+  "targets": null,
+  "known_limits": [],
+  "engines": {},
+  "verified": {},
+  "metrics": {
+    "params_m": 155.0,
+    "weights_mb": 620.0
+  },
+  "provenance": {
+    "library": "transformers",
+    "last_modified": "2024-10-31",
+    "architectures": [
+      "Owlv2ForObjectDetection"
+    ],
+    "license_source": "https://huggingface.co/google/owlv2-base-patch16-ensemble/blob/cfd3195ba4ea9592eec887ded089f4c08eff231d/README.md",
+    "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+    "catalog": {
+      "name": "efantas-default",
+      "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d",
+      "checked_at": "2026-10-10",
+      "license_tag_at_revision": "apache-2.0"
+    }
+  },
+  "parent_card": null,
+  "note": ""
+}

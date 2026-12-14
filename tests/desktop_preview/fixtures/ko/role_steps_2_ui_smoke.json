@@ -1,0 +1,9 @@
+{
+  "text_001": "fixture:모델 원문 <script>",
+  "text_002": "원문 계층 <detector>",
+  "text_003": "/synthetic/원문 엔진 <engine>.onnx",
+  "text_004": "원문 도메인",
+  "text_005": "원문 대상",
+  "pattern_006": "[가-힣]",
+  "pattern_007": "십시오|습니까|해요|있어요"
+}

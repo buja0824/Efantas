@@ -1,0 +1,20 @@
+{
+ "_about": "Korean texts of tasks/identity.py: the timeline's identity note (SEGMENTS_NOTE, matched as the Korean original) and the source side of the identity verdict reasons. The code reads this file through langdata and never writes it.",
+ "texts": {
+  "timeline identity note": "참조 인물로 판정한 추적 조각들의 구간을 시간으로 이은 것",
+  "judge.1": "이 사람의 얼굴을 찾지 못했습니다(뒷모습·가림·너무 작음).",
+  "judge.2": "얼굴 관측 ",
+  "judge.3": "장 중 ",
+  "judge.4": "장이 기준 ",
+  "judge.5": " 이상(가장 높은 값 ",
+  "judge.6": "). 얼굴 식별은 틀릴 수 있습니다 — 사람이 직접 확인하세요.",
+  "judge.7": "얼굴 관측 ",
+  "judge.8": "장 중 1장만 기준 ",
+  "judge.9": " 이상(",
+  "judge.10": ")입니다 — 한 장으로는 정하지 않습니다.",
+  "judge.11": "가장 닮은 얼굴 관측의 유사도 ",
+  "judge.12": " 가 참 기준 ",
+  "judge.13": " 과 거짓 기준 ",
+  "judge.14": " 사이입니다."
+ }
+}

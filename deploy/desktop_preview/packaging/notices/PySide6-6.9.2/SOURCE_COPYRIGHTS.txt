@@ -1,0 +1,24 @@
+Copyright declarations collected from the exact official PySide6 6.9.2 source archive.
+These cover the source tree broadly; this list does not attest to Qt third-party completeness.
+
+Copyright (C) 2002-2005 Roberto Raggi <roberto@kdevelop.org>
+Copyright (C) 2011 Thomas Perl <m@thp.io>
+Copyright (C) 2011 Thomas Perl <thp.io/about>
+Copyright (C) 2013 Kitware, Inc.
+Copyright (C) 2016 The Qt Company Ltd.
+Copyright (C) 2017 The Qt Company Ltd.
+Copyright (C) 2018 The Qt Company Ltd.
+Copyright (C) 2019 Andreas Beckermann
+Copyright (C) 2019 The Qt Company Ltd.
+Copyright (C) 2020 The Qt Company Ltd.
+Copyright (C) 2021 The Qt Company Ltd.
+Copyright (C) 2022 The Qt Company Ltd.
+Copyright (C) 2022The Qt Company Ltd.
+Copyright (C) 2023 The Qt Company Ltd.
+Copyright (C) 2024 Ford Motor Company
+Copyright (C) 2024 The Qt Company Ltd.
+Copyright (C) 2025 Ford Motor Company
+Copyright (C) 2025 The Qt Company Ltd.
+Copyright 2007-2011 by the Sphinx team, see AUTHORS.
+Copyright 2010-2011 by the PySide team.
+Copyright © 2001-2018 Python Software Foundation; All Rights

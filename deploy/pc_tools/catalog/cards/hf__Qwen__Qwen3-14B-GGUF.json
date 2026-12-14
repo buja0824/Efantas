@@ -1,0 +1,66 @@
+{
+  "card_id": "hf:Qwen/Qwen3-14B-GGUF",
+  "source": "hf",
+  "name": "Qwen/Qwen3-14B-GGUF",
+  "hf_id": "Qwen/Qwen3-14B-GGUF",
+  "family": "gguf",
+  "task": "text-generation",
+  "license": "apache-2.0",
+  "license_tier": "production",
+  "export_supported": false,
+  "known_issue": null,
+  "classes": null,
+  "io_contract": {
+    "format": "gguf",
+    "file": "Qwen3-14B-Q4_K_M.gguf",
+    "files": [
+      {
+        "name": "Qwen3-14B-Q4_K_M.gguf",
+        "size_mb": 9002
+      },
+      {
+        "name": "Qwen3-14B-Q5_0.gguf",
+        "size_mb": 10264
+      },
+      {
+        "name": "Qwen3-14B-Q5_K_M.gguf",
+        "size_mb": 10515
+      },
+      {
+        "name": "Qwen3-14B-Q6_K.gguf",
+        "size_mb": 12122
+      },
+      {
+        "name": "Qwen3-14B-Q8_0.gguf",
+        "size_mb": 15699
+      }
+    ],
+    "runtime": "llama-server",
+    "api": "openai-chat-completions",
+    "port": 8080
+  },
+  "adapter": null,
+  "targets": null,
+  "known_limits": [],
+  "artifacts": {
+    "gguf": "Qwen3-14B-Q4_K_M.gguf"
+  },
+  "engines": {},
+  "verified": {},
+  "metrics": {},
+  "provenance": {
+    "library": null,
+    "last_modified": "2025-05-09",
+    "architectures": [],
+    "license_source": "https://huggingface.co/Qwen/Qwen3-14B-GGUF/blob/530227a7d994db8eca5ab5ced2fb692b614357fd/README.md",
+    "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+    "catalog": {
+      "name": "efantas-default",
+      "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+      "checked_at": "2026-10-10",
+      "license_tag_at_revision": "apache-2.0"
+    }
+  },
+  "parent_card": null,
+  "note": ""
+}

@@ -1,0 +1,6 @@
+{
+  "management_only_permission_is_not_read_only": {
+    "pattern": "분석 요청 권한",
+    "pattern_2": "조회만"
+  }
+}

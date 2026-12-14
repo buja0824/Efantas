@@ -1,0 +1,9 @@
+{
+ "_about": "Korean texts of deploy/pc_tools/local_llm.py: the speed bench's prompt, the vision measurement set's description (vision_measured.set_key), the local backend's label, and the GPU warning that runtime.json stores in Korean (and is recognized by again). The quick check's requests are the interpretation benchmark's own sentences (eval_interpret.json).",
+ "texts": {
+  "gpu unseen warning": "GPU 장치가 보이지 않습니다 — 드라이버를 확인하십시오(이대로는 CPU 로 돌아갑니다)",
+  "speed bench prompt": "도시 거리 감시 카메라의 역할을 세 문장으로 설명해줘.",
+  "local sLLM label": "로컬 sLLM",
+  "vision set vg17_680": "Visual Genome 속성 라벨 17가지 × (맞는 것 20 + 반대 라벨 20) — 크롭 680장"
+ }
+}

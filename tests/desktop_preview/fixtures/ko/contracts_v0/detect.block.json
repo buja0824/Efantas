@@ -1,0 +1,51 @@
+{
+  "spec_version": "efantas.block/v0",
+  "block_id": "detect",
+  "block_version": "0.1.0",
+  "description": "합성 능력 목록 예제: detect",
+  "inputs": [
+    {
+      "name": "frame",
+      "type": "frame",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "objects",
+      "type": "objects"
+    }
+  ],
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "role_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "classes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "score_min": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": [
+      "role_id",
+      "classes",
+      "score_min"
+    ],
+    "additionalProperties": false
+  },
+  "model_required": true,
+  "implemented": true,
+  "limitations": [
+    "합성 계약 예제이며 이 저장소에 새 실행기가 구현됐다는 뜻이 아닙니다."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "quality_labels_switch_language_while_metric_keys": {
+    "key": "조건 원문:color=red",
+    "message": "서버 안내 <script>원문</script>",
+    "scope": "서버 적용 범위: 합성 자료 <scope>",
+    "text": "조건 원문:color=red"
+  },
+  "plan_settings_translate_only_app_labels_and": {
+    "scope": "품질 범위 원문",
+    "card_id": "hf:한글모델/raw",
+    "license": "원문 라이선스 <license>",
+    "obligations_text": "원문 의무 <notice>",
+    "description": "서버가 제공한 원문",
+    "meaning": "서버 탐지기 안내",
+    "meaning_2": "서버 점수 안내",
+    "meaning_3": "서버 재검증 안내",
+    "text": "hf:한글모델/raw",
+    "text_2": "서버 점수 안내"
+  },
+  "interpretation_details_translate_warnings_and_known_labels": {
+    "request": "검정색 글자 <request>는 원문 그대로",
+    "model": "provider/실제모델-id",
+    "summary": "서버 해석 원문",
+    "unexpressed_text": "누락 부분 원문",
+    "message": "경고 원문 <warning>",
+    "assumptions_text": "가정 원문",
+    "text": "누락 부분 원문",
+    "text_2": "가정 원문"
+  },
+  "ocr_and_captured_frame_details_preserve_literal": {
+    "object_id": "한글-id",
+    "text": "가격: 7—9 <img> RAW",
+    "includes_text": "한글-id"
+  },
+  "timeline_and_progress_show_the_real_partial": {
+    "includes_text": "7.80초까지만 처리한 부분 결과"
+  },
+  "language_only_renders_preserve_draft_pending_plan": {
+    "set_draft_text": "아직 작성하는 <요청>"
+  },
+  "blocked_actions_translate_next_step_guidance_while": {
+    "native": "서버가 정한 제한 <native>"
+  },
+  "server_capture_labels_and_dynamic_camera_coordinates": {
+    "name": "장치 원문 <camera>",
+    "name_2": "화면 원문",
+    "storage": "서버 보관 안내 원문",
+    "includes_text": "장치 원문 &lt;camera&gt;",
+    "includes_text_2": "서버 보관 안내 원문"
+  },
+  "quick_external_questions_keep_the_exact_quote": {
+    "quick_text": "원문 질문 <question>",
+    "provider": "원문 제공업체",
+    "provider_model": "provider/원문모델",
+    "what_is_sent": "보내는 내용 원문",
+    "privacy": "서버 고지 원문",
+    "note": "견적 설명 원문",
+    "basis": "산정 근거 원문",
+    "answer": "모델 답변 원문 <answer>",
+    "note_2": "답변 안내 원문",
+    "sent": "실제 전송 원문",
+    "text": "원문 제공업체",
+    "text_2": "provider/원문모델",
+    "text_3": "서버 고지 원문",
+    "text_4": "견적 설명 원문",
+    "text_5": "실제 전송 원문"
+  },
+  "attribute_and_video_forms_localize_labels_while": {
+    "card_id": "원문모델",
+    "note": "서버 어휘 원문",
+    "note_2": "영상 범위 원문"
+  },
+  "identity_policy_navigation_translates_ui_guidance_while": {
+    "message": "정책 원문 <policy>",
+    "includes_text": "정책 원문 &lt;policy&gt;",
+    "scope": "서버 설명: 수집한 참조 3장은 쓰지 않았다(정책 적용).",
+    "text": "이번 분석에 사용하지 않은 참조가 있습니다",
+    "text_2": "제외한 이유를 확인하지 못했습니다.",
+    "text_3": "이번 실시간 분석에 사용하지 않은 참조가 있습니다",
+    "text_4": "직접 넣은 참조만 사용합니다.",
+    "text_5": "수집 기능이 꺼져 있거나 동의가 보류",
+    "includes_text_2": "수집한 참조 3장은 쓰지 않았다(정책 적용)."
+  }
+}

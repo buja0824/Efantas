@@ -1,0 +1,1514 @@
+{
+ "catalog_version": "2026-10-08",
+ "note": "The local LLM helper's list (local_llm.py). Models are pinned by revision and SHA-256, the measurements are filled in by bench — not edited by hand",
+ "runtime": {
+  "project": "ggml-org/llama.cpp",
+  "license": "MIT",
+  "tag": "b11499",
+  "pinned_at": "2026-10-08",
+  "variants": {
+   "cpu-x64": {
+    "backend": "cpu",
+    "arch": "x64",
+    "files": [
+     {
+      "name": "llama-b11499-bin-ubuntu-x64.tar.gz",
+      "sha256": "19ce793dad78858ec5c89231975d0aa71de31219089bcd06dc5ebe01b403c00d",
+      "size": 17789418
+     }
+    ],
+    "size_mb": 17
+   },
+   "vulkan-x64": {
+    "backend": "vulkan",
+    "arch": "x64",
+    "files": [
+     {
+      "name": "llama-b11499-bin-ubuntu-vulkan-x64.tar.gz",
+      "sha256": "dc3d90e8e51d17a1acbe61cda478d344112caa6c3f5c2a24177e9710761c70e8",
+      "size": 31737658
+     }
+    ],
+    "size_mb": 30
+   },
+   "cpu-arm64": {
+    "backend": "cpu",
+    "arch": "arm64",
+    "files": [
+     {
+      "name": "llama-b11499-bin-ubuntu-arm64.tar.gz",
+      "sha256": "5a39bfb180555194b24c167d46db8138949c22207a677fa3d6c173ebb734aaf0",
+      "size": 13785949
+     }
+    ],
+    "size_mb": 13
+   },
+   "vulkan-arm64": {
+    "backend": "vulkan",
+    "arch": "arm64",
+    "files": [
+     {
+      "name": "llama-b11499-bin-ubuntu-vulkan-arm64.tar.gz",
+      "sha256": "2fa2eb07493444a28350e51ba49170b1d29b2626ddec0e2adedf30ef2d7cdb61",
+      "size": 24949255
+     }
+    ],
+    "size_mb": 24
+   },
+   "cuda-12.8-x64": {
+    "backend": "cuda",
+    "arch": "x64",
+    "min_driver_cuda": "12.8",
+    "files": [
+     {
+      "name": "llama-b11499-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "sha256": "1318614260da1b3abee3dba6176d4364aa924dbcb2b27aa394a911914e01cb6b",
+      "size": 171896878
+     },
+     {
+      "name": "cudart-llama-b11499-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "sha256": "a57bc7fd63ddcab05cb81ec30187668116384d9af64b827f1919150d0fb849ba",
+      "size": 594377265
+     }
+    ],
+    "size_mb": 731
+   },
+   "cuda-13.4-arm64": {
+    "backend": "cuda",
+    "arch": "arm64",
+    "min_driver_cuda": "13.4",
+    "files": [
+     {
+      "name": "llama-b11499-bin-ubuntu-cuda-13.4-arm64.tar.gz",
+      "sha256": "cac44fb89276e4e1fc0f6e93f60b99e6b7d9f2bd5974807ccc59cfa3fea8243e",
+      "size": 147868310
+     },
+     {
+      "name": "cudart-llama-b11499-bin-ubuntu-cuda-13.4-arm64.tar.gz",
+      "sha256": "62a394f781576eedd292323b246bd22c0a484a51f6f06c835ee69b04c93f35e0",
+      "size": 552521409
+     }
+    ],
+    "size_mb": 668
+   },
+   "cuda-13.4-x64": {
+    "backend": "cuda",
+    "arch": "x64",
+    "min_driver_cuda": "13.4",
+    "files": [
+     {
+      "name": "llama-b11499-bin-ubuntu-cuda-13.4-x64.tar.gz",
+      "sha256": "1497aa4eba7500bc806e52deb938b65086aab5d5d67da1a06f366d83e5dfe14d",
+      "size": 152727015
+     },
+     {
+      "name": "cudart-llama-b11499-bin-ubuntu-cuda-13.4-x64.tar.gz",
+      "sha256": "29d78e2bc188e8a4b668fefbd8831e32669f771c04ae356f77721a686429d5f2",
+      "size": 440236708
+     }
+    ],
+    "size_mb": 565
+   }
+  }
+ },
+ "models": [
+  {
+   "id": "qwen3-14b",
+   "title": "Qwen3 14B",
+   "hf_id": "Qwen/Qwen3-14B-GGUF",
+   "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+   "file": "Qwen3-14B-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Qwen3-14B-Q4_K_M.gguf",
+     "sha256": "500a8806e85ee9c83f3ae08420295592451379b4f8cf2d0f41c15dffeb6b81f0",
+     "size": 9001752960
+    }
+   ],
+   "size_mb": 8585,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 2.1,
+    "tokens_per_s": 84.3,
+    "interpret": {
+     "passed": 15,
+     "total": 15,
+     "avg_s": 2.3,
+     "failures": []
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 2.0,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 1.0,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.8,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 2.1,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 1.6,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.4,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 10050
+   },
+   "quantized_by": "Qwen (official)",
+   "quantized_by_key": "qwen_official",
+   "note": "Default local LLM on the measured PC (RTX 4090)",
+   "note_key": "dev_pc_default",
+   "recommend": true
+  },
+  {
+   "id": "qwen3.5-9b",
+   "title": "Qwen3.5 9B",
+   "hf_id": "unsloth/Qwen3.5-9B-GGUF",
+   "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+   "file": "Qwen3.5-9B-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Qwen3.5-9B-Q4_K_M.gguf",
+     "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+     "size": 5680522464
+    }
+   ],
+   "size_mb": 5417,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 3.0,
+    "tokens_per_s": 129.6,
+    "interpret": {
+     "passed": 15,
+     "total": 15,
+     "avg_s": 1.4,
+     "failures": []
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 1.4,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.7,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 1.3,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 1.2,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.9,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.4,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 5748
+   },
+   "quantized_by": "unsloth",
+   "min_build": 11499,
+   "recommend": true,
+   "mmproj": {
+    "name": "mmproj-F16.gguf",
+    "sha256": "f70dc3509053962b0d0d3ee8a7eacebf5d60aa560cad78254ae8698516ae029f",
+    "size": 918166080
+   },
+   "vision_measured": {
+    "date": "2026-10-12",
+    "set": "17 Visual Genome attribute labels × (20 matching + 20 opposite labels) — 680 crops",
+    "set_key": "vg17_680",
+    "n": 680,
+    "yes": 282,
+    "yes_true": 259,
+    "yes_precision": 0.918,
+    "yes_recall": 0.762,
+    "unsure": 50,
+    "wrong_no": 50,
+    "seconds_per_item": 0.29
+   }
+  },
+  {
+   "id": "gemma-4-e4b",
+   "title": "Gemma 4 E4B (QAT)",
+   "hf_id": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+   "revision": "4b4a2c1d584be7264f87aac328a1bc739ce81b6c",
+   "file": "gemma-4-E4B_q4_0-it.gguf",
+   "parts": [
+    {
+     "name": "gemma-4-E4B_q4_0-it.gguf",
+     "sha256": "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee",
+     "size": 5154941280
+    }
+   ],
+   "size_mb": 4916,
+   "license": "apache-2.0",
+   "quant": "q4_0",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 3.0,
+    "tokens_per_s": 181.1,
+    "interpret": {
+     "passed": 15,
+     "total": 15,
+     "avg_s": 1.8,
+     "failures": []
+    },
+    "cpu": {
+     "date": "2026-10-08",
+     "build": 11499,
+     "device": "AMD Ryzen 9 7950X3D 16-Core Processor (8 threads)",
+     "load_s": 4.0,
+     "tokens_per_s": 14.5,
+     "interpret": {
+      "passed": 15,
+      "total": 15,
+      "avg_s": 26.4,
+      "failures": []
+     }
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 13,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 4,
+       "total": 5,
+       "avg_s": 1.7,
+       "failures": [
+        "find a person in a red hat"
+       ]
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.5,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.4,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.8,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.6,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.3,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 3462
+   },
+   "quantized_by": "Google (official QAT)",
+   "quantized_by_key": "google_official_qat",
+   "min_build": 11499,
+   "cpu_ok": true,
+   "recommend": true,
+   "mmproj": {
+    "name": "gemma-4-E4B-it-mmproj.gguf",
+    "sha256": "7498a37cb619e55f2fcf87eb931f56e99389ed6d432e4c5c66110694c0d65578",
+    "size": 991552256
+   }
+  },
+  {
+   "id": "qwen3.5-4b",
+   "title": "Qwen3.5 4B",
+   "hf_id": "unsloth/Qwen3.5-4B-GGUF",
+   "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+   "file": "Qwen3.5-4B-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Qwen3.5-4B-Q4_K_M.gguf",
+     "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+     "size": 2740937888
+    }
+   ],
+   "size_mb": 2614,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 2.0,
+    "tokens_per_s": 209.0,
+    "interpret": {
+     "passed": 11,
+     "total": 15,
+     "avg_s": 1.4,
+     "failures": [
+      "is there a car with plate 12-ga-3456",
+      "find the cars whose plate contains 7 or 8",
+      "find the white car",
+      "count the motorcycles with commercial-use models only"
+     ]
+    },
+    "cpu": {
+     "date": "2026-10-08",
+     "build": 11499,
+     "device": "AMD Ryzen 9 7950X3D 16-Core Processor (8 threads)",
+     "load_s": 3.0,
+     "tokens_per_s": 14.6,
+     "interpret": {
+      "passed": 11,
+      "total": 15,
+      "avg_s": 19.1,
+      "failures": [
+       "is there a car with plate 12-ga-3456",
+       "find the cars whose plate contains 7 or 8",
+       "find the white car",
+       "count the motorcycles with commercial-use models only"
+      ]
+     }
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 12,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 1.1,
+       "failures": []
+      },
+      "report": {
+       "passed": 2,
+       "total": 3,
+       "avg_s": 0.5,
+       "failures": [
+        "find a person in a black top and white trousers"
+       ]
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.7,
+       "failures": []
+      },
+      "summary": {
+       "passed": 0,
+       "total": 1,
+       "avg_s": 0.9,
+       "failures": [
+        "summary of 8 alarms"
+       ]
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.6,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.3,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 3454
+   },
+   "quantized_by": "unsloth",
+   "min_build": 11499,
+   "cpu_ok": true,
+   "recommend": false,
+   "mmproj": {
+    "name": "mmproj-F16.gguf",
+    "sha256": "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864",
+    "size": 672423616
+   },
+   "vision_measured": {
+    "date": "2026-10-12",
+    "set": "17 Visual Genome attribute labels × (20 matching + 20 opposite labels) — 680 crops",
+    "set_key": "vg17_680",
+    "n": 680,
+    "yes": 347,
+    "yes_true": 283,
+    "yes_precision": 0.816,
+    "yes_recall": 0.832,
+    "unsure": 27,
+    "wrong_no": 44,
+    "seconds_per_item": 0.22
+   }
+  },
+  {
+   "id": "qwen3-4b",
+   "title": "Qwen3 4B",
+   "hf_id": "Qwen/Qwen3-4B-GGUF",
+   "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+   "file": "Qwen3-4B-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Qwen3-4B-Q4_K_M.gguf",
+     "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+     "size": 2497280256
+    }
+   ],
+   "size_mb": 2382,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 2.0,
+    "tokens_per_s": 240.3,
+    "interpret": {
+     "passed": 9,
+     "total": 15,
+     "avg_s": 1.6,
+     "failures": [
+      "count the cars whose plate contains 098",
+      "is there a car with plate 12-ga-3456",
+      "find the cars whose plate contains 7 or 8",
+      "find a person in a red hat and a black leather jacket",
+      "count the motorcycles with commercial-use models only",
+      "find something strange in this photo"
+     ]
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 12,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 4,
+       "total": 5,
+       "avg_s": 0.9,
+       "failures": [
+        "find a person in a red hat"
+       ]
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.5,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.5,
+       "failures": []
+      },
+      "summary": {
+       "passed": 0,
+       "total": 1,
+       "avg_s": 0.5,
+       "failures": [
+        "summary of 8 alarms"
+       ]
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.9,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.2,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 4064
+   },
+   "quantized_by": "Qwen (official)",
+   "quantized_by_key": "qwen_official",
+   "cpu_ok": true,
+   "recommend": false
+  },
+  {
+   "id": "qwen3-8b",
+   "title": "Qwen3 8B",
+   "hf_id": "Qwen/Qwen3-8B-GGUF",
+   "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+   "file": "Qwen3-8B-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Qwen3-8B-Q4_K_M.gguf",
+     "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+     "size": 5027783488
+    }
+   ],
+   "size_mb": 4795,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 3.0,
+    "tokens_per_s": 158.1,
+    "interpret": {
+     "passed": 14,
+     "total": 15,
+     "avg_s": 1.3,
+     "failures": [
+      "count the people in jeans"
+     ]
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 13,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 4,
+       "total": 5,
+       "avg_s": 1.3,
+       "failures": [
+        "find a person in a red hat"
+       ]
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.7,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.6,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.8,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.8,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.3,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 6172
+   },
+   "quantized_by": "Qwen (official)",
+   "quantized_by_key": "qwen_official",
+   "recommend": true
+  },
+  {
+   "id": "ministral-3-8b",
+   "title": "Ministral 3 8B",
+   "hf_id": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+   "revision": "0102285ad796bd99af90f58de616092e5630e970",
+   "file": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+     "sha256": "33e7a72cf5e6e2cfc2f2847075acc013d68bba023e35310cef86b5cf8fdca761",
+     "size": 5198911904
+    }
+   ],
+   "size_mb": 4958,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 3.0,
+    "tokens_per_s": 140.4,
+    "interpret": {
+     "passed": 14,
+     "total": 15,
+     "avg_s": 2.0,
+     "failures": [
+      "is there a bus"
+     ]
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 1.3,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.6,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 1.1,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 2.0,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 1.4,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.4,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 6326
+   },
+   "quantized_by": "Mistral (official)",
+   "quantized_by_key": "mistral_official",
+   "min_build": 11499,
+   "recommend": true,
+   "mmproj": {
+    "name": "Ministral-3-8B-Instruct-2512-BF16-mmproj.gguf",
+    "sha256": "e799380f596d152ff4026a72d409ecc89c96cd437676804bc3f2ab3bd6b486ec",
+    "size": 858283168
+   }
+  },
+  {
+   "id": "ministral-3-14b",
+   "title": "Ministral 3 14B",
+   "hf_id": "mistralai/Ministral-3-14B-Instruct-2512-GGUF",
+   "revision": "74fac473c43357d7fb2671713608183cc72496d0",
+   "file": "Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+     "sha256": "824e0f3373e69b84f2cae46fdcb9bd1ebc6ab3bfc7acc125d818b7b8178cc613",
+     "size": 8239593024
+    }
+   ],
+   "size_mb": 7858,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 4.0,
+    "tokens_per_s": 88.8,
+    "interpret": {
+     "passed": 15,
+     "total": 15,
+     "avg_s": 3.2,
+     "failures": []
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 2.0,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 1.1,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 1.6,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 2.2,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 2.5,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.7,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 9372
+   },
+   "quantized_by": "Mistral (official)",
+   "quantized_by_key": "mistral_official",
+   "min_build": 11499,
+   "recommend": true,
+   "mmproj": {
+    "name": "Ministral-3-14B-Instruct-2512-BF16-mmproj.gguf",
+    "sha256": "ab7616148b7081030fd38e410c9213ce8346a8b0588291c8ca279058e78cfae7",
+    "size": 879258784
+   }
+  },
+  {
+   "id": "gemma-4-12b",
+   "title": "Gemma 4 12B (QAT)",
+   "hf_id": "google/gemma-4-12B-it-qat-q4_0-gguf",
+   "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+   "file": "gemma-4-12b-it-qat-q4_0.gguf",
+   "parts": [
+    {
+     "name": "gemma-4-12b-it-qat-q4_0.gguf",
+     "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+     "size": 6975879296
+    }
+   ],
+   "size_mb": 6653,
+   "license": "apache-2.0",
+   "quant": "q4_0",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 4.0,
+    "tokens_per_s": 92.2,
+    "interpret": {
+     "passed": 15,
+     "total": 15,
+     "avg_s": 2.8,
+     "failures": []
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 2.5,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 1.3,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 1.1,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 1.4,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 1.4,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.9,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 7844
+   },
+   "quantized_by": "Google (official QAT)",
+   "quantized_by_key": "google_official_qat",
+   "min_build": 11499,
+   "recommend": true,
+   "mmproj": {
+    "name": "mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+    "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7",
+    "size": 175115616
+   },
+   "vision_measured": {
+    "date": "2026-10-12",
+    "set": "17 Visual Genome attribute labels × (20 matching + 20 opposite labels) — 680 crops",
+    "set_key": "vg17_680",
+    "n": 680,
+    "yes": 277,
+    "yes_true": 247,
+    "yes_precision": 0.892,
+    "yes_recall": 0.726,
+    "unsure": 0,
+    "wrong_no": 93,
+    "seconds_per_item": 0.46
+   }
+  },
+  {
+   "id": "qwen2.5-7b",
+   "title": "Qwen2.5 7B Instruct",
+   "hf_id": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+   "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+   "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+   "parts": [
+    {
+     "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+     "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+     "size": 3993201344
+    },
+    {
+     "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+     "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+     "size": 689872288
+    }
+   ],
+   "size_mb": 4466,
+   "license": "apache-2.0",
+   "quant": "q4_k_m",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 3.0,
+    "tokens_per_s": 162.7,
+    "interpret": {
+     "passed": 13,
+     "total": 15,
+     "avg_s": 1.1,
+     "failures": [
+      "count the people without a hat",
+      "find something strange in this photo"
+     ]
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 12,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 3,
+       "total": 5,
+       "avg_s": 1.4,
+       "failures": [
+        "find a person in a red hat",
+        "find a taxi"
+       ]
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.6,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.2,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 1.3,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.9,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.2,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 5222
+   },
+   "quantized_by": "Qwen (official)",
+   "quantized_by_key": "qwen_official",
+   "note": "GGUF in 2 parts",
+   "note_key": "two_part_gguf",
+   "recommend": true
+  },
+  {
+   "id": "qwen2.5-1.5b",
+   "title": "Qwen2.5 1.5B Instruct",
+   "hf_id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+   "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+   "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+   "parts": [
+    {
+     "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+     "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+     "size": 1117320736
+    }
+   ],
+   "size_mb": 1066,
+   "license": "apache-2.0",
+   "quant": "q4_k_m",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 1.0,
+    "tokens_per_s": 445.4,
+    "interpret": {
+     "passed": 7,
+     "total": 15,
+     "avg_s": 0.9,
+     "failures": [
+      "is there a car with plate 12-ga-3456",
+      "find the cars whose plate contains 7 or 8",
+      "find a person in a red hat and a black leather jacket",
+      "count the people without a hat",
+      "is there a bus",
+      "count the people in jeans",
+      "count the bicycles or motorcycles",
+      "find something strange in this photo"
+     ]
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 8,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 1,
+       "total": 5,
+       "avg_s": 1.1,
+       "failures": [
+        "find a white SUV",
+        "find a person in a red hat",
+        "find a woman in glasses",
+        "find a taxi"
+       ]
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.4,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 1,
+       "total": 2,
+       "avg_s": 0.1,
+       "failures": [
+        "has a red car appeared"
+       ]
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.5,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 1,
+       "total": 2,
+       "avg_s": 0.2,
+       "failures": [
+        "detect car license plates"
+       ]
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.1,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 1684
+   },
+   "quantized_by": "Qwen (official)",
+   "quantized_by_key": "qwen_official",
+   "cpu_ok": true,
+   "note": "Weak at interpretation; sized for field report sentences",
+   "note_key": "weak_interpretation",
+   "recommend": false
+  },
+  {
+   "id": "gpt-oss-20b",
+   "title": "gpt-oss 20b",
+   "hf_id": "ggml-org/gpt-oss-20b-GGUF",
+   "revision": "ef9b12f2ff56c69cf32153a02784e7a3c88bf524",
+   "file": "gpt-oss-20b-MXFP4.gguf",
+   "parts": [
+    {
+     "name": "gpt-oss-20b-MXFP4.gguf",
+     "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901",
+     "size": 12109566624
+    }
+   ],
+   "size_mb": 11549,
+   "license": "apache-2.0",
+   "quant": "MXFP4",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 6.0,
+    "tokens_per_s": 230.0,
+    "interpret": {
+     "passed": 14,
+     "total": 15,
+     "avg_s": 0.9,
+     "failures": [
+      "is there a car with plate 12-ga-3456"
+     ]
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 0.6,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.4,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.6,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.7,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.6,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.3,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 11730
+   },
+   "quantized_by": "ggml-org",
+   "note": "MoE (about 3.6B active) · MXFP4",
+   "note_key": "moe_3_6b_mxfp4",
+   "recommend": true
+  },
+  {
+   "id": "gemma-4-26b-a4b",
+   "title": "Gemma 4 26B-A4B",
+   "hf_id": "ggml-org/gemma-4-26B-A4B-it-GGUF",
+   "revision": "bb4531cda34d1ea09d9814959ed4d5833cf2a4c8",
+   "file": "gemma-4-26B-A4B-it-Q4_0.gguf",
+   "parts": [
+    {
+     "name": "gemma-4-26B-A4B-it-Q4_0.gguf",
+     "sha256": "d208665ab1cd3a69f7a9a4bc59430e8448c8093d9b06334f566ac59d6d504a03",
+     "size": 14618145824
+    }
+   ],
+   "size_mb": 13941,
+   "license": "apache-2.0",
+   "quant": "Q4_0",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 7.0,
+    "tokens_per_s": 176.7,
+    "interpret": {
+     "passed": 14,
+     "total": 15,
+     "avg_s": 1.5,
+     "failures": [
+      "count the motorcycles with commercial-use models only"
+     ]
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 1.4,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.7,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.8,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 1.0,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.8,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.6,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 15022
+   },
+   "quantized_by": "ggml-org",
+   "min_build": 11499,
+   "note": "MoE (about 4B active): large but fast",
+   "note_key": "moe_4b_fast",
+   "recommend": true,
+   "mmproj": {
+    "name": "mmproj-gemma-4-26B-A4B-it-BF16.gguf",
+    "sha256": "d53ac2b7e0869a70133935985a647f3d53196e14719cceeb9554742529d1f785",
+    "size": 1194828160
+   }
+  },
+  {
+   "id": "qwen3.6-35b-a3b",
+   "title": "Qwen3.6 35B-A3B",
+   "hf_id": "ggml-org/Qwen3.6-35B-A3B-GGUF",
+   "revision": "baec3ebee244827cda0f4557eafa8b28f7545fa6",
+   "file": "Qwen3.6-35B-A3B-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Qwen3.6-35B-A3B-Q4_K_M.gguf",
+     "sha256": "671e47e0ec53c665d048b98c3ecbfd5236b5ca9c3e02ed19fc8f81f7b85140c7",
+     "size": 20419565568
+    }
+   ],
+   "size_mb": 19474,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 9.2,
+    "tokens_per_s": 165.7,
+    "interpret": {
+     "passed": 15,
+     "total": 15,
+     "avg_s": 1.4,
+     "failures": []
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 1.2,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 0.7,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.7,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 1.4,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 0.9,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 0.4,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 20024
+   },
+   "quantized_by": "ggml-org",
+   "min_build": 11499,
+   "note": "MoE (about 3B active): needs a dedicated 24GB-class GPU",
+   "note_key": "moe_3b_24gb",
+   "recommend": true,
+   "mmproj": {
+    "name": "mmproj-Qwen3.6-35B-A3B-BF16.gguf",
+    "sha256": "360c746ddf38fb67c06f83a0a88742492aa231e59e335cd980e6302f59ea6089",
+    "size": 902822144
+   }
+  },
+  {
+   "id": "qwen3.8-27b",
+   "title": "Qwen3.8 27B",
+   "hf_id": "ggml-org/Qwen3.8-27B-GGUF",
+   "revision": "71bc7b627595dc8a91039addd9c791ae548d6747",
+   "file": "Qwen3.8-27B-Q4_K_M.gguf",
+   "parts": [
+    {
+     "name": "Qwen3.8-27B-Q4_K_M.gguf",
+     "sha256": "c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747",
+     "size": 18973870528
+    }
+   ],
+   "size_mb": 18095,
+   "license": "apache-2.0",
+   "quant": "Q4_K_M",
+   "pinned_at": "2026-10-08",
+   "measured": {
+    "date": "2026-10-09",
+    "build": 11499,
+    "device": "NVIDIA GeForce RTX 4090",
+    "load_s": 8.0,
+    "tokens_per_s": 39.0,
+    "interpret": {
+     "passed": 15,
+     "total": 15,
+     "avg_s": 7.1,
+     "failures": []
+    },
+    "compat": {
+     "date": "2026-10-09",
+     "passed": 14,
+     "total": 14,
+     "purposes": {
+      "query_compile": {
+       "passed": 5,
+       "total": 5,
+       "avg_s": 5.2,
+       "failures": []
+      },
+      "report": {
+       "passed": 3,
+       "total": 3,
+       "avg_s": 2.5,
+       "failures": []
+      },
+      "server_chat": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 2.8,
+       "failures": []
+      },
+      "summary": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 5.0,
+       "failures": []
+      },
+      "model_pick": {
+       "passed": 2,
+       "total": 2,
+       "avg_s": 3.1,
+       "failures": []
+      },
+      "edge_alert": {
+       "passed": 1,
+       "total": 1,
+       "avg_s": 1.1,
+       "failures": []
+      }
+     }
+    }
+   },
+   "needs": {
+    "vram_mb": 18682
+   },
+   "quantized_by": "ggml-org",
+   "min_build": 11499,
+   "note": "Needs a dedicated 24GB-class GPU; tight when used alongside video analysis",
+   "note_key": "dedicated_24gb",
+   "recommend": true,
+   "mmproj": {
+    "name": "mmproj-Qwen3.8-27B-BF16.gguf",
+    "sha256": "de2a49866988ea272c43dc2a43ee2662c25725a717ca5b9059ea420a97f53fe8",
+    "size": 931145888
+   }
+  }
+ ],
+ "note_vision": "mmproj = the projector file for picture input (same repository · same revision, SHA-256 pinned). With it, that model can be asked 'does the sentence fit this piece of the picture'. vision_measured = measured exactly on the product's confirmation path: yes_precision is the share of the model's 'yes' answers whose label is right (a confirmation counts only 'yes'). The labels are noisy — some are hard even for a person to tell from one picture (parked · moving)."
+}

@@ -1,0 +1,4 @@
+{
+ "_about": "English wording of copyleft licenses that the license reader (tasks/model_library.py, stamp_tag) looks for — regular-expression alternatives; the code joins the languages with '|' in the order en · ko · ja · zh.",
+ "copyleft_words": ["agpl", "affero", "lgpl", "\\bgpl", "general public", "gnu public"]
+}

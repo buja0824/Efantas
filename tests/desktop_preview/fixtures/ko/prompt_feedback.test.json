@@ -1,0 +1,34 @@
+{
+  "shared": {
+    "title": "확인",
+    "label": "대상",
+    "context": "모의",
+    "summary": "조건"
+  },
+  "empty_and_disconnected_preparation_attempts_show_a": {
+    "pattern": "입력하지 않았",
+    "prepare_request_text": "빨간 차",
+    "pattern_2": "기기 연결"
+  },
+  "source_checks_refuse_preparation_and_report_the": {
+    "prepare_request_text": "빨간 차",
+    "pattern": "영상 목록",
+    "label": "없는 영상",
+    "pattern_2": "영상을 선택"
+  },
+  "missing_consent_and_unvalidated_blocks_remain_guarded": {
+    "prepare_request_text": "빨간 차",
+    "pattern": "요청 해석 확인",
+    "pattern_2": "블록 구성 확인"
+  },
+  "changed_requests_require_another_plan_and_busy": {
+    "prepare_request_text": "빨간 차",
+    "set_request_text": "파란 차",
+    "pattern": "요청이 바뀌",
+    "pattern_2": "아직 끝나지"
+  },
+  "skipped_stages_show_feedback_while_reading_blocks": {
+    "pattern": "이전 단계.*요청 입력",
+    "prepare_request_text": "빨간 차"
+  }
+}

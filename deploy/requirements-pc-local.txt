@@ -1,0 +1,5 @@
+# Extra dependencies of the PC local runtime (this PC is the analysis device) — install_pc.sh --local installs them after requirements-pc.txt (2026-09-22).
+# Used by the runner (search_inference.py) · the engine build (convert_trt_python.py) · verification (verify_engine.py). An NVIDIA GPU + driver are required.
+# pycuda is built from source — it needs the CUDA toolkit (nvcc, cuda.h) (/usr/local/cuda). Without it the installer says so.
+tensorrt==10.12.0.36
+pycuda>=2025.1

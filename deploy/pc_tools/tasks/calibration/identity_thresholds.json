@@ -1,0 +1,135 @@
+{
+ "what": "The verdict thresholds of real-person identification (identity.face) — cosine similarity (YuNet 5-point alignment + SFace 128-dimension features)",
+ "measured_at": "2026-10-10",
+ "dataset": {
+  "name": "LFW (Labeled Faces in the Wild), funneled, 10 folds",
+  "pairs": 6000,
+  "same": 3000,
+  "different": 3000,
+  "note": "Used only for measuring — not put in the repository or a release. Mostly news photos of well-known people (frontal and sharp, median short side of a face 96 pixels), and the population mix is skewed."
+ },
+ "pipeline": {
+  "detector": "opencv/face_detection_yunet@3cc26e7f (face_detection_yunet_2023mar.onnx)",
+  "recognizer": "opencv/face_recognition_sface@3d708243 (face_recognition_sface_2021dec.onnx)",
+  "code": "tasks/identity.py FaceEngine — for each pair, the face closest to the center",
+  "no_face_pairs": 0
+ },
+ "distribution": {
+  "same_mean": 0.659,
+  "same_p1": 0.336,
+  "same_p5": 0.46,
+  "same_p50": 0.667,
+  "different_mean": 0.084,
+  "different_p99": 0.288,
+  "different_p99_9": 0.351,
+  "different_max": 0.412
+ },
+ "table": [
+  {
+   "threshold": 0.2,
+   "false_accept": 304,
+   "false_reject": 9
+  },
+  {
+   "threshold": 0.25,
+   "false_accept": 99,
+   "false_reject": 12
+  },
+  {
+   "threshold": 0.3,
+   "false_accept": 22,
+   "false_reject": 18
+  },
+  {
+   "threshold": 0.33,
+   "false_accept": 9,
+   "false_reject": 27
+  },
+  {
+   "threshold": 0.363,
+   "false_accept": 3,
+   "false_reject": 44
+  },
+  {
+   "threshold": 0.38,
+   "false_accept": 1,
+   "false_reject": 54
+  },
+  {
+   "threshold": 0.4,
+   "false_accept": 1,
+   "false_reject": 73
+  },
+  {
+   "threshold": 0.42,
+   "false_accept": 0,
+   "false_reject": 90
+  },
+  {
+   "threshold": 0.45,
+   "false_accept": 0,
+   "false_reject": 130
+  },
+  {
+   "threshold": 0.5,
+   "false_accept": 0,
+   "false_reject": 230
+  }
+ ],
+ "table_note": "false_accept = of the 3,000 pairs of different people, how many were at or above the threshold (called the same); false_reject = of the 3,000 pairs of the same person, how many were below it (missed). Accuracy at 0.33 is 0.994 (the same as the model card's 0.994).",
+ "chosen": {
+  "true_min": 0.42,
+  "false_max": 0.25,
+  "why": "true_min is the lowest value at which no pair of different people is called the same (above 0.412). Pointing at the wrong person does more harm than missing one. false_max is the value below which 0.4% of the same-person pairs fall (12 pairs, LFW's known label errors included) — in between is unknown."
+ },
+ "metrics": {
+  "pairs": 6000,
+  "far_at_true_min": 0.0,
+  "far_at_true_min_text": "0 of 3,000 pairs (0.1% or less given the sample size)",
+  "frr_at_true_min": 0.03,
+  "same_below_false_max": 0.004,
+  "different_below_false_max": 0.967,
+  "accuracy_at_0_33": 0.994,
+  "face_px_median": 96,
+  "frr_at_true_min_text": "90 of 3,000 pairs (3.0%)"
+ },
+ "limits": [
+  "LFW is mostly sharp, frontal faces — small faces in surveillance or event videos, profiles, backlight, masks and sunglasses lower the similarity, so more results are unknown (not measured).",
+  "The data's population mix is skewed, so error rates may differ between groups (not measured). Family members and look-alikes can pass the threshold.",
+  "In videos, two or more observations above the threshold are required, to cut chance matches on a single frame — the error rate of this rule itself was not measured."
+ ],
+ "multi_reference": {
+  "rule": "centroid (2 or more references) — compared with the re-normalized mean of the reference features",
+  "checked_at": "2026-10-10",
+  "check": "A public 89-second video introducing a flight crew, 5 references chosen through internet collection. 102 track pieces",
+  "max": {
+   "true": 13,
+   "false": 46,
+   "unknown": 43,
+   "false_similarity_median": 0.187,
+   "false_similarity_max": 0.248
+  },
+  "centroid": {
+   "true": 14,
+   "false": 56,
+   "unknown": 32,
+   "false_similarity_median": 0.136,
+   "false_similarity_max": 0.239
+  },
+  "eye_check": "Looked at centroid's 14 true results — 13 are that person by captions and context; 1 (similarity 0.42, a small face) is plausible but could not be confirmed by eye",
+  "note": "The thresholds 0.42/0.25 were measured on single-pair comparisons (LFW). The error rates of the same thresholds against a mean feature were not measured separately."
+ },
+ "metrics_text_values": {
+  "_note": "The values of the metrics' *_text, which the plan's quality notes render in the request language (sentences plan.scope.identity_far · identity_frr); the *_text above is the English text of the same measurement.",
+  "far_at_true_min_text": {
+   "count": 0,
+   "pairs": 3000,
+   "bound": 0.001
+  },
+  "frr_at_true_min_text": {
+   "count": 90,
+   "pairs": 3000,
+   "rate": 0.03
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "_about": "Korean word of tasks/onnx_det.py: the 'or' joining the candidate class counts on the Korean side of onnx.labels_required_counts. The code reads this file through langdata and never writes it.",
+ "texts": {
+  "or": " 또는 "
+ }
+}

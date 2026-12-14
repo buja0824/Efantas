@@ -1,0 +1,33 @@
+{
+  "shared": {
+    "text": "원문 — 이 조건은 번역하지 않음\n<script>notice</script>"
+  },
+  "ko_en_model_search_and_onnx_controls": {
+    "pattern": "추가 모델 준비",
+    "pattern_2": "이 모델 등록",
+    "pattern_3": "원문 — 이 조건은 번역하지 않음\\n&lt;script&gt;notice&lt;\\/script&gt;"
+  },
+  "changing_language_retains_draft_labels_exact_consent": {
+    "server_path": "/models/사용자 선택.onnx",
+    "expected": "/models/사용자 선택.onnx"
+  },
+  "download_phases_and_cancellation_are_localized_while": {
+    "message": "서버 오류 원문 그대로",
+    "text": "서버 오류 원문 그대로",
+    "pattern": "남은 시간 약 12초",
+    "pattern_2": "서버 오류 원문 그대로"
+  },
+  "localized_registration_guidance_keeps_the_exact_server": {
+    "message": "이미 ONNX — 지원하지 않는 좌표 형식\n<script>원문</script>",
+    "message_2": "이 모델은 현재 지원하지 않아요.",
+    "includes_text": "이미 ONNX — 지원하지 않는 좌표 형식\n&lt;script&gt;원문&lt;/script&gt;",
+    "includes_text_2": "ONNX로 내보낸 파일을 사용"
+  },
+  "export_example_is_unchanged_and_stays_copy": {
+    "example": "yolo export model=fixture.pt format=onnx --name \"원본\"",
+    "what": "서버 안내 원문",
+    "caution": "서버 주의 원문",
+    "text": "서버 안내 원문",
+    "text_2": "서버 주의 원문"
+  }
+}

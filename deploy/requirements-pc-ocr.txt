@@ -1,0 +1,8 @@
+# The dependencies RapidOCR (requirements-pc-ocr-nodeps.txt) really uses — installed by deploy/pc_tools/install_ocr.sh. Versions are pinned.
+pyclipper==1.4.0
+# shapely 2.2 accepts only Python 3.11 and later — Ubuntu 22.04 (Python 3.10) gets 2.1.2
+shapely==2.2.0; python_version >= '3.11'
+shapely==2.1.2; python_version < '3.11'
+omegaconf==2.3.1
+colorlog==6.12.0
+antlr4-python3-runtime==4.9.3

@@ -1,0 +1,23 @@
+{
+  "shared": {
+    "pattern": "[가-힣]"
+  },
+  "cached_diagnostic_panels_switch_ko_and_en": {
+    "pattern": "이전 구성으로 복귀 검토",
+    "pattern_2": "사용자 확인 대기",
+    "pattern_3": "파일을 찾을 수 없습니다",
+    "pattern_4": "다음 요청의 도메인"
+  },
+  "auxiliary_candidate_errors_retain_path_free_reason": {
+    "errors_text": "ValueError: 승인되지 않은 후보: /private-do-not-display/model.json"
+  },
+  "server_korean_matching_app_wording_html_looking": {
+    "raw": "후보 파일을 찾을 수 없습니다. <img src=x onerror=bad()>",
+    "safe": "후보 파일을 찾을 수 없습니다. &lt;img src=x onerror=bad()&gt;"
+  },
+  "configuration_change_receipts_translate_headings_without_translating": {
+    "after": "정보 없음",
+    "pattern": "정보 없음",
+    "pattern_2": "활성 설정|저장 전|현재 실행 상태"
+  }
+}

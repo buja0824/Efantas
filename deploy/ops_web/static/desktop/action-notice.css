@@ -1,0 +1,24 @@
+/* One prominent message; destination feedback is finite and motion-aware. */
+.action-notice[hidden] { display:none; }
+/* A warning, not an error: nothing failed. It sits at the lower right so it never covers the step being worked on. */
+.action-notice { position:fixed; z-index:120; top:auto; bottom:56px; right:24px; left:auto; transform:none; width:min(440px,calc(100vw - 32px)); max-height:calc(100vh - 140px); padding:18px 50px 16px 18px; border:2px solid #b7791f; border-radius:14px; background:#fffaf0; color:#4a3410; box-shadow:0 10px 30px #4a341026; box-sizing:border-box; overflow:auto; }
+.action-notice-content { display:flex; align-items:flex-start; gap:14px; }
+.action-notice-symbol { width:28px; height:28px; flex:none; color:#a16207; }
+.action-notice-title { display:block; margin:0 0 5px; font-size:14px; font-weight:700; line-height:1.6; }
+.action-notice-message { margin:0; font-size:15px; font-weight:650; line-height:1.75; overflow-wrap:break-word; word-break:keep-all; }
+.action-notice-actions { margin:13px 0 0 44px; }
+.action-notice-actions .button { font-size:14px; min-height:38px; color:#5b3d06; border:1px solid #d9b26a; background:#fff; padding:8px 13px; white-space:normal; }
+.action-notice-dismiss { position:absolute; right:12px; top:12px; width:32px; height:32px; display:grid; place-items:center; border:0; border-radius:7px; background:transparent; color:#5b3d06; font-size:25px; line-height:1; cursor:pointer; }
+.action-notice-dismiss:hover { background:#f8edd4; }
+.action-notice :focus-visible { outline:3px solid #8a5a00; outline-offset:3px; }
+.action-notice-countdown { position:absolute; bottom:0; left:0; height:3px; width:100%; background:#d69e2e; transform-origin:left; }
+body[data-motion="on"] .action-notice-countdown { animation:notice-countdown var(--notice-duration,7000ms) linear forwards; }
+body[data-motion="on"] .action-notice[data-paused="true"] .action-notice-countdown { animation-play-state:paused; }
+.action-notice-target { outline:3px solid #a9394f !important; outline-offset:5px; border-radius:8px; }
+.pane-navigation-target { outline-width:3px !important; outline-style:solid !important; outline-color:var(--wb-focus,#146c56); outline-offset:3px; }
+body[data-motion="on"] .pane-navigation-target[data-pane-highlight="pulse"] { animation:pane-navigation-attention 650ms ease-in-out 3 forwards; }
+@keyframes pane-navigation-attention { 0%,100% { outline-color:transparent; } 20%,65% { outline-color:var(--wb-focus,#146c56); } }
+button[aria-disabled="true"][data-blocked-message] { cursor:help; background:#eef0ed !important; color:#58685d !important; border:1px solid #b9c2bb !important; box-shadow:none; }
+@keyframes notice-countdown { from { transform:scaleX(1); } to { transform:scaleX(0); } }
+@media(max-width:690px) { .action-notice { right:16px; bottom:48px; padding:16px 46px 15px 16px; } .action-notice-message { font-size:15px; } .action-notice-actions { margin-left:0; } }
+@media(prefers-reduced-motion:reduce) { .action-notice-countdown,.pane-navigation-target { animation:none !important; } }

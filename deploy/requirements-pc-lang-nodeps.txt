@@ -1,0 +1,3 @@
+# Russian analysis model — installed **without dependencies** (install_pc.sh with --no-deps). The model requires pymorphy3 for base forms,
+# and the dictionary pymorphy3 pulls in (pymorphy3-dicts-ru) is CC BY-SA 3.0. The modifier check runs without base forms (morph_ud loads the model without the lemmatizer).
+ru_core_news_sm @ https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl#sha256=69978d47b43e2c4f329bebdb155e8e9d3861bba1a58ba25551419dae7d7e07fc

@@ -1,0 +1,18 @@
+{
+  "ordered_app_blockers_stay_typed_while_existing": {
+    "cases_text": "모델과 현재 구성 정보가 필요합니다.",
+    "cases_text_2": "이 카드에 연결할 수 있는 배포 단계가 없습니다.",
+    "cases_text_3": "현재 카드의 반입 정책은 장치 배포를 허용하지 않습니다.",
+    "cases_text_4": "호환 검사 실패가 기록된 모델입니다. 카드 정보를 확인해 주세요.",
+    "cases_text_5": "이 카드의 실행 어댑터를 확인할 수 없습니다.",
+    "cases_text_6": "이미 같은 모델이 이 단계에 구성돼 있습니다.",
+    "pattern": "하나만 지원"
+  },
+  "repair_exception_remains_restricted_to_matcher_with": {
+    "message": "이미 같은 모델"
+  },
+  "server_wording_remains_raw_and_escaped_and": {
+    "raw": "이미 같은 모델 <script>&",
+    "pattern": "이미 같은 모델 &lt;script&gt;&amp;"
+  }
+}

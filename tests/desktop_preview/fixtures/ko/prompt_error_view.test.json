@@ -1,0 +1,17 @@
+{
+  "shared": {
+    "title": "실행 중단",
+    "request": "원래 요청",
+    "pattern": "서버 원문 오류 확인"
+  },
+  "unrecognized_keys_and_original_server_messages_are": {
+    "message": "서버 원문: Native display at request time"
+  },
+  "error_diagnostics_and_stale_error_keys_do": {
+    "title": "원래 처리 상태"
+  },
+  "old_packets_without_preview_diagnostics_keep_their": {
+    "title": "진행 중단",
+    "message": "이전 서버의 원문 오류"
+  }
+}

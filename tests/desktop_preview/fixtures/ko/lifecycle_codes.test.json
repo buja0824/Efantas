@@ -1,0 +1,30 @@
+{
+  "shared": {
+    "text": "평상시 수색 안내",
+    "text_2": "러너 재기동 대기",
+    "expected": "수색 자동 복구 중"
+  },
+  "explicit_null_and_unknown_or_malformed_codes": {
+    "text": "러너 비정상 종료",
+    "text_2": "러너 재기동 대기",
+    "expected": "수색 실행 중"
+  },
+  "omitted_code_alone_retains_legacy_matching_without": {
+    "text": "러너 비정상 종료: detail",
+    "text_2": "러너 재기동 대기",
+    "expected": "수색 자동 복구 중",
+    "expected_2": "수색 실행 중"
+  },
+  "recovery_code_never_overrides_the_received_lifecycle": {
+    "status_message": "러너 비정상 종료"
+  },
+  "a_replacement_search_packet_clears_the_previous": {
+    "expected": "수색 자동 복구 중",
+    "pattern": "복구"
+  },
+  "cached_state_raw_diagnostics_and_malformed_code": {
+    "raw": "<img src=x onerror=untrusted()> 원문",
+    "text": "수색 자동 복구 중 · ",
+    "status_message": "러너 재기동 대기"
+  }
+}

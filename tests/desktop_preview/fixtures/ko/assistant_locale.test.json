@@ -1,0 +1,43 @@
+{
+  "shared": {
+    "model": "LocalModel 原문",
+    "mcp": "서버 MCP 原문",
+    "title": "서버 제목 原문",
+    "message": "서버 오류 또는 안내 原문",
+    "provider_text": "공급자 原문",
+    "hints_text": "서버 힌트 原문",
+    "text": "사용자 질문 原문 : API CV OCR",
+    "text_2": "모델 답변 原문 <img onerror=x>",
+    "text_3": "제안 설명 原문",
+    "request": "제안 요청 原문",
+    "text_4": "이동 제안 原문"
+  },
+  "llm_setup_card_presents_uses_separate_keys": {
+    "pattern": "LLM 연결",
+    "pattern_2": "서버 요청 해석 설정",
+    "pattern_3": "[가-힣]"
+  },
+  "mounted_pane_changes_static_controls_and_placeholders": {
+    "value": "작성 중인 질문 原문",
+    "expected": "작성 중인 질문 原문",
+    "expected_2": "보내기"
+  },
+  "chat_proposals_server_information_and_model_names": {
+    "pattern": "사용자 질문 原문",
+    "includes_text": "제안 요청 原문"
+  },
+  "busy_state_remains_guarded_across_languages_and": {
+    "message": "로컬 서버 오류 原문",
+    "value": "전송 대기 原문",
+    "expected": "전송 대기 原문",
+    "expected_2": "로컬 서버 오류 原문"
+  },
+  "translations_do_not_send_proposals_explicit_send": {
+    "value": "  내 질문 原문  ",
+    "expected": "내 질문 原문",
+    "expected_2": "  내 질문 原문  "
+  },
+  "browser_only_connection_controls_remain_unavailable_when": {
+    "pattern": "데스크톱 앱"
+  }
+}

@@ -1,0 +1,4 @@
+# RapidOCR for reading text · license plates (the ocr.text · detect.text blocks of the common task API) — deploy/pc_tools/install_ocr.sh installs it with --no-deps.
+# Installed plainly it brings other versions of numpy and opencv-python and changes the server environment. The dependencies it really needs are pinned in requirements-pc-ocr.txt.
+# The nodeps in the file name is a promise: the package table of the third-party notice does not follow what the packages of this file would pull in (it is not installed).
+rapidocr==3.9.2

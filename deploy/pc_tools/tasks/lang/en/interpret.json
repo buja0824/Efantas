@@ -1,0 +1,62 @@
+{
+ "_about": "The words of this language in the mixed-language lists of tasks/interpret.py (the other languages' words are in tasks/lang/<language>/interpret.json under the same key; the code joins them in the order ko, en, ja, zh, es, fr, ru, ar).",
+ "gendered_concepts": {
+  "woman": [
+   "woman",
+   "women",
+   "female",
+   "females",
+   "lady",
+   "ladies"
+  ],
+  "man": [
+   "man",
+   "men",
+   "male",
+   "males",
+   "gentleman",
+   "gentlemen"
+  ]
+ },
+ "plate_words": [
+  "plate",
+  "licen"
+ ],
+ "_kind_keep": [
+  "truck",
+  "bus",
+  "motorcycle",
+  "motorbike",
+  "true",
+  "false",
+  "yes",
+  "no",
+  "none",
+  "police"
+ ],
+ "constraint_words": {
+  "commercial_only": [
+   "commercial"
+  ]
+ },
+ "_none_values": [
+  "none",
+  "no",
+  "no hat",
+  "bare head",
+  "nothing",
+  "false"
+ ],
+ "_skip_value_words": [
+  "true",
+  "yes",
+  "down",
+  "jean",
+  "cap",
+  "van",
+  "bus",
+  "hat",
+  "man",
+  "male"
+ ]
+}

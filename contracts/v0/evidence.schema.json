@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:efantas:contracts:v0:evidence",
+  "title": "Efantas evidence reference v0",
+  "description": "Server-owned evidence reached through the authenticated API, not a remote device's filesystem path. Identifiers, frame dimensions and coordinates must agree with the referenced input and run; the server validates these relationships.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "evidence_id", "run_id", "input_id", "frame_index", "pts_s", "frame_size", "kind", "uri"],
+  "properties": {
+    "spec_version": {"const": "efantas.evidence/v0"},
+    "evidence_id": {"$ref": "urn:efantas:contracts:v0:common#/$defs/id"},
+    "run_id": {"$ref": "urn:efantas:contracts:v0:common#/$defs/id"},
+    "input_id": {"$ref": "urn:efantas:contracts:v0:common#/$defs/id"},
+    "frame_index": {"type": "integer", "minimum": 0},
+    "pts_s": {"type": "number", "minimum": 0},
+    "frame_size": {
+      "description": "Original frame dimensions, including for crop evidence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "kind": {"enum": ["frame", "crop", "overlay"]},
+    "uri": {
+      "description": "Same-server API path. The final path segment must equal evidence_id (semantic validation). No absolute URL, filesystem path, query string or encoded path segment is accepted.",
+      "type": "string",
+      "pattern": "^/api/v1/evidence/[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$(?![\\s\\S])"
+    },
+    "bbox": {"$ref": "urn:efantas:contracts:v0:data#/$defs/bbox"},
+    "parent_ref": {"$ref": "urn:efantas:contracts:v0:common#/$defs/object_ref"},
+    "object_ref": {"$ref": "urn:efantas:contracts:v0:common#/$defs/object_ref"},
+    "track_ref": {"$ref": "urn:efantas:contracts:v0:common#/$defs/track_ref"}
+  },
+  "if": {"properties": {"kind": {"const": "crop"}}},
+  "then": {"required": ["bbox"]}
+}

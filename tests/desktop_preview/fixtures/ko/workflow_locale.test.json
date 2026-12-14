@@ -1,0 +1,20 @@
+{
+  "all_observed_analysis_states_switch_copy_without": {
+    "pattern": "[가-힣]"
+  },
+  "context_panels_translate_app_instructions_and_keep": {
+    "pattern": "[가-힣]"
+  },
+  "server_text_is_never_content_matched_for": {
+    "original": "서버에서 질의를 준비하고 있습니다.",
+    "details": "<b>원본 서버 오류</b> : model.gguf : C:\\models\\원본.onnx",
+    "includes_text": "&lt;b&gt;원본 서버 오류&lt;/b&gt;",
+    "includes_text_2": "<b>원본 서버 오류"
+  },
+  "the_required_badge_changes_its_visible_language": {
+    "text": ">필수</span>"
+  },
+  "legacy_capabilities_and_counts_are_localized_without": {
+    "pattern": "[가-힣]"
+  }
+}

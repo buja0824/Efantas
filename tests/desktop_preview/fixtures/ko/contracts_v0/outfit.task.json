@@ -1,0 +1,84 @@
+{
+  "spec_version": "efantas.task/v0",
+  "task_id": "task_outfit",
+  "request": "빨간 비니와 검정 가죽재킷을 입은 사람을 찾아줘.",
+  "action": "find",
+  "inputs": [
+    {
+      "input_id": "input_outfit",
+      "kind": "video"
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "person",
+      "concept": "person"
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "beanie",
+      "role_id": "person",
+      "kind": "attribute",
+      "attribute": "headwear.type",
+      "operator": "equals",
+      "value": "beanie"
+    },
+    {
+      "condition_id": "red",
+      "role_id": "person",
+      "kind": "attribute",
+      "attribute": "headwear.color",
+      "operator": "equals",
+      "value": "red"
+    },
+    {
+      "condition_id": "black",
+      "role_id": "person",
+      "kind": "attribute",
+      "attribute": "outerwear.color",
+      "operator": "equals",
+      "value": "black"
+    },
+    {
+      "condition_id": "leather",
+      "role_id": "person",
+      "kind": "attribute",
+      "attribute": "outerwear.material",
+      "operator": "equals",
+      "value": "leather"
+    }
+  ],
+  "output": {
+    "kind": "events",
+    "evidence": [
+      "boxes",
+      "crop"
+    ],
+    "role_id": "person"
+  },
+  "match": {
+    "semantics": "strict",
+    "expr": {
+      "op": "all",
+      "args": [
+        {
+          "op": "condition",
+          "condition_id": "beanie"
+        },
+        {
+          "op": "condition",
+          "condition_id": "red"
+        },
+        {
+          "op": "condition",
+          "condition_id": "black"
+        },
+        {
+          "op": "condition",
+          "condition_id": "leather"
+        }
+      ]
+    }
+  }
+}

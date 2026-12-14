@@ -1,0 +1,8 @@
+{
+ "PublicSource.test_changed_missing_and_extra_files.1": "예",
+ "PublicSource.test_changed_missing_and_extra_files.2": "아니오",
+ "PublicSource.test_changed_missing_and_extra_files.3": "엄격 모드 ",
+ "PublicSource.test_changed_missing_and_extra_files.4": "없어짐 1개: README.md",
+ "PublicSource.test_changed_missing_and_extra_files.5": "바뀜 1개: deploy/a.py",
+ "PublicSource.test_changed_missing_and_extra_files.6": "목록에 없는 파일 1개: notes.txt"
+}

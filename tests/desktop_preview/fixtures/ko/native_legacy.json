@@ -1,0 +1,8 @@
+{
+  "assistant.task_status.none": "없음",
+  "assistant.task_status.running": "수색 중",
+  "assistant.task_status.stopped": "중지됨",
+  "preview.llm_unreachable": "LLM 백엔드에 연결할 수 없습니다",
+  "probe_ok": "Efantas 서버 응답 확인 · 장치 실행 상태는 별도 확인합니다.",
+  "probe_failed": "Efantas 서버 응답을 확인하지 못했습니다. 서버 실행 여부, 포트, SSH 원격 서버 위치를 확인하세요."
+}

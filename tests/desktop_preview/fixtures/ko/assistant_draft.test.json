@@ -1,0 +1,6 @@
+{
+  "same_native_session_restores_exact_unsent_text": {
+    "update_text": "  작성 중인 원문 <unsafe>\nsecond line  ",
+    "expected": "  작성 중인 원문 <unsafe>\nsecond line  "
+  }
+}

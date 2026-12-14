@@ -1,0 +1,51 @@
+{
+  "local_model_overview_fit_measurements_and_controls": {
+    "pattern": "[가-힣]|—"
+  },
+  "model_names_paths_license_fit_text_recommendation": {
+    "title": "모델 삭제 <script>",
+    "license": "원문 라이선스",
+    "file": "/자료/모델 <file>.gguf",
+    "note": "원문 주석 & 조건",
+    "label": "서버 메모리 여유가 부족해 설치할 수 없어요.",
+    "why": "원문 추천 이유 <b>",
+    "message": "원문 상태 <b>",
+    "message_2": "원문 오류 <img>",
+    "reason": "원문 거절 이유",
+    "label_2": "원문 진행 설명 <b>",
+    "msg": "원문 서버 로그 <script>",
+    "text": "모델 삭제 &lt;script&gt;",
+    "text_2": "원문 라이선스",
+    "text_3": "/자료/모델 &lt;file&gt;.gguf",
+    "text_4": "원문 주석 &amp; 조건",
+    "text_5": "서버 메모리 여유가 부족해 설치할 수 없어요.",
+    "text_6": "원문 추천 이유 &lt;b&gt;",
+    "text_7": "원문 상태 &lt;b&gt;",
+    "text_8": "원문 오류 &lt;img&gt;",
+    "text_9": "원문 거절 이유",
+    "text_10": "원문 진행 설명 &lt;b&gt;",
+    "text_11": "원문 서버 로그 &lt;script&gt;"
+  },
+  "installation_stage_changes_keep_percentages_cancellation_permissions": {
+    "pattern": "[가-힣]",
+    "title": "설치 원문 모델",
+    "text": "원문 평가 요청 <b>",
+    "why": "원문 실패 이유 & 조건",
+    "pattern_2": "원문 평가 요청 &lt;b&gt;",
+    "pattern_3": "원문 실패 이유 &amp; 조건"
+  },
+  "app_produced_errors_translate_on_render_while": {
+    "message": "로컬 LLM 상태를 읽지 못했어요. 연결 상태를 다시 확인해 주세요.",
+    "pattern": "로컬 LLM 상태를 읽지 못했어요"
+  },
+  "removal_space_and_restoration_outcomes_remain_distinct": {
+    "links_removed_text": "/자료/원문.gguf",
+    "pattern": "\\/자료\\/원문\\.gguf",
+    "error": "원문 오류",
+    "configured": "원문 설정 모델",
+    "running": "원문 실행 모델"
+  },
+  "unknown_model_rejection_has_a_localized_action": {
+    "pattern": "서버에서 선택한 모델을 찾을 수 없습니다"
+  }
+}

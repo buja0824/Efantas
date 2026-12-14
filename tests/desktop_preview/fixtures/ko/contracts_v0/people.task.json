@@ -1,0 +1,35 @@
+{
+  "spec_version": "efantas.task/v0",
+  "task_id": "task_people",
+  "request": "이 사진에 사람이 몇 명 있어?",
+  "action": "count",
+  "inputs": [
+    {
+      "input_id": "input_people",
+      "kind": "image"
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "person",
+      "concept": "person"
+    }
+  ],
+  "conditions": [],
+  "aggregate": {
+    "kind": "count",
+    "of": "person",
+    "scope": "frame"
+  },
+  "output": {
+    "kind": "answer",
+    "evidence": [
+      "boxes"
+    ],
+    "role_id": "person"
+  },
+  "constraints": {
+    "execution": "local",
+    "commercial_only": false
+  }
+}

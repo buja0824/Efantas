@@ -1,0 +1,31 @@
+{
+  "spec_version": "efantas.block/v0",
+  "block_id": "source.image",
+  "block_version": "0.1.0",
+  "description": "Synthetic capability-list example: source.image",
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "frame",
+      "type": "frame"
+    }
+  ],
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "input_id": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "input_id"
+    ],
+    "additionalProperties": false
+  },
+  "model_required": false,
+  "implemented": true,
+  "limitations": [
+    "This is a synthetic contract example. It does not mean a new executor has been implemented in this repository."
+  ]
+}

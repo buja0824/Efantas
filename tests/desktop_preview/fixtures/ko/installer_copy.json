@@ -1,0 +1,62 @@
+{
+  "base": "86f15e1",
+  "MODES": {
+    "local": "이 PC로 분석",
+    "remote": "외부 기기로 분석",
+    "sample": "샘플 서버 포함"
+  },
+  "MODE_NAMES_EN": {
+    "local": "Analyze on this PC",
+    "remote": "Analyze on another device",
+    "sample": "Sample server"
+  },
+  "EN_MESSAGES": {
+    "샘플 서버의 모델 등록부를 분리해야 합니다. 진행 중인 샘플 분석을 마친 뒤 이 설치본의 샘플 서버 구성 요소를 제거하고 다시 추가하십시오. 저장 자료는 유지됩니다.": "The sample server needs a separate model registry. Finish any sample analysis, then remove and add this installation's sample server component again. Stored data will be kept.",
+    "앱을 준비하는 중": "Preparing the app",
+    "앱 준비가 끝났습니다.": "The app is ready.",
+    "설치가 끝났습니다. 앱에서 사용할 기기를 선택해 주십시오.": "Installation complete. Choose your device in the app.",
+    "이미 준비된 분석 도구를 사용합니다.": "Using the analysis tools already installed.",
+    "분석 도구 준비 중 · 첫 설치에는 다운로드 시간이 필요합니다": "Preparing analysis tools: the first installation includes a download.",
+    "분석 도구를 준비하고 있습니다. 잠시만 기다려 주십시오…": "Preparing analysis tools. Please wait…",
+    "저장한 분석 환경을 다시 시작하는 중": "Starting the saved analysis environment",
+    "이 PC의 분석 환경 준비 중": "Preparing analysis on this PC",
+    "연결에 필요한 도구 준비 중": "Preparing connection tools",
+    "연결 주소를 정하고 서버를 시작하는 중": "Choosing an address and starting the server",
+    "설치 경로에 제어 문자를 사용할 수 없습니다.": "The installation path cannot contain control characters.",
+    "설치 원본을 찾지 못했습니다.": "Installation source files were not found.",
+    "설치 기록의 위치가 다릅니다.": "The installation record belongs to a different location.",
+    "설치 기록을 확인하십시오.": "Check the installation record.",
+    "다른 설치·제거 작업이 진행 중입니다.": "Another installation or removal is in progress.",
+    "공통 설치 폴더를 확인하십시오.": "Check the shared tools folder.",
+    "앱 실행 파일이 없습니다. 설치 파일을 다시 실행해 앱을 복구하십시오.": "The app executable is missing. Run the installer again to restore it.",
+    "PC 분석 서버 설치 경로에는 영문·숫자·밑줄·하이픈만 사용해 주십시오. 공백이 없는 경로로 설치해 주십시오.": "For local analysis, use an installation path with letters, numbers, underscores or hyphens and no spaces.",
+    "다른 설치본에 PC 분석 서버가 있습니다. 기존 연결을 사용하거나 해당 서버를 이관한 뒤 준비해 주십시오.": "Another installation has a local analysis server. Use that connection or move the existing server first.",
+    "기존 efantas-ops PC 분석 서버가 있습니다. 기존 서버를 이관하기 전에 두 번째 로컬 분석 환경을 만들 수 없습니다.": "An efantas-ops local analysis server already exists. Move it before creating another local environment.",
+    "사용할 포트를 찾지 못했습니다. 다른 포트를 지정하십시오.": "No available port was found. Specify another port.",
+    "저장한 서버 서비스를 찾지 못했습니다. 설치 기록을 확인해 주십시오.": "The saved server service was not found. Check the installation record.",
+    "이미 다른 외부 기기가 등록돼 있습니다. 기존 연결을 사용하거나 고급 설정을 확인해 주십시오.": "Another external device is already registered. Use the saved connection or check advanced settings.",
+    "저장한 주소에서 서버를 시작하지 못했습니다. 포트 사용 상태를 확인해 주십시오.": "The server could not start at the saved address. Check whether the port is in use.",
+    "외부 기기의 로그인이름@주소를 입력하십시오.": "Enter the external device as username@address.",
+    "외부 기기로 연결할 PC 주소를 찾지 못했습니다. 네트워크를 확인하거나 --pc-ip를 지정하십시오.": "The PC address for the external device could not be found. Check the network or specify --pc-ip.",
+    "서버가 선택한 포트에서 시작하지 못했습니다. 이 설치본의 서버만 중지했습니다. 서비스 로그를 확인하십시오.": "The server did not start on the selected port. Only this installation's service was stopped. Check its service log.",
+    "설치 기록이 없는 서버 구성은 제거하지 않습니다.": "A server without an installation record cannot be removed.",
+    "외부 파이썬 환경은 제거하지 않습니다.": "External Python environments are not removed.",
+    "외부 앱 폴더는 제거하지 않습니다.": "External app folders are not removed.",
+    "앱이 실행 중입니다. 앱을 종료한 뒤 제거해 주십시오.": "The app is running. Close it before removing it.",
+    "외부 공통 환경은 제거하지 않습니다.": "External shared environments are not removed.",
+    "선택한 구성을 제거했습니다. 설정·모델·영상·이벤트·API 키·서버 소스는 보존했습니다.": "The selected components were removed. Settings, models, videos, events, API keys and server source were kept.",
+    "앱만 제거해도 서버의 수색은 계속될 수 있습니다. 수색 중지는 연결한 앱에서 별도로 요청해 주십시오.": "Removing the app may leave server analysis running. Stop the search from a connected app.",
+    "앱 종료나 서버 중지는 수색 중지가 아닙니다. 앱에서 수색·배포를 먼저 중지한 뒤 제거해 주십시오.": "Closing the app or stopping the server does not stop a search. Stop the search and deployment in the app before removal.",
+    "1) 앱만 제거  2) 이 설치본의 서버만 제거  3) 앱과 이 설치본의 서버 제거  0) 취소": "1) Remove app  2) Remove this installation's servers  3) Remove both  0) Cancel",
+    "선택: ": "Choose: ",
+    "개인 설정·모델·영상·이벤트·API 키는 보존합니다. 다른 설치의 서버는 변경하지 않습니다.": "Personal settings, models, videos, events and API keys are kept. Other installations' servers are unchanged."
+  },
+  "EN_PREFIXES": {
+    "분석 도구 준비를 완료하지 못했습니다. 상세 기록: ": "Analysis tools could not be prepared. Details: ",
+    "다른 설치가 관리하는 서비스입니다: ": "This service belongs to another installation: ",
+    "이미 준비된 연결을 사용합니다: ": "Using the saved connection: ",
+    "기기 연결을 확인하고 앱에 저장했습니다: ": "Device connection confirmed and saved in the app: ",
+    "서버 주소를 저장했습니다. 기기 응답은 아직 확인되지 않았습니다. 앱에서 연결·콜백 주소를 확인해 주십시오: ": "Server address saved. The device has not responded yet. Check the connection and callback address in the app: ",
+    "제거할 앱: ": "App to remove: "
+  }
+}

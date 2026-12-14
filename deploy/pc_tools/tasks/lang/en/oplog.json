@@ -1,0 +1,10 @@
+{
+ "_about": "English texts of deploy/pc_tools/oplog.py, used when the server's language is English: the labels of the lines the log-chat LLM reads (with CHAT_PROMPT, tasks/lang/en/server.json). The same keys as tasks/lang/ko/oplog.json.",
+ "texts": {
+  "event line: tag": "[event ",
+  "event line: attributes": " attributes: ",
+  "event line: report": " | report: ",
+  "edge line: tag": "[edge ",
+  "chat line: tag": "[chat "
+ }
+}

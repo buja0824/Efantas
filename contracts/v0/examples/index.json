@@ -1,0 +1,112 @@
+{
+  "synthetic": true,
+  "not_execution_evidence": true,
+  "description": "All values, IDs, timestamps and hashes are for contract verification. They are not model or device execution results. Engines, photos and evidence binaries are not included.",
+  "fixtures": [
+    {
+      "path": "people.task.json",
+      "schema": "task",
+      "purpose": "People count in a photo: a model-independent request"
+    },
+    {
+      "path": "plate.task.json",
+      "schema": "task",
+      "purpose": "Text condition with separate vehicle and license-plate roles; executor support must be checked separately"
+    },
+    {
+      "path": "outfit.task.json",
+      "schema": "task",
+      "purpose": "Require all four conditions on the same person role"
+    },
+    {
+      "path": "legacy.task.json",
+      "schema": "task",
+      "purpose": "Explicitly distinguish the legacy three-of-four rule from strict all conditions"
+    },
+    {
+      "path": "people.plan.json",
+      "schema": "plan",
+      "purpose": "Structural example using synthetic models. ready is not an actual server readiness assessment"
+    },
+    {
+      "path": "needs_setup.plan.json",
+      "schema": "plan",
+      "purpose": "Reasons and alternatives when required models need preparation"
+    },
+    {
+      "path": "people.data.json",
+      "schema": "data",
+      "purpose": "Two synthetic detections and a frame-level aggregate"
+    },
+    {
+      "path": "people.evidence.json",
+      "schema": "evidence",
+      "purpose": "Evidence metadata accessed through a server-relative URI instead of a device file path"
+    },
+    {
+      "path": "people.run.json",
+      "schema": "run",
+      "purpose": "Synthetic run record separating processing success from unverified quality evidence"
+    },
+    {
+      "path": "people_zero.run.json",
+      "schema": "run",
+      "purpose": "A successful zero-person result, distinct from failure"
+    },
+    {
+      "path": "failed.run.json",
+      "schema": "run",
+      "purpose": "Synthetic run state: failed"
+    },
+    {
+      "path": "cancelled.run.json",
+      "schema": "run",
+      "purpose": "Synthetic run state: cancelled"
+    },
+    {
+      "path": "cancelling.run.json",
+      "schema": "run",
+      "purpose": "Synthetic run state: cancelling"
+    },
+    {
+      "path": "interrupted.run.json",
+      "schema": "run",
+      "purpose": "Synthetic run state: interrupted"
+    },
+    {
+      "path": "unreadable.data.json",
+      "schema": "data",
+      "purpose": "Unreadable OCR with an unknown downstream condition"
+    },
+    {
+      "path": "outfit_unknown.data.json",
+      "schema": "data",
+      "purpose": "Keep occluded attributes unknown rather than treating them as non-matches"
+    },
+    {
+      "path": "source.block.json",
+      "schema": "block",
+      "purpose": "Synthetic BlockSpec for the photo path: source.image"
+    },
+    {
+      "path": "detect.block.json",
+      "schema": "block",
+      "purpose": "Synthetic BlockSpec for the photo path: detect"
+    },
+    {
+      "path": "deduplicate.block.json",
+      "schema": "block",
+      "purpose": "Synthetic BlockSpec for the photo path: objects.deduplicate"
+    },
+    {
+      "path": "count.block.json",
+      "schema": "block",
+      "purpose": "Synthetic BlockSpec for the photo path: aggregate.count"
+    },
+    {
+      "path": "answer.block.json",
+      "schema": "block",
+      "purpose": "Synthetic BlockSpec for the photo path: output.answer"
+    }
+  ]
+}

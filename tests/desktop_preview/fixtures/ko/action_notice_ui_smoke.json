@@ -1,0 +1,18 @@
+{
+  "text_001": "이전 단계(기기 연결)를 마쳐 주세요.",
+  "text_002": "기기 연결하기",
+  "text_003": "기기 연결",
+  "text_004": "<img src=x onerror=alert(1)> 선택하지 않았습니다.",
+  "text_005": "선택하지 않았습니다.",
+  "text_006": "이전 단계(입력 선택)를 마쳐 주세요.",
+  "text_007": "입력 선택하기",
+  "text_008": "<label>첫 필수 입력<input id=notice-required-first required></label><label>두 번째 필수 입력<input id=notice-required-second required></label>",
+  "text_009": "첫 필수 입력",
+  "text_010": "두 번째",
+  "text_011": "입력 선택",
+  "text_012": "입력",
+  "text_013": "이 사진에 사람이 몇 명 있어?",
+  "text_014": "확인",
+  "text_015": "계획 확인",
+  "text_016": "권한"
+}

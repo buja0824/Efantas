@@ -1,0 +1,13 @@
+{
+  "offline_shortcuts_only_target_implemented_sample_screens": {
+    "includes_text": "서버에 연결하면"
+  },
+  "source_evidence_preserves_zero_labels_missing_fields": {
+    "includes_text": "정보 없음",
+    "includes_text_2": "샘플 자료"
+  },
+  "all_22_feature_destinations_map_to_a": {
+    "includes_text": "분석",
+    "includes_text_2": "기기"
+  }
+}

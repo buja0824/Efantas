@@ -1,0 +1,907 @@
+{
+ "target_precision": 0.85,
+ "min_calls": 10,
+ "date": "2026-10-09",
+ "sources": [
+  {
+   "dataset": "pa100k",
+   "n": 1000,
+   "path": "attribute.clip: B/16 TRT engine + ViT-L/14 override (gender,headwear), head gate",
+   "date": "2026-10-08"
+  },
+  {
+   "dataset": "cuhk",
+   "n": 1000,
+   "path": "attribute.clip: B/16 TRT engine + ViT-L/14 override (hair), head gate",
+   "date": "2026-10-08"
+  },
+  {
+   "dataset": "cars",
+   "n": 600,
+   "path": "attribute.clip: B/16 TRT engine, head gate",
+   "date": "2026-10-08"
+  },
+  {
+   "dataset": "pa100k_hat",
+   "n": 1000,
+   "path": "attribute.clip: B/16 TRT engine + ViT-L/14 override (headwear_style), head gate",
+   "date": "2026-10-09"
+  },
+  {
+   "dataset": "cuhk_wear",
+   "n": 2414,
+   "path": "attribute.clip: B/16 TRT engine + ViT-L/14 override (headwear_style), head gate",
+   "date": "2026-10-09"
+  }
+ ],
+ "targets": {
+  "person": {
+   "bag": {
+    "dataset": "pa100k",
+    "n": 1000,
+    "pooled": {
+     "true_min_prob": null,
+     "precision": null,
+     "calls": null
+    },
+    "labels": {
+     "carrying a backpack": {
+      "positives": 155,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.4
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.85,
+       "best_precision": 0.889
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     },
+     "carrying a handbag": {
+      "positives": 317,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.828
+      },
+      "false": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.734
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     },
+     "carrying nothing": {
+      "positives": 528,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.611
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.85,
+       "precision": 0.931,
+       "best_precision": 0.931
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     }
+    }
+   },
+   "eyewear": {
+    "dataset": "pa100k",
+    "n": 1000,
+    "pooled": {
+     "true_min_prob": 0.6,
+     "precision": 0.868,
+     "calls": 593
+    },
+    "labels": {
+     "wearing glasses": {
+      "positives": 236,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.833
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.6,
+       "precision": 0.87,
+       "best_precision": 1.0
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     },
+     "not wearing glasses": {
+      "positives": 764,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.6,
+       "precision": 0.87,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.833
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     }
+    }
+   },
+   "gender": {
+    "dataset": "pa100k",
+    "n": 1000,
+    "pooled": {
+     "true_min_prob": 0.8,
+     "precision": 0.852,
+     "calls": 634
+    },
+    "labels": {
+     "man": {
+      "positives": 611,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.8,
+       "precision": 0.859,
+       "best_precision": 0.945
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.85,
+       "precision": 0.869,
+       "best_precision": 0.92
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     },
+     "woman": {
+      "positives": 389,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.85,
+       "precision": 0.869,
+       "best_precision": 0.92
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.8,
+       "precision": 0.859,
+       "best_precision": 0.945
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     }
+    }
+   },
+   "headwear": {
+    "dataset": "pa100k",
+    "n": 1000,
+    "pooled": {
+     "true_min_prob": 0.4,
+     "precision": 0.92,
+     "calls": 950
+    },
+    "labels": {
+     "a hat or cap": {
+      "positives": 36,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.529
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.979,
+       "best_precision": 1.0
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     },
+     "a helmet": {
+      "positives": 0,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     },
+     "no hat, bare head": {
+      "positives": 964,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.982,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.409
+      },
+      "dataset": "pa100k",
+      "n": 1000
+     }
+    }
+   },
+   "hair": {
+    "dataset": "cuhk",
+    "n": 799,
+    "pooled": {
+     "true_min_prob": 0.75,
+     "precision": 0.865,
+     "calls": 141
+    },
+    "labels": {
+     "black": {
+      "positives": 649,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.945,
+       "best_precision": 0.968
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.8,
+       "precision": 0.889,
+       "best_precision": 0.947
+      },
+      "dataset": "cuhk",
+      "n": 799
+     },
+     "brown": {
+      "positives": 106,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.8
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.917,
+       "best_precision": 0.929
+      },
+      "dataset": "cuhk",
+      "n": 799
+     },
+     "blond": {
+      "positives": 22,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.75,
+       "precision": 0.867,
+       "best_precision": 0.867
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.997,
+       "best_precision": 0.997
+      },
+      "dataset": "cuhk",
+      "n": 799
+     },
+     "gray": {
+      "positives": 18,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.273
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.984,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 799
+     },
+     "red": {
+      "positives": 2,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.048
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.998,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 799
+     },
+     "white": {
+      "positives": 2,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 799
+     }
+    }
+   },
+   "top_color": {
+    "dataset": "cuhk",
+    "n": 420,
+    "pooled": {
+     "true_min_prob": 0.7,
+     "precision": 0.851,
+     "calls": 188
+    },
+    "labels": {
+     "red": {
+      "positives": 29,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.95,
+       "precision": 0.864,
+       "best_precision": 0.864
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.997,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "green": {
+      "positives": 16,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.833
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.994,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "blue": {
+      "positives": 53,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.897,
+       "best_precision": 0.96
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.963,
+       "best_precision": 0.985
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "yellow": {
+      "positives": 22,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.75,
+       "precision": 0.882,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.994,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "black": {
+      "positives": 110,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.969,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.885,
+       "best_precision": 0.976
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "white": {
+      "positives": 127,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.988,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.906,
+       "best_precision": 0.968
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "orange": {
+      "positives": 4,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": null
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "gray": {
+      "positives": 25,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": null
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.968,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "pink": {
+      "positives": 25,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.818
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.97,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "purple": {
+      "positives": 4,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": null
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 420
+     },
+     "brown": {
+      "positives": 5,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.091
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.997,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk",
+      "n": 420
+     }
+    }
+   },
+   "headwear_style": {
+    "dataset": "cuhk_wear+pa100k_hat",
+    "n": 1000,
+    "pooled": {
+     "true_min_prob": 0.45,
+     "precision": 0.87,
+     "calls": 716
+    },
+    "labels": {
+     "a knit beanie": {
+      "positives": 85,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.364
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.961,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk_wear",
+      "n": 1576
+     },
+     "a baseball cap": {
+      "positives": 1141,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.953,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.848
+      },
+      "dataset": "cuhk_wear",
+      "n": 1576
+     },
+     "a brimmed hat": {
+      "positives": 235,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.85,
+       "precision": 0.891,
+       "best_precision": 0.971
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.96,
+       "best_precision": 0.969
+      },
+      "dataset": "cuhk_wear",
+      "n": 1576
+     },
+     "a helmet": {
+      "positives": 74,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.75
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.974,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk_wear",
+      "n": 1576
+     },
+     "no hat, bare head": {
+      "positives": 964,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.99,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.571
+      },
+      "dataset": "pa100k_hat",
+      "n": 1000
+     }
+    }
+   },
+   "outerwear_material": {
+    "dataset": "cuhk_wear",
+    "n": 954,
+    "pooled": {
+     "true_min_prob": 0.85,
+     "precision": 0.869,
+     "calls": 160
+    },
+    "labels": {
+     "leather": {
+      "positives": 390,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.7,
+       "precision": 0.863,
+       "best_precision": 0.927
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.75,
+       "precision": 0.891,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk_wear",
+      "n": 954
+     },
+     "denim": {
+      "positives": 309,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.857,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.6,
+       "precision": 0.858,
+       "best_precision": 0.983
+      },
+      "dataset": "cuhk_wear",
+      "n": 954
+     },
+     "puffer": {
+      "positives": 158,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.6,
+       "precision": 0.893,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.878,
+       "best_precision": 0.956
+      },
+      "dataset": "cuhk_wear",
+      "n": 954
+     },
+     "fleece": {
+      "positives": 97,
+      "true": {
+       "state": "unreliable",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.429
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.93,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk_wear",
+      "n": 954
+     },
+     "plain fabric": {
+      "positives": 0,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": 0.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "dataset": "cuhk_wear",
+      "n": 954
+     }
+    }
+   }
+  },
+  "vehicle": {
+   "body_type": {
+    "dataset": "cars",
+    "n": 600,
+    "pooled": {
+     "true_min_prob": 0.55,
+     "precision": 0.865,
+     "calls": 557
+    },
+    "labels": {
+     "SUV": {
+      "positives": 174,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.869,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.964,
+       "best_precision": 0.994
+      },
+      "dataset": "cars",
+      "n": 600
+     },
+     "sedan": {
+      "positives": 216,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.91,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.912,
+       "best_precision": 0.989
+      },
+      "dataset": "cars",
+      "n": 600
+     },
+     "hatchback": {
+      "positives": 67,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.95,
+       "precision": 0.909,
+       "best_precision": 0.909
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.974,
+       "best_precision": 1.0
+      },
+      "dataset": "cars",
+      "n": 600
+     },
+     "van": {
+      "positives": 68,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.969,
+       "best_precision": 1.0
+      },
+      "dataset": "cars",
+      "n": 600
+     },
+     "pickup truck": {
+      "positives": 75,
+      "true": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.887,
+       "best_precision": 0.963
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 0.963,
+       "best_precision": 1.0
+      },
+      "dataset": "cars",
+      "n": 600
+     },
+     "truck": {
+      "positives": 0,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": null
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "dataset": "cars",
+      "n": 600
+     },
+     "bus": {
+      "positives": 0,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": null
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "dataset": "cars",
+      "n": 600
+     },
+     "motorcycle": {
+      "positives": 0,
+      "true": {
+       "state": "unmeasured",
+       "min_prob": null,
+       "precision": null,
+       "best_precision": null
+      },
+      "false": {
+       "state": "measured",
+       "min_prob": 0.4,
+       "precision": 1.0,
+       "best_precision": 1.0
+      },
+      "dataset": "cars",
+      "n": 600
+     }
+    }
+   }
+  }
+ }
+}

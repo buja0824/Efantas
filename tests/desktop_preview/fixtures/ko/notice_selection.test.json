@@ -1,0 +1,8 @@
+{
+  "shared": {
+    "text": "선택 파일 이용 조건 확인"
+  },
+  "legacy_bad_request_with_the_current_single": {
+    "includes_text": "현재 목록에 없습니다"
+  }
+}

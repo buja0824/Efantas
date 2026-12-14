@@ -1,0 +1,38 @@
+{
+  "shared": {
+    "name": "잎 상태",
+    "reasons_text": "표본 부족",
+    "disclosures_text": "야간 미확인",
+    "name_2": "주간",
+    "name_3": "야간",
+    "condition_gap_text": "야간 근거 없음"
+  },
+  "declarations_missing_evidence_and_g1_insufficient_remain": {
+    "text": "지원 범위 선언",
+    "text_2": "실제 측정 완료를 뜻하지 않습니다",
+    "text_3": "자료 부족으로 판정 보류",
+    "text_4": "측정 근거가 연결되지",
+    "text_5": "야간 근거 없음",
+    "text_6": "<dd>아니오</dd>",
+    "text_7": "기록 없음"
+  },
+  "empty_gaps_are_not_approval_and_server": {
+    "pattern": "전체 승격 승인이나 실제 적용 완료를 뜻하지 않습니다",
+    "pattern_2": "근거 파일의 존재·해시 대조"
+  },
+  "different_candidates_and_internally_inconsistent_evidence_never": {
+    "pattern": "다른 후보",
+    "pattern_2": "응답 내부 불일치",
+    "pattern_3": "<dd>근거 기록 인정<\\/dd>"
+  },
+  "nullable_optional_sections_and_malformed_sections_do": {
+    "pattern": "이 서버는 이 항목을 제공하지",
+    "pattern_2": "응답 형식을 확인"
+  },
+  "failed_reads_retain_only_the_same_card": {
+    "pattern": "마지막 정상 수신"
+  },
+  "revision_changes_produce_a_persistent_review_notice": {
+    "pattern": "검토 중 카드 기록이 변경"
+  }
+}

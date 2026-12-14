@@ -1,0 +1,19 @@
+{
+  "unknown_compatibility_permits_preparation_failed_compatibility_and": {
+    "pattern": "호환 검사 실패",
+    "pattern_2": "반입 정책",
+    "pattern_3": "어댑터",
+    "pattern_4": "배포 단계가 없습니다"
+  },
+  "same_card_is_not_offered_as_a": {
+    "pattern": "이미 같은 모델"
+  },
+  "owl_detection_requires_advertised_detect_role_while": {
+    "pattern": "영상 전체",
+    "pattern_2": "대상 영역"
+  },
+  "extra_detector_needs_an_advertised_slot_and": {
+    "pattern": "기본 감지기를 유지",
+    "pattern_2": "하나만"
+  }
+}

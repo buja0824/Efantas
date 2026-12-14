@@ -1,0 +1,36 @@
+{
+  "domain": "warehouse_demo",
+  "version": "1",
+  "display_name": {"en": "Warehouse safety (demo)"},
+  "description": "A small example domain with a target other than people — lets the screen try out choosing a domain without a real model or device. Its accuracy has never been verified.",
+  "targets": {
+    "person": {
+      "display_name": {"en": "Worker"},
+      "aliases": ["worker", "person"],
+      "detector_classes": ["person"],
+      "regions": {"full": 1.0, "upper": 0.55, "head": 0.35},
+      "groups": {
+        "vest": {"region": "upper", "template": "a photo of a worker wearing {}",
+                 "labels": ["a hi-vis safety vest", "ordinary clothes"]},
+        "helmet": {"region": "head", "template": "a photo of a worker with {}",
+                   "labels": ["a safety helmet", "no helmet"]}
+      }
+    },
+    "forklift": {
+      "display_name": {"en": "Forklift"},
+      "aliases": ["forklift"],
+      "detector_classes": ["forklift", "truck"],
+      "regions": {"full": 1.0},
+      "groups": {
+        "forklift_state": {"region": "full", "template": "a photo of {}",
+                           "labels": ["a moving forklift", "a parked forklift"]}
+      }
+    }
+  },
+  "relations": {
+    "near": {"subject": "person", "object": "forklift", "impl": "spatial.near",
+             "description": "A worker is right next to a forklift"}
+  },
+  "aux_groups": {},
+  "report": {"scene_default": "Logistics warehouse"}
+}

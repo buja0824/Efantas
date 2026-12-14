@@ -1,0 +1,8 @@
+# Optional integration-test environment; the desktop client itself only needs PySide6.
+-r ../../deploy/desktop_preview/requirements.txt
+fastapi==0.141.1
+uvicorn==0.52.4
+starlette==1.6.0
+python-multipart==0.0.32
+numpy>=1.24,<3
+requests>=2.31,<3

@@ -1,0 +1,13 @@
+{
+ "_about": "English concept words of the judging rules of deploy/pc_tools/tasks/eval_interpret.py (the interpretation benchmark); PERSON and VEHICLE are the union of the English and Korean lists.",
+ "person": [
+  "person",
+  "people",
+  "pedestrian"
+ ],
+ "vehicle": [
+  "vehicle",
+  "car",
+  "cars"
+ ]
+}

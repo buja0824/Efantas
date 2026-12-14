@@ -1,0 +1,126 @@
+{
+  "p5.ops.23e48c0cb019a9": {
+    "message": "' 를 체인에서 제거할까요? (엔진 파일은 남고, 러너 재시작 시 반영)",
+    "source_line": "    if (!confirm(`레이어 '${b.dataset.name}' 를 체인에서 제거할까요? (엔진 파일은 남고, 러너 재시작 시 반영)`)) return;"
+  },
+  "p5.ops.e0ccd48164429e": {
+    "message": "' 모델 교체를 시작할까요? 러너가 정지되고 TRT 빌드에 수 분이 걸립니다.",
+    "source_line": "  if (!body.dry_run && !confirm(`레이어 '${body.layer}' 모델 교체를 시작할까요? 러너가 정지되고 TRT 빌드에 수 분이 걸립니다.`)) return;"
+  },
+  "p5.packaging.windows.dd004efc49a6ec": {
+    "message": "이 설치기는 데스크톱 앱을 설치합니다. 앱에서 분석 서버에 연결해 주세요. Windows 로컬 분석 서버 설치는 준비 중입니다.",
+    "source_line": "korean.AppOnly=이 설치기는 데스크톱 앱을 설치합니다. 앱에서 분석 서버에 연결해 주세요. Windows 로컬 분석 서버 설치는 준비 중입니다."
+  },
+  "p5.packaging.windows.5727b098ba6757": {
+    "message": "처음 앱을 열 때 선택한 언어를 사용합니다. 앱에서 이미 고른 언어는 유지하며, 앱 설정에서 바꿀 수 있어요.",
+    "source_line": "korean.LanguageNote=처음 앱을 열 때 선택한 언어를 사용합니다. 앱에서 이미 고른 언어는 유지하며, 앱 설정에서 바꿀 수 있어요."
+  },
+  "p5.packaging.windows.efca2b1b824e35": {
+    "message": "앱 언어를 저장하지 못했습니다. 앱을 연 뒤 설정에서 언어를 선택해 주세요.",
+    "source_line": "korean.LanguageSaveError=앱 언어를 저장하지 못했습니다. 앱을 연 뒤 설정에서 언어를 선택해 주세요."
+  },
+  "p5.ops.fa2f5c9c00237f": {
+    "message": "화면이 오래됐습니다 — Ctrl+Shift+R 로 새로고침하세요",
+    "source_line": "  if (r.ui_version && r.ui_version !== UI_VERSION) { $(\"#meta\").innerHTML = `<b style=\"color:#f0b050\">화면이 오래됐습니다 — Ctrl+Shift+R 로 새로고침하세요</b>`; return; }"
+  },
+  "p5.ops.de4f78498713fb": {
+    "message": "'다른 사람이 섞여 있어요' 태그가 있는데 제외한 사진이 없음 — 잘못된 크롭을 눌러 제외하거나 태그를 끄고 저장",
+    "source_line": "    ${L ? `<span class=\"badge running\">${esc(LABEL_KO[L.label] || L.label)}</span>${L.review_status === \"hold\" ? `<span class=\"tag warn\" title=\"'다른 사람이 섞여 있어요' 태그가 있는데 제외한 사진이 없음 — 잘못된 크롭을 눌러 제외하거나 태그를 끄고 저장\">재검수</span>` : \"\"}` : \"\"}</div></div>`; }).join(\"\") || `<div class=\"muted\">해당 구간 없음</div>`;"
+  },
+  "p5.ops.789371c8aa64db": {
+    "message": "장 — 제외 이유가 '다른 사람'이면 질문 2 의 '다른 사람이 섞여 있어요'를 켜 주세요 (자동으로 켜지 않습니다)",
+    "source_line": "    $(\"#lstat\").textContent = st.excluded.size ? `제외한 사진 ${st.excluded.size}장 — 제외 이유가 '다른 사람'이면 질문 2 의 '다른 사람이 섞여 있어요'를 켜 주세요 (자동으로 켜지 않습니다)` : \"\";"
+  },
+  "p5.ops.12d8f76a4bd43c": {
+    "message": "질문 1 의 답을 고르세요",
+    "source_line": "  if (!label) { $(\"#lstat\").textContent = \"질문 1 의 답을 고르세요\"; return; }"
+  },
+  "p5.ops.e13b3013a89430": {
+    "message": " 을 이어서 검수하세요",
+    "source_line": "    if (seg2 && !seg2.error) { st.extraSegs.push(seg2); renderSegments(); openSegment(seg2); $(\"#lstat\").textContent = `저장됨 → 나머지 구간 ${seg2.id} 을 이어서 검수하세요`; return; }"
+  },
+  "p5.ops.8ddc1dafcd8ea2": {
+    "message": " — 아직 재검수 상태: '다른 사람이 섞여 있어요'가 켜져 있는데 제외한 사진이 없습니다",
+    "source_line": "  $(\"#lstat\").textContent = `저장됨 (검수 ${r.labeled})` + (r.review_status === \"hold\" ? \" — 아직 재검수 상태: '다른 사람이 섞여 있어요'가 켜져 있는데 제외한 사진이 없습니다\" : \"\");"
+  },
+  "p5.ops.0ca08428c490f2": {
+    "message": "보이는 목록에 더 볼 구간이 없습니다 — 왼쪽 필터를 바꿔 보세요",
+    "source_line": "  if (pick) openSegment(allSegments().find((g) => segKey(g) === pick)); else $(\"#lstat\").textContent = \"보이는 목록에 더 볼 구간이 없습니다 — 왼쪽 필터를 바꿔 보세요\";"
+  },
+  "p5.ops.085c6ff521532b": {
+    "message": "트랙이 하나뿐입니다 — 시간으로 나누려면 '고급'의 끝(초)을 줄여 저장하세요. 나머지 구간이 자동으로 이어집니다",
+    "source_line": "  if (seg.tracks.length < 2) { $(\"#lstat\").textContent = \"트랙이 하나뿐입니다 — 시간으로 나누려면 '고급'의 끝(초)을 줄여 저장하세요. 나머지 구간이 자동으로 이어집니다\"; return; }"
+  },
+  "p5.ops.4a8cdb7eb4e378": {
+    "message": ") — 각각 저장하세요",
+    "source_line": "  $(\"#lstat\").textContent = `분할: ${seg1.id} (#${keep.join(\",\")}) 와 ${seg2.id} (#${rest.join(\",\")}) — 각각 저장하세요`;"
+  },
+  "p5.ops.f8c5c7ecab617f": {
+    "message": "왼쪽에서 세션과 사람(구간)을 고르세요. 한 사람(구간)마다 질문 1~4 에 답하고 저장하면 됩니다. 단축키: 1·2·3·0 답, S 저장하고 다음, N 건너뛰기",
+    "source_line": "    <div id=\"card\" class=\"muted\">왼쪽에서 세션과 사람(구간)을 고르세요. 한 사람(구간)마다 질문 1~4 에 답하고 저장하면 됩니다. 단축키: 1·2·3·0 답, S 저장하고 다음, N 건너뛰기</div>"
+  },
+  "p5.ops.73372c261df42a": {
+    "message": "은 지금 무엇을 하고 있나요? ",
+    "source_line": "        <div class=\"qh\">1. <b>빨간 상자 안의 사람</b>은 지금 무엇을 하고 있나요? <span class=\"muted\">(필수 · 위 사진들의 빨간 상자와 아래 크롭이 같은 사람)</span></div>"
+  },
+  "p5.ops.a3c77e2521de07": {
+    "message": "2. 특이사항이 있나요? ",
+    "source_line": "        <div class=\"qh\">2. 특이사항이 있나요? <span class=\"muted\">(있는 것만 체크)</span></div>"
+  },
+  "p5.ops.887429ac9e64e1": {
+    "message": " 뒷자리에 탄 사람이에요",
+    "source_line": "          <label class=\"chk\"><input type=\"checkbox\" name=\"tag\" value=\"passenger\"> 뒷자리에 탄 사람이에요</label>"
+  },
+  "p5.ops.cf242b0182cc5b": {
+    "message": " 오토바이가 아니라 자전거예요",
+    "source_line": "          <label class=\"chk\"><input type=\"checkbox\" name=\"tag\" value=\"bicycle\"> 오토바이가 아니라 자전거예요</label>"
+  },
+  "p5.ops.06e679b1a1f3cc": {
+    "message": " 타지 않고 옆에서 밀고 가요",
+    "source_line": "          <label class=\"chk\"><input type=\"checkbox\" name=\"tag\" value=\"pushing\"> 타지 않고 옆에서 밀고 가요</label>"
+  },
+  "p5.ops.0ae105122ee4d2": {
+    "message": " 타는 중이거나 내리는 중이에요",
+    "source_line": "          <label class=\"chk\"><input type=\"checkbox\" name=\"tag\" value=\"transition\"> 타는 중이거나 내리는 중이에요</label>"
+  },
+  "p5.ops.977708745e65ac": {
+    "message": " 오토바이가 가려져 안 보이지만, 앞뒤 사진으로 타고 있는 걸 알 수 있어요",
+    "source_line": "          <label class=\"chk\"><input type=\"checkbox\" name=\"tag\" value=\"occluded\"> 오토바이가 가려져 안 보이지만, 앞뒤 사진으로 타고 있는 걸 알 수 있어요</label>"
+  },
+  "p5.ops.2e493c4938e819": {
+    "message": " 차 안 승객·휠체어 등 이번 대상이 아니에요",
+    "source_line": "          <label class=\"chk\"><input type=\"checkbox\" name=\"tag\" value=\"out_of_scope\"> 차 안 승객·휠체어 등 이번 대상이 아니에요</label>"
+  },
+  "p5.ops.97997b6819824a": {
+    "message": "다른 사람이 섞여 있어요",
+    "source_line": "    ${L ? `<span class=\"badge running\">${esc(LABEL_KO[L.label] || L.label)}</span>${L.review_status === \"hold\" ? `<span class=\"tag warn\" title=\"'다른 사람이 섞여 있어요' 태그가 있는데 제외한 사진이 없음 — 잘못된 크롭을 눌러 제외하거나 태그를 끄고 저장\">재검수</span>` : \"\"}` : \"\"}</div></div>`; }).join(\"\") || `<div class=\"muted\">해당 구간 없음</div>`;"
+  },
+  "p5.ops.5198fc47c2a485": {
+    "message": "이 같이 잡혔어요 (모든 사진이 그럼 — 둘 다 같은 행동이면 그 라벨, 다르면 '알 수 없음')",
+    "source_line": "          <label class=\"chk warn\"><input type=\"checkbox\" name=\"tag\" value=\"multi_person\"> <b>한 상자에 두 명 이상</b>이 같이 잡혔어요 (모든 사진이 그럼 — 둘 다 같은 행동이면 그 라벨, 다르면 '알 수 없음')</label>"
+  },
+  "p5.ops.0b7cd5f8b577af": {
+    "message": " 판단을 못 하겠어요 (장면이 애매한 게 아니라 화면 탓)",
+    "source_line": "          <label class=\"chk warn\"><input type=\"checkbox\" name=\"tag\" value=\"context_insufficient\"> <b>사진이 부족해서</b> 판단을 못 하겠어요 (장면이 애매한 게 아니라 화면 탓)</label>"
+  },
+  "p5.ops.3dd315a6daf188": {
+    "message": "3. 어떻게 판단했나요?",
+    "source_line": "        <div class=\"qh\">3. 어떻게 판단했나요?</div>"
+  },
+  "p5.ops.8affc1c029a059": {
+    "message": " 크롭 사진만 보고도 알 수 있었어요",
+    "source_line": "          <label class=\"chk\"><input type=\"radio\" name=\"vis\" value=\"visible\" checked> 크롭 사진만 보고도 알 수 있었어요</label>"
+  },
+  "p5.ops.7e9ee6cb4433cc": {
+    "message": " 앞뒤 사진(위 띠)을 봐야 알 수 있었어요",
+    "source_line": "          <label class=\"chk\"><input type=\"radio\" name=\"vis\" value=\"occluded\"> 앞뒤 사진(위 띠)을 봐야 알 수 있었어요</label>"
+  },
+  "p5.ops.b07e3783267cdb": {
+    "message": " 너무 작아서 겨우 판단했어요",
+    "source_line": "          <label class=\"chk\"><input type=\"radio\" name=\"vis\" value=\"low_res\"> 너무 작아서 겨우 판단했어요</label>"
+  },
+  "p5.ops.ec651c29d93823": {
+    "message": " 있나요? ",
+    "source_line": "        <div class=\"qh\">1. <b>빨간 상자 안의 사람</b>은 지금 무엇을 하고 있나요? <span class=\"muted\">(필수 · 위 사진들의 빨간 상자와 아래 크롭이 같은 사람)</span></div>"
+  }
+}

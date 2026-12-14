@@ -1,0 +1,14 @@
+{
+  "busy_native_settings_show_a_pending_reason": {
+    "pattern": "현재 요청이 끝난 뒤 설정을 여세요",
+    "pattern_2": "분석 서버에 연결한 뒤 지원 여부"
+  },
+  "current_excluded_reference_facts_take_precedence_over": {
+    "scope": "수집한 참조 99장은 쓰지 않았다.",
+    "pattern": "수집한 참조 3장은 이 계획에서 제외했습니다",
+    "pattern_2": "99장",
+    "pattern_3": "수집 기능이 꺼져 있거나 동의가 보류",
+    "pattern_4": "99장은 쓰지 않았다",
+    "pattern_5": "제외한 이유를 확인하지 못했습니다"
+  }
+}

@@ -1,0 +1,23 @@
+.role-substeps{margin:16px 0;padding:18px}.role-step-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.role-step-list [aria-pressed=true]{background:var(--accent,#226859);color:#fff;border-color:transparent}.role-step-detail{border-left:3px solid #89b4a8;padding-left:16px;margin-top:18px}.role-step-detail h3{margin:0}.role-step-detail p{line-height:1.7}.role-diff{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f6;padding:12px}.experiment-panel{padding:22px;margin:16px 0;display:grid;gap:12px}.experiment-panel h2,.experiment-panel h3{margin:8px 0}.experiment-panel input:not([type=radio]),.experiment-panel textarea{width:100%;max-width:850px}.experiment-panel textarea{resize:vertical}.experiment-panel>button{justify-self:start}.experiment-panel details{border:1px solid #d4dfdc;border-radius:8px;padding:12px}.experiment-panel summary{cursor:pointer}.experiment-choices{display:flex;flex-wrap:wrap;gap:12px;padding:12px;border:1px solid #d4dfdc;border-radius:8px}.experiment-choices label{display:flex;gap:6px;align-items:center}.experiment-table{overflow:auto}.experiment-table table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:500px}.experiment-table th,.experiment-table td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #d4dfdc;overflow-wrap:anywhere;white-space:pre-wrap}.experiment-table th{width:25%}#experiment-message{min-height:1.5em;color:#744723}
+
+.experiment-panel[hidden]{display:none}
+
+/* Shared major topic / subtopic navigation. Fold state is independent of completion. */
+.role-nav-group { min-width:0; }
+.role-nav-group[hidden],.role-outline[hidden] { display:none; }
+.role-fold { display:flex; align-items:center; gap:5px; background:transparent; border:0; border-radius:5px; color:inherit; font:inherit; font-size:10px; padding:5px 8px; cursor:pointer; }
+.role-fold:hover,.role-fold:focus-visible { background:#dcece380; }
+.role-outline { list-style:none; padding:0; margin:0; }
+.role-outline button { display:block; width:100%; text-align:left; font:inherit; font-size:11px; color:inherit; background:transparent; border:0; border-left:2px solid #b9cfc3; padding:7px 8px; cursor:pointer; }
+.role-outline button small { display:block; font-size:10px; font-weight:400; line-height:1.6; margin-top:4px; opacity:.8; }
+.role-outline button[aria-current=step] { background:#dcefe4; color:#155b47; border-color:#137c66; font-weight:700; }
+.role-outline button:hover,.role-outline button:focus-visible { background:#dcece340; }
+.role-nav-children { margin-left:16px; }
+.sidebar .role-outline { margin:0 0 8px 4px; }
+.sidebar .role-outline button[aria-current=step] { color:#dcf7e9; background:#325547; }
+#workflow-progress { max-height:min(32vh,260px); overflow-y:auto; align-items:start; }
+.progress-steps:has(.role-outline) li { flex-basis:145px; min-width:145px; }
+.progress-steps .role-outline li { min-width:0; }
+.progress-steps .role-outline li::after { display:none; }
+.progress-steps .role-fold { margin:6px auto 0; }
+.progress-steps .role-outline { margin:5px; }

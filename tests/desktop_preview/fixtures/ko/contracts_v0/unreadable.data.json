@@ -1,0 +1,42 @@
+{
+  "spec_version": "efantas.data/v0",
+  "run_id": "run_plate",
+  "items": [
+    {
+      "kind": "text",
+      "object_ref": {
+        "input_id": "input_plate",
+        "frame_index": 12,
+        "object_id": "plate_1"
+      },
+      "model_ref": {
+        "card_id": "fixture:ocr",
+        "revision": "fixture-r1",
+        "runtime": "fixture"
+      },
+      "status": "unreadable",
+      "text": null,
+      "reason": "번호판의 글자가 흐려 읽지 못했습니다.",
+      "reason_code": "ocr_low_confidence"
+    },
+    {
+      "kind": "predicate",
+      "object_ref": {
+        "input_id": "input_plate",
+        "frame_index": 12,
+        "object_id": "plate_1"
+      },
+      "value": "unknown",
+      "condition_results": [
+        {
+          "condition_id": "plate_has_7",
+          "value": "unknown",
+          "reason": "OCR 판독 불가",
+          "reason_code": "ocr_low_confidence"
+        }
+      ],
+      "reason": "문자열 포함 여부를 판단할 수 없습니다.",
+      "reason_code": "ocr_low_confidence"
+    }
+  ]
+}

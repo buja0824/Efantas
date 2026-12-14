@@ -1,0 +1,122 @@
+{
+  "domain": "vehicle_plate",
+  "version": "1",
+  "display_name": {
+    "en": "Vehicle and plate"
+  },
+  "description": "Finds a vehicle's attributes (color, body type and so on) together with that vehicle's license plate. The two targets come from different detectors — vehicles from the general COCO detector, plates from a fine-tuned plate detector. So this pack runs only with two detectors loaded at once (manifest detector + detector2). It does not read plates (no OCR).",
+  "targets": {
+    "vehicle": {
+      "display_name": {
+        "en": "Vehicle"
+      },
+      "detector_classes": [
+        "car",
+        "truck",
+        "bus",
+        "motorbike",
+        "motorcycle"
+      ],
+      "regions": {
+        "full": 1.0
+      },
+      "groups": {
+        "color": {
+          "region": "full",
+          "template": "a photo of a {} car",
+          "labels": [
+            "white",
+            "black",
+            "silver",
+            "gray",
+            "red",
+            "blue",
+            "yellow",
+            "green",
+            "brown",
+            "orange"
+          ]
+        },
+        "body_type": {
+          "region": "full",
+          "template": "a photo of a {}",
+          "labels": [
+            "SUV",
+            "sedan",
+            "hatchback",
+            "van",
+            "pickup truck",
+            "truck",
+            "bus",
+            "motorcycle"
+          ]
+        },
+        "taxi": {
+          "region": "full",
+          "template": "a photo of {}",
+          "labels": [
+            "a taxi",
+            "a regular car"
+          ]
+        },
+        "emergency": {
+          "region": "full",
+          "template": "a photo of {}",
+          "labels": [
+            "a police car",
+            "an ambulance",
+            "a fire truck",
+            "a regular car"
+          ]
+        }
+      },
+      "aliases": [
+        "car"
+      ]
+    },
+    "plate": {
+      "kind": "object",
+      "display_name": {
+        "en": "License plate"
+      },
+      "detector_classes": [
+        "license_plate",
+        "License_Plate",
+        "plate",
+        "n_p",
+        "p_p"
+      ],
+      "prompts": [
+        "a license plate",
+        "a vehicle registration plate"
+      ],
+      "regions": {
+        "full": 1.0
+      },
+      "groups": {},
+      "min_h": 20,
+      "note": "A license plate is an object that is a target by detection alone (kind=object). In this pack it is reported **paired with a vehicle** — relation inside = the center of the plate box is inside the vehicle box. The first pack that runs two detectors at once.",
+      "min_conf": 0.5,
+      "aliases": [
+        "plate"
+      ]
+    }
+  },
+  "relations": {
+    "inside": {
+      "subject": "plate",
+      "object": "vehicle",
+      "impl": "spatial.inside",
+      "description": "The plate is on that vehicle (the plate box is inside the vehicle box)"
+    }
+  },
+  "aux_groups": {},
+  "report": {
+    "scene": "Road camera",
+    "report_style": "Briefly report which vehicle's license plate was seen. Use the vehicle attributes exactly as judged, and do not try to read the number — this setup only detects that a plate is there."
+  },
+  "requests": [
+    "Find the license plate of a white car",
+    "Tell me when a taxi's license plate is visible"
+  ]
+}

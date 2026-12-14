@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-ops-i18n="p5.ops.a3349ca6242126">Efantas Ops — ① Search/commands</title>
+<link href="/static/styles.css?v=20260907h" rel="stylesheet"/>
+<script src="/static/desktop/locales/en.js"></script>
+<script src="/static/desktop/locales/ko.js"></script>
+<script src="/static/desktop/locales/catalog.js"></script>
+<script src="/static/desktop/locale.js"></script>
+<script src="/static/legacy-locale.js"></script>
+</head>
+<body>
+<header class="top">
+<div class="brand">Efantas <span>Ops</span></div>
+<nav>
+<a href="/"><!--ops-i18n:p5.ops.034999faab0545-->Home</a>
+<a class="active" href="/search"><!--ops-i18n:p5.ops.c82fdab17ea8bd-->① Search/commands</a>
+<a href="/monitor"><!--ops-i18n:p5.ops.1d23e165e2c595-->② Live monitor</a>
+<a href="/logs"><!--ops-i18n:p5.ops.6633a3890a561f-->③ Logs·Chat</a>
+<a href="/device"><!--ops-i18n:p5.ops.8317c34855d59e-->④ Device control</a>
+<a href="/offline"><!--ops-i18n:p5.ops.51290df6a9985c-->⑤ Recorded analysis</a>
+<a href="/review"><!--ops-i18n:p5.ops.7bc734e047d15f-->⑥ Review</a>
+</nav>
+<div class="meta" id="meta"><!--ops-i18n:p5.ops.1eaa373c390c0c-->Connecting…</div>
+<select aria-label="Language" id="ops-language"><option value="en">English</option><option value="ko">Korean</option></select></header>
+<main class="grid">
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.d56992c4649cf0-->Search request</h2>
+<form id="form">
+<textarea data-ops-i18n-placeholder="p5.ops.a5124680e8e5b8" id="req" placeholder="e.g. find a man with yellow hair and a red top" rows="3"></textarea>
+<div class="row">
+<label><!--ops-i18n:p5.ops.ad5e806f697924-->Source <input data-ops-i18n-title="p5.ops.0c932f7f425b6d" id="source" size="26" title="Edge camera number or file path on the Jetson. Separate channels with commas: 0, testvids/cars.mp4 (one runner per channel; files loop)" value="0"/></label>
+<label><!--ops-i18n:p5.ops.89f81dacd59484-->People per frame <input data-ops-i18n-title="p5.ops.5cdd6fa51f7514" id="maxp" max="10" min="1" size="3" title="Maximum people classified by CLIP per frame: more people reduce FPS (about 23 ms per person)" type="number" value="5"/></label>
+<button id="btn-start" type="submit"><!--ops-i18n:p5.ops.d4d514e8bae322-->Start search</button>
+<button class="ghost" id="btn-stop" type="button"><!--ops-i18n:p5.ops.7a39039ca2ca3a-->Stopped</button>
+</div>
+<div class="row wrap">
+<label class="chk" data-ops-i18n-title="p5.ops.33f6711b194290" title="Minimum detector confidence: lower values find smaller targets such as motorcycle riders but increase false positives. Blank uses 0.5"><!--ops-i18n:p5.ops.66215659cd71a1-->Detection confidence <input id="conf" max="0.9" min="0.2" placeholder="0.5" size="4" step="0.05" type="number"/></label>
+<label class="chk" data-ops-i18n-title="p5.ops.24a618b25e493a" title="Minimum target height for attribute classification (px): lower values include distant targets. Blank uses 80"><!--ops-i18n:p5.ops.5b4c2eca857571-->Minimum height <input id="minh" max="300" min="30" placeholder="80" size="4" step="10" type="number"/></label>
+<label class="chk" data-ops-i18n-title="p5.ops.023fd4db1bd796" title="Low power: processing FPS limit. Setting 5 reduces power from 13.8 to 7.5 W (−46%). Blank means unlimited"><!--ops-i18n:p5.ops.ac5046cf26521d-->FPS limit <input id="maxfps" max="30" min="1" placeholder="∞" size="3" step="1" type="number"/></label>
+<label class="chk" data-ops-i18n-title="p5.ops.d3737f708e7f0c" title="Adaptive low power: FPS limit while no targets are visible. Detection raises it to the FPS limit for 10 seconds (unlimited when blank)"><!--ops-i18n:p5.ops.4ac3580994d854-->Idle FPS <input data-ops-i18n-placeholder="p5.ops.ac7c0be84f5ea5" id="idlefps" max="30" min="1" placeholder="Off" size="3" step="1" type="number"/></label>
+</div>
+</form>
+<h2><!--ops-i18n:p5.ops.ae0f9cd3e03cee-->Current query</h2>
+<div class="card muted" id="query"><!--ops-i18n:p5.ops.210512c78f97ed-->No query yet.</div>
+<h2><!--ops-i18n:p5.ops.3492a2aade0b8c-->Edge prompt <small><!--ops-i18n:p5.ops.cb715f56839518-->sLLM report instructions: deployed with the query; changes restart only the runner without recompilation</small></h2>
+<form id="edge">
+<input data-ops-i18n-placeholder="p5.ops.559951a2862095" disabled="" id="scene" maxlength="80" placeholder="Scene description, e.g. ground-floor parking entrance"/>
+<input data-ops-i18n-placeholder="p5.ops.b3f6a2e23fafd8" disabled="" id="style" maxlength="240" placeholder="Report instructions, e.g. vehicle color and plate presence first"/>
+<button disabled="" id="btn-edge" type="submit"><!--ops-i18n:p5.ops.6a1c963d5bc5e2-->Apply</button>
+</form>
+<h2><!--ops-i18n:p5.ops.f3599429947dfc-->Feedback → redeploy</h2>
+<form id="refine">
+<input data-ops-i18n-placeholder="p5.ops.e966617400f706" disabled="" id="fb" placeholder="e.g. change the request to a person without a hat"/>
+<button disabled="" id="btn-refine" type="submit"><!--ops-i18n:p5.ops.2e9b4ec2568435-->Refine and redeploy</button>
+</form>
+</section>
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.46a1eed7ea1c3e-->Event feed <small id="count"></small></h2>
+<div class="feed" id="feed"><div class="muted"><!--ops-i18n:p5.ops.9a57fbd6013dff-->Matching events will appear here.</div></div>
+</section>
+</main>
+<script src="/static/app.js?v=20260907h"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+Efantas
+Copyright 2026 buja0824
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository does not include model weights. Models are downloaded from
+their original sources at install or registration time and remain under
+their own licenses. See THIRD_PARTY_NOTICES.md.
+
+Use of the software is also described in TERMS.md and RESPONSIBLE_USE.md.
+These documents do not restrict the rights granted by the Apache License;
+they describe user responsibilities and safety features.

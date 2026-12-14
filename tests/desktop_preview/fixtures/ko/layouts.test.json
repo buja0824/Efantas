@@ -1,0 +1,6 @@
+{
+  "named_records_accept_only_bounded_names_canonical": {
+    "name": "  연구\n 비교  ",
+    "expected": "연구 비교"
+  }
+}

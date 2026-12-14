@@ -1,0 +1,6 @@
+{
+  "same_run_telemetry_distinguishes_declared_applied_loaded": {
+    "pattern": "모델 로드 확인",
+    "pattern_2": "러너 실제 적용값"
+  }
+}

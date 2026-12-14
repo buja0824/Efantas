@@ -1,0 +1,120 @@
+{
+  "spec_version": "efantas.run/v0",
+  "run_id": "run_people",
+  "task_id": "task_people",
+  "plan_id": "plan_people",
+  "plan_revision": 1,
+  "plan_sha256": "29fdd0a0f36b1defb983b26efa0df2b65e0ae7f6b228c726d41575d0e430d357",
+  "command_id": "command_people",
+  "server_instance_id": "server_fixture",
+  "device_id": "fixture-device",
+  "input_ids": [
+    "input_people"
+  ],
+  "state": "succeeded",
+  "readiness": {
+    "state": "ready",
+    "reasons": []
+  },
+  "quality": {
+    "confirmed": false,
+    "basis": "none",
+    "scope": "Synthetic contract example; not a result from model execution or accuracy measurement."
+  },
+  "created_at": "2026-10-08T00:00:00Z",
+  "updated_at": "2026-10-08T00:00:02Z",
+  "started_at": "2026-10-08T00:00:01Z",
+  "finished_at": "2026-10-08T00:00:02Z",
+  "result": {
+    "complete": true,
+    "summary": "Synthetic example: counted two people.",
+    "data": {
+      "spec_version": "efantas.data/v0",
+      "run_id": "run_people",
+      "items": [
+        {
+          "kind": "detection",
+          "object_ref": {
+            "input_id": "input_people",
+            "frame_index": 0,
+            "object_id": "person_1"
+          },
+          "frame_ref": {
+            "input_id": "input_people",
+            "frame_index": 0,
+            "pts_s": 0,
+            "width": 640,
+            "height": 480
+          },
+          "role_id": "person",
+          "label": "person",
+          "bbox": [
+            10,
+            20,
+            110,
+            400
+          ],
+          "score": 0.9,
+          "score_kind": "probability",
+          "model_ref": {
+            "card_id": "fixture:person-detector",
+            "revision": "fixture-r1",
+            "runtime": "fixture",
+            "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+          }
+        },
+        {
+          "kind": "detection",
+          "object_ref": {
+            "input_id": "input_people",
+            "frame_index": 0,
+            "object_id": "person_2"
+          },
+          "frame_ref": {
+            "input_id": "input_people",
+            "frame_index": 0,
+            "pts_s": 0,
+            "width": 640,
+            "height": 480
+          },
+          "role_id": "person",
+          "label": "person",
+          "bbox": [
+            300,
+            10,
+            420,
+            410
+          ],
+          "score": 0.8,
+          "score_kind": "probability",
+          "model_ref": {
+            "card_id": "fixture:person-detector",
+            "revision": "fixture-r1",
+            "runtime": "fixture",
+            "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+          }
+        },
+        {
+          "kind": "count",
+          "role_id": "person",
+          "scope": "frame",
+          "value": 2,
+          "complete": true,
+          "frame_ref": {
+            "input_id": "input_people",
+            "frame_index": 0,
+            "pts_s": 0,
+            "width": 640,
+            "height": 480
+          },
+          "evidence_ids": [
+            "evidence_people"
+          ]
+        }
+      ]
+    },
+    "evidence_ids": [
+      "evidence_people"
+    ]
+  }
+}

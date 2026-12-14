@@ -1,0 +1,40 @@
+{
+  "shared": {
+    "reason": "검사 결과 없음",
+    "name": "분석 기기 연결",
+    "detail": "연결할 기기를 선택하세요",
+    "name_2": "운영체제·아키텍처",
+    "detail_2": "미확인 / 미확인 / 미확인",
+    "error": "진행 중인 작업이 끝난 후 모델 선택을 바꾸세요.",
+    "label": "대상 감지 CV",
+    "basis": "추정 계산식",
+    "note": "추정 주의 사항"
+  },
+  "hardware_native_copy_sidecars_defaults_and_capacity": {
+    "pattern": "실행 환경 확인",
+    "pattern_2": "[가-힣]|—|undefined",
+    "pattern_3": "[가-힣]"
+  },
+  "app_error_wording_and_matching_server_data": {
+    "error": "진행 중인 작업이 끝난 후 모델 선택을 바꾸세요. <script>",
+    "name": "서버 <모듈>",
+    "detail": "검사 자료 미확인 <b>",
+    "sample": "원문 측정 범위 <script>",
+    "resolved": "사용자 모델 <img>",
+    "name_2": "사용자 레이어 <b>",
+    "card": "원문 ID & 모델",
+    "path": "원문 설정 GGUF",
+    "model_path": "원문 실제 모델 <i>",
+    "text": "진행 중인 작업이 끝난 후 모델 선택을 바꾸세요. &lt;script&gt;",
+    "text_2": "서버 &lt;모듈&gt;",
+    "text_3": "검사 자료 미확인 &lt;b&gt;",
+    "text_4": "원문 측정 범위 &lt;script&gt;",
+    "text_5": "사용자 모델 &lt;img&gt;",
+    "text_6": "사용자 레이어 &lt;b&gt;",
+    "text_7": "원문 ID &amp; 모델",
+    "text_8": "원문 실제 모델 &lt;i&gt;"
+  },
+  "unknown_high_and_in_range_memory_and": {
+    "pattern": "[가-힣]|undefined|—"
+  }
+}

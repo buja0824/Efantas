@@ -1,0 +1,82 @@
+{
+  "card_id": "hf:Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "source": "hf",
+  "name": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "hf_id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "family": "gguf",
+  "task": "text-generation",
+  "license": "apache-2.0",
+  "license_tier": "production",
+  "export_supported": false,
+  "known_issue": null,
+  "classes": null,
+  "io_contract": {
+    "format": "gguf",
+    "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "files": [
+      {
+        "name": "qwen2.5-1.5b-instruct-q2_k.gguf",
+        "size_mb": 753
+      },
+      {
+        "name": "qwen2.5-1.5b-instruct-q3_k_m.gguf",
+        "size_mb": 924
+      },
+      {
+        "name": "qwen2.5-1.5b-instruct-q4_0.gguf",
+        "size_mb": 1066
+      },
+      {
+        "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "size_mb": 1117
+      },
+      {
+        "name": "qwen2.5-1.5b-instruct-q5_0.gguf",
+        "size_mb": 1259
+      },
+      {
+        "name": "qwen2.5-1.5b-instruct-q5_k_m.gguf",
+        "size_mb": 1285
+      },
+      {
+        "name": "qwen2.5-1.5b-instruct-q6_k.gguf",
+        "size_mb": 1464
+      },
+      {
+        "name": "qwen2.5-1.5b-instruct-q8_0.gguf",
+        "size_mb": 1895
+      },
+      {
+        "name": "qwen2.5-1.5b-instruct-fp16.gguf",
+        "size_mb": 3560
+      }
+    ],
+    "runtime": "llama-server",
+    "api": "openai-chat-completions",
+    "port": 8080
+  },
+  "adapter": null,
+  "targets": null,
+  "known_limits": [],
+  "artifacts": {
+    "gguf": "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+  },
+  "engines": {},
+  "verified": {},
+  "metrics": {},
+  "provenance": {
+    "library": null,
+    "last_modified": "2024-09-20",
+    "architectures": [],
+    "license_source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/91cad51170dc346986eccefdc2dd33a9da36ead9/README.md",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "catalog": {
+      "name": "efantas-default",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "checked_at": "2026-10-10",
+      "license_tag_at_revision": "apache-2.0"
+    }
+  },
+  "parent_card": null,
+  "note": ""
+}

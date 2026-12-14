@@ -1,0 +1,11 @@
+{
+  "non_search_screens_never_inherit_a_search": {
+    "pattern": "LEGACY_REQUEST|빨간 차를 찾아줘|어떤 작업을 시작할까요",
+    "pattern_2": "수색 서버 연결을 확인",
+    "pattern_3": "필수: 입력 선택"
+  },
+  "neutral_toolbar_hides_idle_search_controls_while": {
+    "reason": "현재 수색이 없습니다",
+    "pattern": "수색|현재 수색이 없습니다"
+  }
+}

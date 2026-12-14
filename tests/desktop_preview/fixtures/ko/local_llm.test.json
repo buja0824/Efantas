@@ -1,0 +1,104 @@
+{
+  "shared": {
+    "label": "서버 GPU에서 사용 가능",
+    "why": "서버 목록의 추천"
+  },
+  "rendering_catalog_and_recommendation_never_starts_installation": {
+    "pattern": "연결된 서버 사양",
+    "pattern_2": "앱을 실행한 PC가 아니라 연결된 서버",
+    "pattern_3": "외부 LLM 설정 없음",
+    "pattern_4": "외부 LLM API 없이"
+  },
+  "model_cards_use_catalog_size_license_quantization": {
+    "pattern": "94.9 토큰\\/초",
+    "pattern_2": "1.7초",
+    "pattern_3": "일반 성능 순위가 아니며"
+  },
+  "cpu_cards_use_cpu_measurements_rather_than": {
+    "label": "CPU 이용",
+    "pattern": "CPU 측정",
+    "pattern_2": "26.4초",
+    "pattern_3": "14.5 토큰\\/초",
+    "pattern_4": "CPU 요청 해석 측정값은 없습니다",
+    "pattern_5": "GPU 점수를 CPU 결과로 표시하지 않습니다"
+  },
+  "too_big_insufficient_disk_unknown_fit_readonly": {
+    "title": "다른 배포",
+    "pattern": "샘플 서버에서는 실제 모델을 설치하거나 삭제할 수 없습니다",
+    "pattern_2": "서버에서 다른 작업"
+  },
+  "remote_device_mode_says_installation_changes_request": {
+    "pattern": "적용 위치: 요청 해석 서버",
+    "pattern_2": "원격 임베디드 기기의 모델을 설치하거나 변경하는 작업은 아닙니다",
+    "pattern_3": "외부 LLM 설정 있음"
+  },
+  "installed_unused_models_can_be_removed_while": {
+    "pattern": "현재 사용 중인 모델은 삭제할 수 없습니다"
+  },
+  "download_and_verify_progress_keep_percent_throughput": {
+    "pattern": "현재 파일 기준",
+    "pattern_2": "12.5 MB\\/초",
+    "pattern_3": "2분",
+    "pattern_4": "모델 내려받는 중"
+  },
+  "old_file_progress_does_not_mask_restart": {
+    "pattern": "최종 설정 저장 중",
+    "pattern_2": "파일 무결성 확인 중|value=\"100\"|old file"
+  },
+  "cancel_respects_native_permission_pending_cancellation_and": {
+    "pattern": "취소 요청 처리 중",
+    "pattern_2": ">설치 취소 완료<"
+  },
+  "terminal_receipt_and_quick_checks_are_separate": {
+    "text": "사람 수",
+    "text_2": "번호판",
+    "why": "해석 실패",
+    "pattern": "설치 작업 완료",
+    "pattern_2": "일부 요청 해석 확인에 실패했습니다",
+    "pattern_3": "90 토큰\\/초",
+    "pattern_4": "해석 실패",
+    "pattern_5": "이전 모델로 되돌린 것을 확인"
+  },
+  "failed_or_cancelled_commands_distinguish_structured_rollback": {
+    "error": "설치 실패: 이전 sLLM으로 되돌렸다",
+    "pattern": "되돌렸는지는 확인되지 않았습니다",
+    "pattern_2": "서버 응답에서 이전 모델로 되돌린 것을 확인했습니다",
+    "pattern_3": "이전 모델로 되돌린 것을 확인했습니다",
+    "pattern_4": "복구하지 못했습니다",
+    "text": "복구할 필요가 없습니다",
+    "text_2": "되돌릴 이전 모델이 없습니다",
+    "text_3": "되돌렸는지는 확인되지 않았습니다",
+    "text_4": "복귀 실패"
+  },
+  "compatibility_appears_beside_interpretation_with_per_purpose": {
+    "failures_text": "조건 누락",
+    "pattern": "수색 조건 정리",
+    "pattern_2": "주기 종합",
+    "pattern_3": "조건 누락",
+    "pattern_4": "CPU 측정의 앱 용도 호환성 측정값은 없습니다"
+  },
+  "cpu_recommendation_does_not_present_the_servers": {
+    "why": "해석 15/15, 앱 용도 14/14 기준 추천",
+    "split_text": "<h3>서버에 맞는 추천 모델</h3>",
+    "pattern": "CPU 측정 기록",
+    "pattern_2": "서버 추천 근거 \\(GPU 등 기본 측정 기준\\)",
+    "pattern_3": "CPU 측정값이 아닙니다"
+  },
+  "terminal_cancellation_hides_stale_progress_and_shows": {
+    "pattern": "작업 종료: 결과 확인",
+    "pattern_2": "취소 요청 처리 중|<progress",
+    "pattern_3": "삭제 요청 거절",
+    "pattern_4": "현재 위치가 다릅니다"
+  },
+  "zero_reclaimed_disk_is_retained_and_hardlink": {
+    "pattern": "하드링크",
+    "pattern_2": "확인되지 않음"
+  },
+  "unresolved_operations_block_repeats_and_acknowledgement_never": {
+    "pattern": "같은 요청을 다시 보내지 않습니다"
+  },
+  "vision_files_are_separately_prepared_and_never": {
+    "pattern": "그림 분석용으로 준비",
+    "pattern_2": "현재 요청과 사진"
+  }
+}

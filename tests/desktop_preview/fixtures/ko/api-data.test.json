@@ -1,0 +1,35 @@
+{
+  "normalize_deduplicates_restored_reports_and_never_substitutes": {
+    "report": "완료",
+    "label": "흰색",
+    "request": "현재 요청",
+    "expected": "완료"
+  },
+  "thumbnails_load_once_rejected_responses_are_retryable": {
+    "pattern": "조회 전용"
+  },
+  "score_kind_is_explicit_including_zero_absent": {
+    "expected": "감지 신뢰도",
+    "expected_2": "속성 일치 점수",
+    "expected_3": "서버 점수",
+    "expected_4": "점수 없음"
+  },
+  "domain_target_and_relation_endpoints_survive_normalization": {
+    "description": "차량의 번호판",
+    "label": "택시",
+    "label_2": "<값>",
+    "text": "관계 주체",
+    "text_2": "관계 상대"
+  },
+  "offline_replay_keeps_timing_and_terminal_report": {
+    "pattern": "추가 LLM 보고를 생략"
+  },
+  "recovery_is_a_running_search_with_a": {
+    "text": "러너 비정상 종료 — 장치 감시자가 되살리는 중 (1/3)",
+    "text_2": "러너 재기동 대기 (웹 재시작 후 복원 — 서버 감시자가 되살립니다)",
+    "expected": "자동 복구 중",
+    "message": "러너 비정상 종료",
+    "message_2": "엣지 수색 중 (러너 재기동됨)",
+    "pattern": "수색을 이어"
+  }
+}

@@ -1,0 +1,5 @@
+{
+ "FitAndRecommend.test_recommend_prefers_gpu_fit_then_score_then_size.1": "정확도가 낮습니다",
+ "Download.test_resume_after_cut_and_existing_part.1": "이어받",
+ "Remove.test_projector_is_optional_counted_and_kept_while_in_use.1": "내려받기가 끊겼다"
+}

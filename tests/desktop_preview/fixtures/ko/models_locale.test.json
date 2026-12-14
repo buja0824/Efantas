@@ -1,0 +1,30 @@
+{
+  "cached_model_cards_and_chain_translate_fixed": {
+    "pattern": "대상 감지",
+    "pattern_2": "[가-힣]|—",
+    "pattern_3": "판단 이유 없음"
+  },
+  "known_status_enums_translate_but_unknown_task": {
+    "original": "대상 감지 <raw>&",
+    "unsupported": "판단 이유 없음",
+    "pattern": "대상 감지 &lt;raw&gt;&amp;",
+    "pattern_2": "판단 이유 없음"
+  },
+  "all_model_loading_denied_stale_missing_and": {
+    "pattern": "[가-힣]|—",
+    "pattern_2": "[가-힣]"
+  },
+  "canvas_language_changes_preserve_the_draft_selected": {
+    "replace_text": "data-kind=\"선택\"",
+    "pattern": "[가-힣]|—"
+  },
+  "app_preset_statuses_follow_locale_while_identically": {
+    "pattern": "프리셋을 저장했습니다",
+    "graph_error": "저장한 프리셋이 없습니다.",
+    "pattern_2": "저장한 프리셋이 없습니다"
+  },
+  "raw_graph_labels_note_model_identifiers_and": {
+    "raw": "모델 구성 초안 <raw>&",
+    "pattern": "모델 구성 초안 &lt;raw&gt;&amp;"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "candidate_unapproved": "ValueError: 승인되지 않은 후보 — /private-do-not-store/model.json",
+  "search_rows": {
+    "crashed": {
+      "message": "러너 비정상 종료 — fixture (1/3)",
+      "stage": "분석이 중단돼 자동으로 복구하고 있습니다 · fixture (1/3)"
+    },
+    "pending": {
+      "message": "러너 재기동 대기 (웹 재시작 후 복원 — fixture)",
+      "stage": "분석 재시작 대기 (서버 재시작 후 수색 복원 · fixture)"
+    },
+    "restarted": {
+      "message": "엣지 수색 중 (러너 재기동됨)",
+      "stage": "분석을 다시 시작해 수색을 이어가고 있습니다"
+    },
+    "ended": {
+      "message": "엣지 러너 정상 종료 — fixture",
+      "stage": "분석 종료 · fixture"
+    }
+  },
+  "scope": "실시간 입력이라 인터넷에서 수집한 참조 12장은 쓰지 않았다('수집한 참조로 실시간 식별'이 꺼져 있다).",
+  "statement": "인터넷에서 수집한 참조 12장은 쓰지 않았다('수집한 참조로 실시간 식별'이 꺼져 있다).",
+  "mcp": {
+    "disconnected": "연결 안 함",
+    "connecting": "연결 중",
+    "ready": "읽기 연결됨",
+    "no_tools": "지원하는 읽기 도구 없음"
+  },
+  "metric_key": "person:hat=cap (아님)"
+}

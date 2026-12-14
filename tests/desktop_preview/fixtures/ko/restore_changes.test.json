@@ -1,0 +1,8 @@
+{
+  "change_result_preserves_false_null_and_chain": {
+    "includes_text": "체인 순서"
+  },
+  "absent_or_malformed_change_information_does_not": {
+    "pattern": "형식을 확인"
+  }
+}

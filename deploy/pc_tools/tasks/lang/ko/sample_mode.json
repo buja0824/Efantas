@@ -1,0 +1,19 @@
+{
+ "_about": "Korean words, patterns and mock data of the sample-mode (--no-edge) stand-ins in deploy/ops_web/server.py: the demo target text of the fixed sample spec, the words and patterns the stand-ins look for in a request, and the concept words of their mock task specs. Data, not sentences: what the stand-ins say to people is in the language files (server.top.sample_answer, server._sample_task_answer.*). Examples: sample_mode.md.",
+ "sample_target": "빨간 상의",
+ "sample_bare_find_suffix": "을 찾아줘",
+ "sample_request_word": "(을|를|이|가)?\\s*(찾아줘|찾아|찾기|탐지|감지|보여줘).*$",
+ "sample_count_words": [
+  "몇",
+  "개수",
+  "수를"
+ ],
+ "sample_plate_word": "번호판",
+ "sample_plate_text": "['\\\"“‘]?([0-9A-Za-z가-힣]{1,8}?)['\\\"”’]?\\s*(?:이|가|을|를)?\\s*(?:들어|포함)",
+ "sample_person_word": "사람",
+ "sample_concepts": {
+  "car": "차",
+  "plate": "번호판",
+  "person": "사람"
+ }
+}

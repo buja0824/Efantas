@@ -1,0 +1,44 @@
+{
+  "card_id": "hf:flavour/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
+  "source": "hf",
+  "name": "flavour/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
+  "hf_id": "flavour/CLIP-ViT-B-16-DataComp.XL-s13B-b90K",
+  "family": "clip",
+  "task": "zero-shot-image-classification",
+  "license": "mit",
+  "license_tier": "production",
+  "export_supported": true,
+  "classes": null,
+  "io_contract": {
+    "image_size": 224,
+    "patch_size": 16,
+    "preprocess": "clip",
+    "embed_dim": null
+  },
+  "adapter": "clip",
+  "targets": null,
+  "known_limits": [],
+  "engines": {},
+  "verified": {},
+  "metrics": {
+    "params_m": 149.6,
+    "weights_mb": 1197.2
+  },
+  "provenance": {
+    "library": "open_clip",
+    "last_modified": "2023-08-12",
+    "architectures": [
+      "CLIPModel"
+    ],
+    "license_source": "https://huggingface.co/flavour/CLIP-ViT-B-16-DataComp.XL-s13B-b90K/blob/0c3075a0efb729ca12cb4bb2a1275772c2343730/README.md",
+    "revision": "0c3075a0efb729ca12cb4bb2a1275772c2343730",
+    "catalog": {
+      "name": "efantas-default",
+      "revision": "0c3075a0efb729ca12cb4bb2a1275772c2343730",
+      "checked_at": "2026-10-10",
+      "license_tag_at_revision": "mit"
+    }
+  },
+  "parent_card": null,
+  "note": ""
+}

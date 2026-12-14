@@ -1,0 +1,16 @@
+{
+ "<module>.1": "로컬 sLLM",
+ "spec.1": "시험",
+ "Coverage.test_gap_found_only_for_target_groups.1": "안경을 쓴 여자를 찾아줘",
+ "Coverage.test_gap_found_only_for_target_groups.2": "여자",
+ "Coverage.test_gap_found_only_for_target_groups.3": "트럭 옆에 있는 안경 쓴 사람",
+ "Coverage.test_gap_found_only_for_target_groups.4": "여자",
+ "Coverage.test_gap_found_only_for_target_groups.5": "안경을 쓴 여자를 찾아줘",
+ "Coverage.test_one_retry_then_fixed.1": "안경을 쓴 여자를 찾아줘",
+ "Coverage.test_one_retry_then_fixed.2": "'여자'(group gender)",
+ "Coverage.test_persistent_gap_is_a_warning_not_a_failure.1": "택시를 찾아줘",
+ "Coverage.test_persistent_gap_is_a_warning_not_a_failure.2": "택시",
+ "Coverage.test_no_keywords_no_retry.1": "검은 상의를 입은 사람을 찾아줘",
+ "UnreachableLlmHasACode.test_the_failure_is_still_a_system_exit_with_the_same_message_and_carries_the_code.1": "사람 찾아줘",
+ "UnreachableLlmHasACode.test_the_failure_is_still_a_system_exit_with_the_same_message_and_carries_the_code.2": "[오류] LLM 백엔드에 연결할 수 없습니다 — 로컬 sLLM: ConnectionError: refused"
+}

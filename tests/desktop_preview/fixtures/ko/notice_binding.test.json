@@ -1,0 +1,14 @@
+{
+  "shared": {
+    "text": "모델 이용 조건 — 직접 확인해 주십시오.",
+    "why_not": "서버 안내",
+    "label_map_basis": "모델의 클래스 이름",
+    "quality": "측정 없음",
+    "license_note": "이용 조건 안내",
+    "obligations_text": "고지 보존",
+    "obligations_text_2": "같은 조건 배포",
+    "check": "받은 뒤 검사",
+    "what": "준비 방법",
+    "caution": "실행 전 확인"
+  }
+}

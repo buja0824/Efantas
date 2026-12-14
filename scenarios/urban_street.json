@@ -1,0 +1,286 @@
+{
+  "domain": "urban_street",
+  "version": "1",
+  "display_name": {
+    "en": "Urban street"
+  },
+  "description": "People and vehicles on the road (the first domain, moved over from the existing vocabulary as is — it must behave the same)",
+  "targets": {
+    "person": {
+      "display_name": {
+        "en": "Person"
+      },
+      "detector_classes": [
+        "person"
+      ],
+      "regions": {
+        "full": 1.0,
+        "upper": 0.55,
+        "head": 0.35
+      },
+      "groups": {
+        "top_color": {
+          "region": "upper",
+          "template": "a photo of a person wearing a {} top",
+          "min_prob": 0.55,
+          "labels": [
+            "red",
+            "green",
+            "blue",
+            "yellow",
+            "black",
+            "white",
+            "orange",
+            "gray",
+            "pink",
+            "purple",
+            "brown"
+          ]
+        },
+        "bottom_color": {
+          "region": "full",
+          "template": "a photo of a person wearing {} pants",
+          "min_prob": 0.55,
+          "labels": [
+            "black",
+            "blue",
+            "white",
+            "gray",
+            "brown",
+            "beige",
+            "red",
+            "green"
+          ]
+        },
+        "hair": {
+          "region": "head",
+          "template": "a photo of a person with {} hair",
+          "labels": [
+            "black",
+            "brown",
+            "blond",
+            "gray",
+            "red",
+            "white"
+          ],
+          "request_keywords": []
+        },
+        "gender": {
+          "region": "full",
+          "template": "a photo of a {}",
+          "labels": [
+            "man",
+            "woman"
+          ],
+          "request_keywords": []
+        },
+        "headwear": {
+          "region": "head",
+          "template": "a photo of a person with {}",
+          "labels": [
+            "a hat or cap",
+            "a helmet",
+            "no hat, bare head"
+          ],
+          "request_keywords": []
+        },
+        "headwear_color": {
+          "region": "head",
+          "template": "a photo of a person wearing a {} hat",
+          "labels": [
+            "white",
+            "black",
+            "red",
+            "blue",
+            "yellow",
+            "green",
+            "gray",
+            "brown",
+            "pink"
+          ]
+        },
+        "headwear_style": {
+          "region": "head",
+          "template": "a photo of a person wearing {}",
+          "labels": [
+            "a knit beanie",
+            "a baseball cap",
+            "a brimmed hat",
+            "a helmet",
+            "no hat, bare head"
+          ],
+          "request_keywords": []
+        },
+        "eyewear": {
+          "region": "head",
+          "template": "a surveillance photo of a pedestrian {}",
+          "labels": [
+            "wearing glasses",
+            "not wearing glasses"
+          ],
+          "request_keywords": []
+        },
+        "bag": {
+          "region": "full",
+          "template": "a photo of a person {}",
+          "labels": [
+            "carrying a backpack",
+            "carrying a handbag",
+            "carrying nothing"
+          ],
+          "request_keywords": []
+        },
+        "outerwear": {
+          "region": "upper",
+          "template": "a photo of a person wearing {}",
+          "labels": [
+            "a jacket or coat",
+            "a t-shirt",
+            "a shirt",
+            "a dress",
+            "a hi-vis vest"
+          ],
+          "request_keywords": []
+        },
+        "outerwear_material": {
+          "region": "upper",
+          "template": "a photo of a person wearing a {} jacket",
+          "labels": [
+            "leather",
+            "denim",
+            "puffer",
+            "fleece",
+            "plain fabric"
+          ],
+          "request_keywords": []
+        }
+      },
+      "aliases": [
+        "person"
+      ]
+    },
+    "vehicle": {
+      "display_name": {
+        "en": "Vehicle"
+      },
+      "detector_classes": [
+        "car",
+        "truck",
+        "bus",
+        "motorbike",
+        "motorcycle"
+      ],
+      "regions": {
+        "full": 1.0
+      },
+      "groups": {
+        "color": {
+          "region": "full",
+          "template": "a photo of a {} car",
+          "labels": [
+            "white",
+            "black",
+            "silver",
+            "gray",
+            "red",
+            "blue",
+            "yellow",
+            "green",
+            "brown",
+            "orange"
+          ],
+          "request_keywords": []
+        },
+        "body_type": {
+          "region": "full",
+          "template": "a photo of a {}",
+          "labels": [
+            "SUV",
+            "sedan",
+            "hatchback",
+            "van",
+            "pickup truck",
+            "truck",
+            "bus",
+            "motorcycle"
+          ],
+          "request_keywords": [
+            "SUV"
+          ]
+        },
+        "taxi": {
+          "region": "full",
+          "template": "a photo of {}",
+          "labels": [
+            "a taxi",
+            "a regular car"
+          ],
+          "request_keywords": []
+        },
+        "emergency": {
+          "region": "full",
+          "template": "a photo of {}",
+          "labels": [
+            "a police car",
+            "an ambulance",
+            "a fire truck",
+            "a regular car"
+          ],
+          "request_keywords": []
+        }
+      },
+      "aliases": [
+        "car",
+        "vehicle"
+      ]
+    }
+  },
+  "relations": {
+    "near": {
+      "subject": "person",
+      "object": "vehicle",
+      "impl": "spatial.near",
+      "exclude_aux": [
+        "riding"
+      ],
+      "description": "A pedestrian is right next to a vehicle"
+    },
+    "inside": {
+      "subject": "person",
+      "object": "vehicle",
+      "impl": "spatial.inside",
+      "description": "A person is inside a vehicle (or on a two-wheeler)"
+    },
+    "enter": {
+      "subject": "person",
+      "object": "vehicle",
+      "impl": "temporal.enter",
+      "description": "A person disappears near a vehicle (presumed getting in)"
+    },
+    "exit": {
+      "subject": "person",
+      "object": "vehicle",
+      "impl": "temporal.exit",
+      "description": "A person newly appears next to a vehicle (presumed getting out)"
+    }
+  },
+  "aux_groups": {
+    "riding": {
+      "subject": "person",
+      "impl": "relations.riding",
+      "params": {
+        "two_wheelers": [
+          "motorbike",
+          "motorcycle",
+          "bicycle",
+          "scooter",
+          "moped"
+        ]
+      },
+      "description": "A person who is riding is not a pedestrian — used to leave such subjects out of the near relation"
+    }
+  },
+  "report": {
+    "scene_default": "Camera site"
+  }
+}

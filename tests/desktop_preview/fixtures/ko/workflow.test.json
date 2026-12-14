@@ -1,0 +1,36 @@
+{
+  "photo_workflow_uses_its_own_run_and": {
+    "includes_text": "사진 분석 완료",
+    "includes_text_2": "기기·영상 확인",
+    "includes_text_3": "서버 수색의 발견 후보",
+    "includes_text_4": "서버 연결을 먼저 확인하세요"
+  },
+  "photo_guidance_distinguishes_stale_records_unsupported_servers": {
+    "includes_text": "현재 실행 상태는 아직 확인되지 않았습니다",
+    "includes_text_2": "서버를 업데이트",
+    "includes_text_3": "중복 실행을 막기 위해",
+    "includes_text_4": "준비 필요 항목"
+  },
+  "preparing_and_error_states_show_execution_instead": {
+    "pattern": "선택만으로 새 수색이 시작되지는"
+  },
+  "all_nine_native_capabilities_remain_visible_and": {
+    "expected": "작업 기능 3개 연결",
+    "pattern": "요청 가능",
+    "pattern_2": "조회만 가능"
+  },
+  "trails_mark_location_only_remain_navigation_links": {
+    "includes_text": "완료"
+  },
+  "sample_sessions_are_labelled_as_practice_and": {
+    "expected": "샘플 수색 연습"
+  },
+  "bottom_pane_reports_work_without_duplicating_navigation": {
+    "includes_text": "수색 실행 중",
+    "includes_text_2": "0건",
+    "includes_text_3": "확인 대기"
+  },
+  "new_workspace_panes_keep_common_run_advice": {
+    "pattern": "이전 수색"
+  }
+}

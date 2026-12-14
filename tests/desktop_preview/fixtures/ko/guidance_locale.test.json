@@ -1,0 +1,34 @@
+{
+  "home_activity_and_catalog_show_ko_en": {
+    "pattern": "지금 할 일",
+    "pattern_2": "[가-힣]|—"
+  },
+  "home_and_activity_preserve_escaped_input_identifiers": {
+    "run_id": "실행 <script>원문</script>",
+    "session_id": "캡처 <img src=x>",
+    "run_id_2": "기기 <id>",
+    "request": "비공개 요청 원문",
+    "pattern": "실행 &lt;script&gt;원문&lt;\\/script&gt;",
+    "pattern_2": "캡처 &lt;img src=x&gt;",
+    "pattern_3": "기기 &lt;id&gt;",
+    "pattern_4": "<script|<img|비공개 요청 원문"
+  },
+  "workbench_preparation_counts_and_english_search_retain": {
+    "text": "모델",
+    "pattern": "[가-힣]"
+  },
+  "translated_prerequisite_guidance_preserves_first_missing_step": {
+    "pattern": "[가-힣]|—"
+  },
+  "server_titles_error_details_source_reasons_and": {
+    "title": "서버 제목 <script>",
+    "message": "원문 모델 경로 /자료/모델.gguf & 오류",
+    "source_reason": "입력 원문 <img>",
+    "panel_text": "원문 알림 <b>",
+    "pattern": "서버 제목 &lt;script&gt;",
+    "pattern_2": "원문 모델 경로 \\/자료\\/모델.gguf &amp; 오류",
+    "pattern_3": "원문 알림 &lt;b&gt;",
+    "pattern_4": "입력 원문 <img>",
+    "pattern_5": "입력 원문 &lt;img&gt;"
+  }
+}

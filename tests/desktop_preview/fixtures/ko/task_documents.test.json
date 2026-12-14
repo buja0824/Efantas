@@ -1,0 +1,55 @@
+{
+  "all_published_fixtures_render_as_synthetic_contract": {
+    "pattern": "합성 예제",
+    "pattern_2": "실제 실행 결과가 아닙니다",
+    "pattern_3": "구조만 검사합니다"
+  },
+  "request_roles_retain_parent_output_differences_and": {
+    "pattern": "<dt>상위 대상 역할<\\/dt><dd>car<\\/dd>",
+    "pattern_2": "<dt>결과 대상 역할<\\/dt><dd>car<\\/dd>",
+    "pattern_3": "<dt>대상 역할<\\/dt><dd>plate<\\/dd>",
+    "pattern_4": "엄격한 조건식",
+    "pattern_5": "모든 조건 충족",
+    "pattern_6": "4개 중 3개 충족"
+  },
+  "plan_preserves_exact_frame_paths_and_separates": {
+    "text": "</code><span aria-label=\"연결 방향\">→</span><code>",
+    "pattern": "준비됨",
+    "pattern_2": "품질 확인 안 됨",
+    "pattern_3": "준비 상태는 결과의 정확도를 뜻하지 않습니다",
+    "pattern_4": "상업적 이용<\\/dt><dd>확인되지 않음"
+  },
+  "all_run_states_are_distinct_and_successful": {
+    "pattern": "처리 성공",
+    "pattern_2": "집계 완료",
+    "pattern_3": "취소 처리 중",
+    "pattern_4": "취소 완료",
+    "pattern_5": "실행이 끊긴 기록"
+  },
+  "unknown_ocr_attribute_states_retain_reasons_and": {
+    "pattern": "판단할 수 없음",
+    "pattern_2": ">조건 불일치<\\/span>",
+    "pattern_3": "문자 판독 불가",
+    "pattern_4": "부분 결과",
+    "pattern_5": "부분 집계"
+  },
+  "pasted_source_never_becomes_verified_execution_and": {
+    "label": "붙여 넣은 JSON",
+    "pattern": "출처와 실제 실행 여부는 확인하지 않았습니다",
+    "pattern_2": "근거 파일은 불러오지 않습니다"
+  },
+  "condition_depth_list_display_limits_keep_large": {
+    "pattern": "더 깊은 조건",
+    "pattern_2": "<h4>탐지 대상<\\/h4>"
+  },
+  "invalid_input_clears_old_document_text_survives": {
+    "pattern": "공통 형식 검사 통과"
+  },
+  "destroy_ignores_pending_replies_and_missing_bridge": {
+    "pattern": "사용할 수 없습니다"
+  },
+  "editing_json_invalidates_in_flight_validation_and": {
+    "pattern": "입력 내용이 바뀌었습니다",
+    "pattern_2": "공통 형식 검사 통과"
+  }
+}

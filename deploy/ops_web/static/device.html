@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-ops-i18n="p5.ops.c47afccc7537b1">Efantas Ops — ④ Device control</title>
+<link href="/static/styles.css?v=20260907h" rel="stylesheet"/>
+<script src="/static/desktop/locales/en.js"></script>
+<script src="/static/desktop/locales/ko.js"></script>
+<script src="/static/desktop/locales/catalog.js"></script>
+<script src="/static/desktop/locale.js"></script>
+<script src="/static/legacy-locale.js"></script>
+</head>
+<body>
+<header class="top">
+<div class="brand">Efantas <span>Ops</span></div>
+<nav>
+<a href="/"><!--ops-i18n:p5.ops.034999faab0545-->Home</a>
+<a href="/search"><!--ops-i18n:p5.ops.c82fdab17ea8bd-->① Search/commands</a>
+<a href="/monitor"><!--ops-i18n:p5.ops.1d23e165e2c595-->② Live monitor</a>
+<a href="/logs"><!--ops-i18n:p5.ops.6633a3890a561f-->③ Logs·Chat</a>
+<a class="active" href="/device"><!--ops-i18n:p5.ops.8317c34855d59e-->④ Device control</a>
+<a href="/offline"><!--ops-i18n:p5.ops.51290df6a9985c-->⑤ Recorded analysis</a>
+<a href="/review"><!--ops-i18n:p5.ops.7bc734e047d15f-->⑥ Review</a>
+</nav>
+<div class="meta" id="meta"><!--ops-i18n:p5.ops.1eaa373c390c0c-->Connecting…</div>
+<select aria-label="Language" id="ops-language"><option value="en">English</option><option value="ko">Korean</option></select></header>
+<main class="grid dev">
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.9f37bd1db34142-->Device <small id="dmeta"></small></h2>
+<div class="chips muted" id="dev"><!--ops-i18n:p5.ops.72e1d826e1ee04-->Waiting for device agent data…</div>
+<div class="ctrl">
+<button class="ghost" data-act="sllm_start" data-ops-i18n-title="p5.ops.39462fc7ab75a2" title="Start edge sLLM (llama-server, CPU): about 45 seconds" type="button"><!--ops-i18n:p5.ops.6f39af079d62f3-->Start sLLM</button>
+<button class="ghost" data-act="sllm_stop" title="fuser -k 8080/tcp" type="button"><!--ops-i18n:p5.ops.ac2c49ae4d395b-->Stop sLLM</button>
+<button class="ghost" data-act="runner_stop" data-ops-i18n-title="p5.ops.e073735e1258ee" title="Stop the search runner (same as ② Stop)" type="button"><!--ops-i18n:p5.ops.0fee6743b14c34-->Stop runner</button>
+<button class="ghost" data-act="agent_restart" data-ops-i18n-title="p5.ops.29fe7fb065a691" title="Restart the tegrastats device agent" type="button"><!--ops-i18n:p5.ops.b4f9273635784a-->Restart agent</button>
+<button class="ghost" data-act="cache_evict" data-ops-i18n-title="p5.ops.dfb5a41ba20b24" title="Clear the page cache to prevent engine deserialization OOM (NvMap error 12). Also performed automatically when the runner starts" type="button"><!--ops-i18n:p5.ops.60e13acea7977f-->Clear cache</button>
+<button class="ghost" data-ops-i18n-title="p5.ops.8dbe92fcca938d" id="btn-refresh" title="Refresh the engine list and device manifest over SSH" type="button"><!--ops-i18n:p5.ops.8259f9d353516e-->Refresh</button>
+</div>
+<div class="status-msg" id="ctrl-msg"></div>
+<h2><!--ops-i18n:p5.ops.c3f2d819fd0c96-->Execution chain <small id="cmeta"></small></h2>
+<div class="muted" id="chain"><!--ops-i18n:p5.ops.285ad9c90cecaf-->Loading…</div>
+<h2><!--ops-i18n:p5.ops.3195901c1e50e5-->Device engine files <small id="emeta"></small></h2>
+<div class="muted" id="engines"><!--ops-i18n:p5.ops.285ad9c90cecaf-->Loading…</div>
+</section>
+<section class="panel">
+<h2><!--ops-i18n:p5.ops.6616506abb91e8-->Replace a model <small><!--ops-i18n:p5.ops.35c185385c4463-->fetch → deploy (HF search → LLM selection → gate → export → TRT → verification → manifest)</small></h2>
+<form id="dep">
+<textarea data-ops-i18n-placeholder="p5.ops.ef9f63b6b48e5c" id="dreq" placeholder="e.g. use a more accurate attribute matcher, a detector that also finds vehicles, or a lighter verifier" rows="2"></textarea>
+<div class="row wrap">
+<label><!--ops-i18n:p5.ops.81ed4c3a2336b4-->Layer <select id="dlayer"></select></label>
+<label><!--ops-i18n:p5.ops.052a14510ca570-->Explicit HF ID <input data-ops-i18n-placeholder="p5.ops.2bcb784988098e" id="dpick" placeholder="e.g. openai/clip-vit-base-patch16 (skip LLM selection)" size="28"/></label>
+</div>
+<div class="row wrap">
+<label><!--ops-i18n:p5.ops.40e209782f7034-->Registry card <select id="dcard"><option value=""><!--ops-i18n:p5.ops.4bdadf375ec63f-->(Not used)</option></select></label>
+</div>
+<div class="row wrap">
+<label class="chk"><input id="ddry" type="checkbox"/><!--ops-i18n:p5.ops.aef233808118ef--> Search and select only (dry-run)</label>
+<label class="chk"><input id="drebuild" type="checkbox"/><!--ops-i18n:p5.ops.877d333701a84d--> Rebuild engine</label>
+<button id="btn-dep" type="submit"><!--ops-i18n:p5.ops.ac2a58826d92e6-->Run</button>
+</div>
+<div class="note"><!--ops-i18n:p5.ops.80d9d0e43db16b-->Replacement stops the runner and temporarily pauses sLLM during the TRT build. Changing an attribute model (matcher or verifier) invalidates the current query. Restart from ① Search/commands to recompile.</div>
+</form>
+<h2><!--ops-i18n:p5.ops.d98a29863f0d9e-->Jobs <small id="jmeta"></small></h2>
+<div class="card muted" id="job"><!--ops-i18n:p5.ops.010093605611c9-->No active job</div>
+<div class="joblog" hidden="" id="joblog"></div>
+</section>
+</main>
+<script src="/static/device.js?v=20260907h"></script>
+</body>
+</html>

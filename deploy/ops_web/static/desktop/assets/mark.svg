@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Efantas">
+  <title>Efantas</title>
+  <path fill="#0F172A" d="M47 30 H193 V58 H75 V106 H133 V134 H75 V182 H193 V210 H47 Z"/>
+  <circle cx="163" cy="120" r="24" fill="none" stroke="#0F172A" stroke-width="12"/>
+  <circle cx="163" cy="120" r="8" fill="#14B8A6"/>
+</svg>

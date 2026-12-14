@@ -1,0 +1,18 @@
+{
+  "shared": {
+    "hello": "안녕하세요 {name} {remaining}",
+    "one": "하나"
+  },
+  "missing_korean_translation_uses_english_while_default": {
+    "expected": "안녕하세요 <raw> {remaining}"
+  },
+  "english_source_cannot_be_empty_and_a": {
+    "extra": "번역만 있는 키"
+  },
+  "existing_space_containing_identifiers_remain_valid_and": {
+    "value_fire_truck": "소방차"
+  },
+  "common_js_entrypoint_loads_only_fixed_local": {
+    "ko": "워크스페이스"
+  }
+}

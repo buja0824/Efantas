@@ -1,0 +1,19 @@
+{
+ "self_test.4": "도시 도로",
+ "self_test.5": "인물",
+ "self_test.12": "spatial.틀림",
+ "self_test.13": "등록되지 않은 impl",
+ "self_test.14": "없는영역",
+ "self_test.15": "regions 에 없다",
+ "self_test.16": "역할 식별자",
+ "self_test.18": "통과함",
+ "self_test.19": "거부",
+ "self_test.22": "통과함",
+ "self_test.23": "거부",
+ "self_test.25": "중복",
+ "self_test.38": "groups 가 비어",
+ "self_test.40": "이상",
+ "self_test.52": "최대",
+ "self_test.57": "번호판",
+ "self_test.58": "번호판"
+}

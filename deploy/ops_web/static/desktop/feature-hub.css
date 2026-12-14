@@ -1,0 +1,45 @@
+/* The feature collection shares the app's typography, without extra viewport panels. */
+.feature-hub { display: grid; gap: 22px; min-width: 0; }
+.feature-hub-search { padding: 24px; border: 1px solid #dce3ec; border-radius: 16px; background: #fff; }
+.feature-hub-search h2 { margin: 0 0 16px; font-size: 20px; line-height: 1.5; }
+.feature-hub-search label { display: block; margin-bottom: 8px; font-weight: 650; }
+.feature-hub-search input { width: 100%; min-width: 0; padding: 13px 16px; }
+.feature-hub-search .field-help { margin: 12px 0 0; line-height: 1.75; }
+.feature-categories { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.feature-categories button { flex: 0 0 auto; width: auto; margin: 0; padding: 10px 16px; border: 1px solid #d7e0ea; border-radius: 999px; background: #fff; color: #34445a; font: inherit; font-weight: 600; line-height: 1.5; cursor: pointer; }
+.feature-categories button[aria-pressed="true"] { background: #e8f5f2; border-color: #7abdae; color: #0c6253; }
+.feature-categories button:focus-visible, .feature-hub a:focus-visible, .feature-context a:focus-visible { outline: 3px solid #1e8471; outline-offset: 3px; }
+.feature-count { margin: 0; color: #526276; line-height: 1.65; }
+.feature-groups { display: grid; gap: 30px; }
+.feature-group { min-width: 0; }
+.feature-group > h2 { margin: 0 0 14px; font-size: 21px; line-height: 1.5; }
+.feature-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.feature-card { min-width: 0; padding: 22px; border: 1px solid #dce3ec; border-radius: 15px; background: #fff; }
+.feature-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 12px; }
+.feature-engine, .feature-recommended { display: inline-block; padding: 4px 9px; border-radius: 6px; background: #eef2f7; color: #526175; font-size: 12px; font-weight: 650; line-height: 1.6; }
+.feature-recommended { background: #e8f5f2; color: #176956; }
+.feature-card h3 { margin: 0 0 12px; font-size: 18px; line-height: 1.6; }
+.feature-main-link { color: #22384b; text-decoration: none; }
+.feature-main-link:hover { color: #137665; text-decoration: underline; text-underline-offset: 4px; }
+.feature-card > p { margin: 0 0 18px; color: #526175; font-size: 14px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.feature-shortcuts { display: grid; gap: 8px; }
+.feature-shortcuts a { display: block; padding: 9px 12px; border: 1px solid #e1e7ee; border-radius: 8px; background: #f8fafc; color: #3b5266; font-size: 13px; line-height: 1.7; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
+.feature-shortcuts a:hover { border-color: #a5cbc2; background: #eef8f5; color: #176956; }
+.feature-empty { padding: 28px; border: 1px dashed #bdcad9; border-radius: 14px; background: #f8fafc; }
+.feature-empty h2 { margin: 0 0 12px; font-size: 18px; line-height: 1.5; }
+.feature-empty p, .feature-scope-note { margin: 0; color: #526175; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+.feature-context { display: grid; gap: 12px; margin: 0 0 24px; padding: 16px 18px; border: 1px solid #dce5eb; border-radius: 12px; background: #f6f9fb; }
+.feature-context > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+.feature-context strong { color: #34475b; font-size: 14px; line-height: 1.7; }
+.feature-context span { color: #637386; font-size: 13px; line-height: 1.8; word-break: keep-all; }
+.feature-context-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.feature-context-links a { padding: 7px 10px; border: 1px solid #dce5eb; border-radius: 7px; background: #fff; color: #2f5f57; font-size: 13px; line-height: 1.7; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
+.feature-context-links a:hover { border-color: #9cc6bb; background: #f0f8f5; }
+.feature-context-all { justify-self: start; color: #526c7b; font-size: 13px; line-height: 1.7; text-underline-offset: 3px; }
+details.feature-context { display: block; padding: 10px 14px; margin-bottom: 12px; }
+details.feature-context > summary { cursor: pointer; line-height: 1.65; }
+details.feature-context > summary strong { margin-inline-end: 10px; }
+details.feature-context > nav { display: grid; gap: 10px; margin-top: 12px; }
+details.feature-context > nav p { margin: 0; font-size: 13px; line-height: 1.7; color: #526276; }
+@media(max-width: 900px) { .feature-grid { grid-template-columns: minmax(0,1fr); } }
+@media(max-width: 620px) { .feature-hub-search, .feature-card { padding: 18px; } .feature-context { padding: 14px; } .feature-categories button { padding: 9px 12px; } }

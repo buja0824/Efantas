@@ -1,0 +1,10 @@
+{
+ "_about": "English words of the task planner's word lists (tasks/planner.py) — the Korean words of the same lists are in tasks/lang/ko/planner.json; the code joins the two.",
+ "any_concepts": ["anything", "any", "everything", "object", "objects", "thing", "things"],
+ "plate_concepts": ["license plate", "number plate", "plate"],
+ "text_concepts": ["text", "texts", "writing", "letters", "words", "lettering", "caption", "number", "numbers", "digits"],
+ "select_attrs": ["selected", "selection", "selected_object"],
+ "example_attrs": ["example", "same_as", "looks_like", "reference", "reference_image"],
+ "identity_attrs": ["identity", "same_person", "face", "face_identity"],
+ "person_concept_names": ["person"]
+}

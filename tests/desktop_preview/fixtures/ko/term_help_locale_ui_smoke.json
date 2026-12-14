@@ -1,0 +1,12 @@
+{
+  "text_001": "해석용 LLM",
+  "text_002": "탐지 점수 기준",
+  "text_003": "속성 재검증기",
+  "text_004": "원본 프레임 속도",
+  "text_005": "측정 정밀도",
+  "text_006": "실행 ID",
+  "text_007": "라이선스",
+  "text_008": "해석 확인",
+  "text_009": "탐지 점수 기준 — Detection threshold / hf:fixture/model",
+  "pattern_010": "[가-힣]"
+}

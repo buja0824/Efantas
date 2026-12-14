@@ -1,0 +1,73 @@
+{
+  "shared": {
+    "error": "입력 형식 불일치",
+    "reasons_text": "표본 0건",
+    "next_actions_text": "다른 평가 자료를 확인하세요."
+  },
+  "execution_slot_is_excluded_from_counts_kind": {
+    "pattern": "작업 수에는 포함하지 않습니다"
+  },
+  "state_transitions_retain_selected_identity_and_never": {
+    "pattern": "결과의 합격·적용 여부",
+    "pattern_2": "앱 제어는 미연결"
+  },
+  "new_task_kinds_and_new_states_remain": {
+    "pattern": "새 상태: paused_by_device"
+  },
+  "search_and_state_filter_survive_updates_and": {
+    "pattern": "조건에 맞는 작업이 없습니다"
+  },
+  "invalid_identities_contradictory_states_and_invalid_types": {
+    "pattern": "현재와 다를 수 있습니다"
+  },
+  "valid_empty_and_execution_only_lists_clear": {
+    "pattern": "등록된 개별 작업이 없습니다",
+    "pattern_2": "실행 요청 대기",
+    "pattern_3": "입력 형식 불일치"
+  },
+  "endpoint_failures_and_base_disconnect_mark_retained": {
+    "pattern": "마지막 수신 · 사용자 확인 대기",
+    "pattern_2": "아래 현황은 현재와 다를 수 있습니다"
+  },
+  "insufficient_hold_exposes_reasons_and_data_needs": {
+    "text": "판정 보류",
+    "text_2": "표본 0건",
+    "text_3": "추가 평가 자료"
+  },
+  "label_only_guidance_differs_from_other_data": {
+    "pattern": "정답 보완이 필요한",
+    "pattern_2": "추가 평가 자료"
+  },
+  "failed_gate_absent_reasons_and_historical_holds": {
+    "pattern": "평가 미통과로 보류",
+    "pattern_2": "구체적인 보류 사유가 제공되지 않았습니다",
+    "pattern_3": "이전 보류 기록"
+  },
+  "optional_malformed_hold_does_not_discard_task": {
+    "pattern": "보류 정보의 형식"
+  },
+  "hold_retained_through_connection_failure_is_labeled": {
+    "pattern": "마지막 수신 · 평가 자료가 부족해 판정 보류"
+  },
+  "released_holds_coexist_with_current_holds_without": {
+    "reason": "추가 자료로 재개",
+    "text": "보류 해제 이력 · 1건",
+    "text_2": "강제 재개",
+    "text_3": "추가 자료로 재개",
+    "text_4": "평가 통과를 뜻하지 않습니다",
+    "text_5": "승인자 이름이 아닙니다"
+  },
+  "input_change_releases_show_changed_inputs_missing": {
+    "pattern": "정답 자료, 평가 계획",
+    "pattern_2": "사유 미제공"
+  },
+  "bad_history_entries_are_isolated_and_absent": {
+    "pattern": "이력이 제공되지",
+    "pattern_2": "기록된 보류 해제 이력이 없습니다",
+    "pattern_3": "이력의 형식",
+    "pattern_4": "이 항목의 형식"
+  },
+  "history_disclosure_survives_refresh_and_clears_on": {
+    "pattern": "마지막 수신 · 보류 해제 이력"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "default_name": "나의 연결",
+  "prefixes": {
+    "ssh_identity_failed": "서버 신원을 확인하지 못했습니다.",
+    "ssh_auth_failed": "SSH 로그인이 거절됐습니다.",
+    "ssh_port_failed": "이 PC의 연결 포트가 사용 중입니다.",
+    "ssh_bind_failed": "이 PC에서 연결 포트를 열지 못했습니다.",
+    "ssh_refused": "SSH 접속이 거절됐습니다.",
+    "ssh_client_missing": "OpenSSH 클라이언트를 찾지 못했습니다.",
+    "ssh_start_failed": "SSH 프로그램을 실행하지 못했습니다.",
+    "ssh_key_missing": "선택한 SSH 키 파일이 없습니다.",
+    "ssh_timeout": "SSH 연결 시간이 초과됐습니다."
+  }
+}

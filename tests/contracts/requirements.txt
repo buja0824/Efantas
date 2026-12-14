@@ -1,0 +1,5 @@
+# Standalone contract checks; no runtime, model, service, or API credentials.
+jsonschema>=4.18,<5
+referencing>=0.30,<1
+rfc3339-validator>=0.1.4,<1
+rfc3986-validator>=0.1.1,<1

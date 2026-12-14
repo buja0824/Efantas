@@ -1,0 +1,8 @@
+{
+  "edge_llm": "엣지 보고 sLLM",
+  "detector": "기본 감지 단계",
+  "detector2": "추가 감지 단계",
+  "matcher": "주 속성 매칭 단계",
+  "verifier": "조건부 속성 재검증 단계",
+  "owl_verifier": "조건부 개방 어휘 재검증 단계"
+}

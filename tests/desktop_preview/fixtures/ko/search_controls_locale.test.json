@@ -1,0 +1,21 @@
+{
+  "shared": {
+    "pattern": "[가-힣]"
+  },
+  "cached_restart_new_search_and_stop_panels": {
+    "pattern": "수색"
+  },
+  "only_typed_app_generated_checking_messages_translate": {
+    "raw": "현재 수색을 확인합니다. <img src=x onerror=bad()>",
+    "includes_text": "현재 수색을 확인합니다. &lt;img src=x onerror=bad()&gt;"
+  },
+  "capability_labels_evidence_and_unavailable_states_translate": {
+    "pattern": "정확도가 낮은 조건"
+  },
+  "app_synthesized_detector_gaps_translate_separately_from": {
+    "text": "모델 정보 미제공",
+    "raw": "정보 없음 <img src=x onerror=bad()>",
+    "includes_text": "모델 정보 미제공",
+    "includes_text_2": "정보 없음 &lt;img src=x onerror=bad()&gt;"
+  }
+}

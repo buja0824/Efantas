@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:efantas:contracts:v0:plan",
+  "title": "Versioned execution PlanSpec v0",
+  "type": "object",
+  "properties": {
+    "spec_version": {
+      "const": "efantas.plan/v0"
+    },
+    "plan_id": {
+      "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+    },
+    "plan_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "task_id": {
+      "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+    },
+    "task_sha256": {
+      "$ref": "urn:efantas:contracts:v0:common#/$defs/sha256"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:efantas:contracts:v0:common#/$defs/input_binding"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+          },
+          "block": {
+            "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+          },
+          "block_version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$(?![\\s\\S])"
+          },
+          "model": {
+            "$ref": "urn:efantas:contracts:v0:common#/$defs/model_ref"
+          },
+          "params": {
+            "type": "object",
+            "maxProperties": 64
+          }
+        },
+        "required": [
+          "node_id",
+          "block",
+          "block_version",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 64
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "object",
+            "properties": {
+              "node_id": {
+                "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+              },
+              "port": {
+                "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+              }
+            },
+            "required": [
+              "node_id",
+              "port"
+            ],
+            "additionalProperties": false
+          },
+          "to": {
+            "type": "object",
+            "properties": {
+              "node_id": {
+                "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+              },
+              "port": {
+                "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+              }
+            },
+            "required": [
+              "node_id",
+              "port"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "device_id": {
+          "$ref": "urn:efantas:contracts:v0:common#/$defs/id"
+        },
+        "execution": {
+          "enum": [
+            "local",
+            "remote"
+          ]
+        }
+      },
+      "required": [
+        "device_id",
+        "execution"
+      ],
+      "additionalProperties": false
+    },
+    "readiness": {
+      "$ref": "urn:efantas:contracts:v0:common#/$defs/readiness"
+    },
+    "quality": {
+      "$ref": "urn:efantas:contracts:v0:common#/$defs/quality"
+    },
+    "licenses": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:efantas:contracts:v0:common#/$defs/license"
+      },
+      "minItems": 0,
+      "maxItems": 64
+    }
+  },
+  "required": [
+    "spec_version",
+    "plan_id",
+    "plan_revision",
+    "task_id",
+    "task_sha256",
+    "inputs",
+    "nodes",
+    "edges",
+    "device",
+    "readiness",
+    "quality",
+    "licenses"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,59 @@
+{
+  "shared": {
+    "request_text": "私の 요청"
+  },
+  "connection_choices_preparation_inputs_and_disabled_controls": {
+    "pattern": "[가-힣]|—"
+  },
+  "connection_and_input_original_labels_addresses_filenames": {
+    "message": "원문 연결 상태 <script>",
+    "name": "저장 연결 <b>",
+    "message_2": "원문 설치 단계 & 상태",
+    "message_3": "원문 검색 상태",
+    "name_2": "기기 <img>",
+    "model": "보드 모델",
+    "device_id": "기기 ID",
+    "label": "카메라 이름 <b>",
+    "label_2": "파일 이름",
+    "file": "/자료/원문 <video>.mp4",
+    "message_4": "원문 영상 오류 <script>",
+    "label_3": "선택 카메라 <b>",
+    "text": "원문 연결 상태 &lt;script&gt;",
+    "text_2": "원문 설치 단계 &amp; 상태",
+    "text_3": "원문 검색 상태",
+    "text_4": "기기 &lt;img&gt;",
+    "text_5": "보드 모델",
+    "text_6": "기기 ID",
+    "text_7": "카메라 이름 &lt;b&gt;",
+    "text_8": "원문 영상 오류 &lt;script&gt;",
+    "text_9": "선택 카메라 &lt;b&gt;",
+    "pattern": "\\/자료\\/원문 &lt;video&gt;\\.mp4"
+  },
+  "changing_language_retains_typed_connection_fields_preparation": {
+    "value": " 사용자 ",
+    "value_2": " 네트워크 사용자 ",
+    "pattern": "value=\" 사용자 \"",
+    "text": "사용자@machine.example"
+  },
+  "assistant_guidance_keeps_stage_ordering_and_only": {
+    "pattern": "[가-힣]",
+    "value": "既存 질문 <원문>",
+    "expected": "既存 질문 <원문>"
+  },
+  "original_proposal_reasons_stay_escaped_stale_guidance": {
+    "reason": "원문 이유 <script> & 모델명",
+    "pattern": "원문 이유 &lt;script&gt; &amp; 모델명",
+    "pattern_2": "작업 내용이 바뀌었습니다"
+  },
+  "app_owned_discovery_sidecars_change_language_immediately": {
+    "message": "사용할 수 있는 기기를 찾는 중…",
+    "title": "이 PC",
+    "name": "원문 연결",
+    "message_2": "같은 네트워크에서 기기를 찾는 중…",
+    "text": "원문 연결",
+    "message_3": "사용할 수 있는 기기를 찾는 중… <script>",
+    "message_4": "원문 검색 메시지 <img>",
+    "includes_text": "사용할 수 있는 기기를 찾는 중… &lt;script&gt;",
+    "includes_text_2": "원문 검색 메시지 &lt;img&gt;"
+  }
+}

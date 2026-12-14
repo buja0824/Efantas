@@ -1,0 +1,12 @@
+{
+  "shared": {
+    "request": "흰색 상의를 입은 사람"
+  },
+  "replacing_a_search_emits_only_the_latest": {
+    "request": "흰색 SUV",
+    "expected": "흰색 SUV"
+  },
+  "disconnect_cancels_callbacks_blocks_starting_and_keeps": {
+    "pattern": "연결"
+  }
+}

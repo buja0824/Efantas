@@ -1,0 +1,192 @@
+{
+ "display_name": {
+  "ko": "도시 도로"
+ },
+ "description": "도로 위 사람·차량 (현재 어휘를 그대로 옮긴 첫 도메인 — 동작이 같아야 합니다)",
+ "targets": {
+  "person": {
+   "display_name": {
+    "ko": "인물"
+   },
+   "groups": {
+    "hair": {
+     "request_keywords": [
+      "금발",
+      "백발",
+      "흰머리",
+      "머리색",
+      "머리카락",
+      "$pack"
+     ]
+    },
+    "gender": {
+     "request_keywords": [
+      "여자",
+      "여성",
+      "남자",
+      "남성",
+      "아주머니",
+      "아저씨",
+      "할머니",
+      "할아버지",
+      "소녀",
+      "소년",
+      "$pack"
+     ]
+    },
+    "headwear": {
+     "request_keywords": [
+      "모자",
+      "헬멧",
+      "안전모",
+      "$pack"
+     ]
+    },
+    "headwear_style": {
+     "request_keywords": [
+      "비니",
+      "털모자",
+      "니트 모자",
+      "야구모자",
+      "챙 모자",
+      "벙거지",
+      "$pack"
+     ]
+    },
+    "eyewear": {
+     "request_keywords": [
+      "안경",
+      "선글라스",
+      "$pack"
+     ]
+    },
+    "bag": {
+     "request_keywords": [
+      "가방",
+      "백팩",
+      "배낭",
+      "핸드백",
+      "$pack"
+     ]
+    },
+    "outerwear": {
+     "request_keywords": [
+      "재킷",
+      "자켓",
+      "코트",
+      "점퍼",
+      "조끼",
+      "원피스",
+      "드레스",
+      "$pack"
+     ]
+    },
+    "outerwear_material": {
+     "request_keywords": [
+      "가죽",
+      "레더",
+      "데님",
+      "청자켓",
+      "청재킷",
+      "패딩",
+      "플리스",
+      "후리스",
+      "$pack"
+     ]
+    }
+   },
+   "aliases": [
+    "사람",
+    "인물",
+    "보행자",
+    "행인",
+    "$pack"
+   ]
+  },
+  "vehicle": {
+   "display_name": {
+    "ko": "차량"
+   },
+   "groups": {
+    "color": {
+     "request_keywords": [
+      "흰",
+      "하얀",
+      "검은",
+      "검정",
+      "까만",
+      "은색",
+      "회색",
+      "빨간",
+      "빨강",
+      "파란",
+      "파랑",
+      "노란",
+      "노랑",
+      "초록",
+      "녹색",
+      "$pack"
+     ]
+    },
+    "body_type": {
+     "request_keywords": [
+      "$pack",
+      "세단",
+      "해치백",
+      "승합차",
+      "밴",
+      "픽업",
+      "트럭",
+      "버스",
+      "오토바이"
+     ]
+    },
+    "taxi": {
+     "request_keywords": [
+      "택시",
+      "$pack"
+     ]
+    },
+    "emergency": {
+     "request_keywords": [
+      "경찰차",
+      "순찰차",
+      "구급차",
+      "앰뷸런스",
+      "소방차",
+      "$pack"
+     ]
+    }
+   },
+   "aliases": [
+    "차",
+    "자동차",
+    "승용차",
+    "차량",
+    "$pack"
+   ]
+  }
+ },
+ "relations": {
+  "near": {
+   "description": "보행자가 차량 바로 옆에 있음"
+  },
+  "inside": {
+   "description": "사람이 차량 안(또는 이륜차 위)에 있음"
+  },
+  "enter": {
+   "description": "사람이 차량 근처에서 사라짐(탑승 추정)"
+  },
+  "exit": {
+   "description": "차량 옆에 사람이 새로 나타남(하차 추정)"
+  }
+ },
+ "aux_groups": {
+  "riding": {
+   "description": "타고 있는 사람은 보행자가 아닙니다 — near 관계에서 주체 제외에 쓰입니다"
+  }
+ },
+ "report": {
+  "scene_default": "카메라 현장"
+ }
+}

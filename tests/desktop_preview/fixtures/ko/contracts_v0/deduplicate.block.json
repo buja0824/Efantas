@@ -1,0 +1,38 @@
+{
+  "spec_version": "efantas.block/v0",
+  "block_id": "objects.deduplicate",
+  "block_version": "0.1.0",
+  "description": "합성 능력 목록 예제: objects.deduplicate",
+  "inputs": [
+    {
+      "name": "objects",
+      "type": "objects",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "objects",
+      "type": "objects"
+    }
+  ],
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "iou_threshold": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": [
+      "iou_threshold"
+    ],
+    "additionalProperties": false
+  },
+  "model_required": false,
+  "implemented": true,
+  "limitations": [
+    "합성 계약 예제이며 이 저장소에 새 실행기가 구현됐다는 뜻이 아닙니다."
+  ]
+}

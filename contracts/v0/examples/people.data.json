@@ -1,0 +1,85 @@
+{
+  "spec_version": "efantas.data/v0",
+  "run_id": "run_people",
+  "items": [
+    {
+      "kind": "detection",
+      "object_ref": {
+        "input_id": "input_people",
+        "frame_index": 0,
+        "object_id": "person_1"
+      },
+      "frame_ref": {
+        "input_id": "input_people",
+        "frame_index": 0,
+        "pts_s": 0,
+        "width": 640,
+        "height": 480
+      },
+      "role_id": "person",
+      "label": "person",
+      "bbox": [
+        10,
+        20,
+        110,
+        400
+      ],
+      "score": 0.9,
+      "score_kind": "probability",
+      "model_ref": {
+        "card_id": "fixture:person-detector",
+        "revision": "fixture-r1",
+        "runtime": "fixture",
+        "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      }
+    },
+    {
+      "kind": "detection",
+      "object_ref": {
+        "input_id": "input_people",
+        "frame_index": 0,
+        "object_id": "person_2"
+      },
+      "frame_ref": {
+        "input_id": "input_people",
+        "frame_index": 0,
+        "pts_s": 0,
+        "width": 640,
+        "height": 480
+      },
+      "role_id": "person",
+      "label": "person",
+      "bbox": [
+        300,
+        10,
+        420,
+        410
+      ],
+      "score": 0.8,
+      "score_kind": "probability",
+      "model_ref": {
+        "card_id": "fixture:person-detector",
+        "revision": "fixture-r1",
+        "runtime": "fixture",
+        "artifact_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      }
+    },
+    {
+      "kind": "count",
+      "role_id": "person",
+      "scope": "frame",
+      "value": 2,
+      "complete": true,
+      "frame_ref": {
+        "input_id": "input_people",
+        "frame_index": 0,
+        "pts_s": 0,
+        "width": 640,
+        "height": 480
+      },
+      "evidence_ids": [
+        "evidence_people"
+      ]
+    }
+  ]
+}

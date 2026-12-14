@@ -1,0 +1,10 @@
+.server-tools-intro { margin-bottom:18px; padding:20px; }
+.server-tools-intro p { color:#566b63; line-height:1.7; }
+.server-tools-intro input { width:100%; max-width:460px; margin-top:6px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; }
+.server-tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr)); gap:16px; }
+.server-tool-card { display:flex; flex-direction:column; gap:8px; padding:20px; }
+.server-tool-card .section-heading { padding:0; border:0; margin-bottom:8px; }
+.server-tool-card h2 { font-size:16px; }
+.server-tool-card p,.server-tool-card li { line-height:1.7; color:#566b63; }
+.server-tool-card ul { padding-left:18px; flex:1; }
+.server-tool-card .section-heading { flex-wrap:wrap; }

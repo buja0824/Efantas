@@ -1,0 +1,40 @@
+/* A second, hidden-from-AT copy colors the glyphs without changing the label. */
+.term-help-word { position:relative; display:inline-block; white-space:nowrap; }
+.term-help-fill { position:absolute; inset:0; pointer-events:none; color:#04866b; clip-path:inset(0 100% 0 0); }
+.term-help-fill::before { content:attr(data-label); }
+body[data-term-help=on] .term-help-word { text-decoration:underline dotted #9eafa6; text-underline-offset:4px; cursor:help; }
+body[data-term-help=on] .term-help-word:is(:hover,:focus)>.term-help-fill { clip-path:inset(0 0 0 0); transition:clip-path var(--term-help-delay,1500ms) linear; }
+.sidebar .term-help-fill { color:#94e8ba; }
+.term-help-tooltip { position:fixed; inset:auto; margin:0; width:min(340px,calc(100vw - 16px)); max-height:calc(100vh - 16px); overflow:auto; padding:17px 19px; border:1px solid #b3cfc0; border-radius:12px; background:#fcfffc; color:#233e33; box-shadow:0 9px 32px #102f362c; font-size:13px; line-height:1.7; z-index:1000; }
+.term-help-tooltip strong { display:block; color:#076653; font-size:15px; }
+.term-help-tooltip p { margin:9px 0; }
+.term-help-tooltip p+p { padding-top:9px; border-top:1px solid #dce8e0; color:#4a6256; }
+.term-help-tooltip small { font-size:11px; color:#61746b; }
+.app-settings-card { padding:24px; margin-bottom:18px; max-width:800px; }
+.settings-section-heading { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.settings-section-heading h2 { font-size:18px; }
+.settings-section-heading p { margin-top:5px; color:var(--muted); }
+.settings-delay { border-radius:20px; padding:5px 12px; background:#e3f3eb; color:#176d55; white-space:nowrap; }
+.settings-switch { display:flex; gap:20px; align-items:center; justify-content:space-between; padding:24px 0; cursor:pointer; }
+.settings-switch span { font-weight:600; min-width:0; }
+.settings-switch small { display:block; margin-top:6px; font-weight:400; color:var(--muted); }
+.settings-switch input { appearance:none; width:42px; min-width:42px; flex:0 0 42px; height:24px; min-height:24px; padding:0; margin:0; border:1px solid #869e92; border-radius:16px; background:#b4c3ba; position:relative; cursor:pointer; }
+.settings-switch input::before { content:''; position:absolute; width:18px; height:18px; border-radius:50%; background:white; top:2px; left:2px; box-shadow:0 1px 3px #1234; }
+.settings-switch input:checked { background:var(--green); border-color:var(--green); }
+.settings-switch input:checked::before { left:20px; }
+.settings-switch input:disabled { opacity:.5; cursor:wait; }
+.term-help-demo { background:#f0f6f2; border:1px solid #dde9e1; padding:19px; border-radius:10px; }
+.term-help-demo .eyebrow { display:block; margin-bottom:12px; }
+.term-help-demo p { font-size:20px; font-weight:650; margin-bottom:12px; }
+.term-demo-value { margin-left:22px; font-size:16px; color:#698074; }
+.term-help-demo small, .settings-note { color:var(--muted); font-size:12px; line-height:1.8; }
+.settings-note { margin-top:16px; }
+.settings-zoom { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:18px; }
+.settings-zoom select { width:110px; }
+.sidebar-action[aria-current=page] { background:#d6e9d7; color:#1c4637; }
+@media(prefers-reduced-motion:reduce) {
+  body[data-term-help=on] .term-help-word:is(:hover,:focus)>.term-help-fill { clip-path:inset(0 100% 0 0); }
+  body[data-term-help=on] .term-help-word[aria-describedby]>.term-help-fill { clip-path:inset(0 0 0 0); }
+}
+
+#term-help-delay { width:110px; }

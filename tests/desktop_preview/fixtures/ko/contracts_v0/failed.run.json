@@ -1,0 +1,33 @@
+{
+  "spec_version": "efantas.run/v0",
+  "run_id": "run_failed",
+  "task_id": "task_people",
+  "plan_id": "plan_people",
+  "plan_revision": 1,
+  "plan_sha256": "280b967ae25db521d48be36ff7e23a4070ad54c1ea545249b2125e29f4f55f42",
+  "command_id": "command_failed",
+  "server_instance_id": "server_fixture",
+  "device_id": "fixture-device",
+  "input_ids": [
+    "input_people"
+  ],
+  "state": "failed",
+  "readiness": {
+    "state": "ready",
+    "reasons": []
+  },
+  "quality": {
+    "confirmed": false,
+    "basis": "none",
+    "scope": "합성 계약 예제이며 실제 모델 실행·정확도 측정 결과가 아닙니다."
+  },
+  "created_at": "2026-10-08T00:00:00Z",
+  "updated_at": "2026-10-08T00:00:02Z",
+  "started_at": "2026-10-08T00:00:01Z",
+  "finished_at": "2026-10-08T00:00:02Z",
+  "error": {
+    "code": "input_decode_failed",
+    "message": "합성 예제: 이미지를 읽을 수 없습니다.",
+    "retryable": false
+  }
+}

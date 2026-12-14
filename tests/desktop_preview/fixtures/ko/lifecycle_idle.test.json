@@ -1,0 +1,16 @@
+{
+  "home_before_connecting_says_not_connected_and": {
+    "reason": "수색 중지 기능이 연결되지 않았습니다.",
+    "expected": "서버 연결 전",
+    "pattern": "수색"
+  },
+  "connected_and_idle_says_nothing_is_running": {
+    "expected": "진행 중인 작업 없음"
+  },
+  "a_running_device_search_is_still_shown": {
+    "pattern": "수색 실행 중"
+  },
+  "device_search_pages_keep_their_own_status": {
+    "expected": "수색 상태 확인 중"
+  }
+}

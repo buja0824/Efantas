@@ -1,0 +1,2432 @@
+{
+ "note": "Record of the LLMs confirmed compatible with this app, written by llm_verify.py (do not edit by hand)",
+ "entries": [
+  {
+   "id": "external:anthropic:claude-haiku-5-5",
+   "kind": "external",
+   "provider": "anthropic",
+   "model": "claude-haiku-5-5",
+   "interface": "OpenAI-compatible Chat Completions — api.anthropic.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-12-06",
+   "pipeline": "baf4a61",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 2.8,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.0,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 2.9,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.4,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 6.3,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.3,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.01885,
+    "compat": 0.005,
+    "per_interpret": 0.001257,
+    "calls": 29,
+    "unpriced_calls": 0
+   },
+   "seconds": 79.2,
+   "level": "verified"
+  },
+  {
+   "id": "external:anthropic:claude-opus-5-5",
+   "kind": "external",
+   "provider": "anthropic",
+   "model": "claude-opus-5-5",
+   "interface": "OpenAI-compatible Chat Completions — api.anthropic.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 4.0,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 3.4,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 5.4,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 4.8,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 8.1,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 5.9,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.30584,
+    "compat": 0.18425,
+    "per_interpret": 0.020389,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 124.6,
+   "level": "verified"
+  },
+  {
+   "id": "external:anthropic:claude-sonnet-4-6",
+   "kind": "external",
+   "provider": "anthropic",
+   "model": "claude-sonnet-4-6",
+   "interface": "OpenAI-compatible Chat Completions — api.anthropic.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 5.2,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 3.8,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 4.6,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 4.3,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 7.9,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 5.0,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.21443,
+    "compat": 0.10569,
+    "per_interpret": 0.014295,
+    "calls": 29,
+    "unpriced_calls": 0
+   },
+   "seconds": 139.0,
+   "level": "verified"
+  },
+  {
+   "id": "external:anthropic:claude-sonnet-5-5",
+   "kind": "external",
+   "provider": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "interface": "OpenAI-compatible Chat Completions — api.anthropic.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-12-06",
+   "pipeline": "baf4a61",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 2.8,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.6,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 3.3,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.8,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 4.1,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.1,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.31594,
+    "compat": 0.07771,
+    "per_interpret": 0.021063,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 85.4,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-2.5-flash",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 0,
+    "total": 15,
+    "avg_s": 0.4,
+    "failures": [
+     "count the people in this photo",
+     "find the car whose plate contains 7",
+     "count the cars whose plate contains 098",
+     "is there a car with plate 12-ga-3456",
+     "find the cars whose plate contains 7 or 8",
+     "find a person in a red hat and a black leather jacket",
+     "count the people without a hat",
+     "find the white car",
+     "is there a bus",
+     "How many cars are in this picture?",
+     "count the motorcycles with commercial-use models only",
+     "count the people in jeans",
+     "count the bicycles or motorcycles",
+     "what is this",
+     "find something strange in this photo"
+    ],
+    "errors": 15,
+    "error_sample": "llm_failed: null"
+   },
+   "compat": {
+    "passed": 0,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 0,
+      "total": 5,
+      "avg_s": 0.4,
+      "failures": [
+       "find a person in a black top",
+       "find a white SUV",
+       "find a person in a red hat",
+       "find a woman in glasses",
+       "find a taxi"
+      ]
+     },
+     "report": {
+      "passed": 0,
+      "total": 3,
+      "avg_s": 0.3,
+      "failures": [
+       "find a person in a black top",
+       "find a person in a black top and white trousers",
+       "find a license plate"
+      ]
+     },
+     "server_chat": {
+      "passed": 0,
+      "total": 2,
+      "avg_s": 0.3,
+      "failures": [
+       "how many matches today and from which cameras",
+       "has a red car appeared"
+      ]
+     },
+     "summary": {
+      "passed": 0,
+      "total": 1,
+      "avg_s": 0.4,
+      "failures": [
+       "summary of 8 alarms"
+      ]
+     },
+     "model_pick": {
+      "passed": 0,
+      "total": 2,
+      "avg_s": 0.3,
+      "failures": [
+       "detect car license plates",
+       "detect people and cars fast"
+      ]
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0,
+    "compat": 0,
+    "per_interpret": 0.0,
+    "calls": 0,
+    "unpriced_calls": 0
+   },
+   "seconds": 12.7,
+   "level": "failed",
+   "error_sample": "HTTPError: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features"
+  },
+  {
+   "id": "external:gemini:gemini-3-flash-preview",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3-flash-preview",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 2.3,
+    "failures": []
+   },
+   "compat": {
+    "passed": 12,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 1.8,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 4.0,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.7,
+      "failures": []
+     },
+     "summary": {
+      "passed": 0,
+      "total": 1,
+      "avg_s": 5.4,
+      "failures": [
+       "summary of 8 alarms"
+      ]
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.0,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.02911,
+    "compat": 0.02657,
+    "per_interpret": 0.001941,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 75.8,
+   "level": "usable"
+  },
+  {
+   "id": "external:gemini:gemini-3.1-flash-lite",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 14,
+    "total": 15,
+    "avg_s": 2.1,
+    "failures": [
+     "what is this"
+    ]
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.3,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 1.6,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.4,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.9,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.7,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.01876,
+    "compat": 0.01114,
+    "per_interpret": 0.001251,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 57.3,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-3.1-pro-preview",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3.1-pro-preview",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 5.8,
+    "failures": []
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 7.2,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 8.3,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 5.4,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 12.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 4.8,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.16091,
+    "compat": 0.13171,
+    "per_interpret": 0.010727,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 182.3,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-3.5-flash",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 2.0,
+    "failures": []
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 3.8,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 4.1,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.0,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 6.4,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.6,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.08727,
+    "compat": 0.09128,
+    "per_interpret": 0.005818,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 81.0,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-3.5-flash-lite",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-10-12",
+   "pipeline": "7d9145e",
+   "interpret": {
+    "passed": 14,
+    "total": 15,
+    "avg_s": 1.6,
+    "failures": [
+     "find the car whose plate contains 7"
+    ],
+    "errors": 1,
+    "error_sample": "interpretation_invalid: {\"errors\": [{\"kind\": \"json\", \"message\": \"The model did not answer with a single JSON object.\"}], \"attempts\": 2, \"model\": \"gemini-3.5-flash-lite\"}"
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 1.3,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.9,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.9,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.1,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.0,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.02308,
+    "compat": 0.0101,
+    "per_interpret": 0.001539,
+    "calls": 30,
+    "unpriced_calls": 0
+   },
+   "seconds": 39.7,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-3.6-flash",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3.6-flash",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-10-12",
+   "pipeline": "a82342a",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 2.1,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.0,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 1.8,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.5,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 2.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.0,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.08257,
+    "compat": 0.02049,
+    "per_interpret": 0.005505,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 60.7,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-3.7-flash",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3.7-flash",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.0,
+    "failures": []
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 3.4,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 2.8,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.1,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 4.1,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.2,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.03628,
+    "compat": 0.01866,
+    "per_interpret": 0.002419,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 88.5,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-3.8-flash:none",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "none"
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.2,
+    "failures": []
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.9,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 2.6,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.9,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 3.9,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.4,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.03808,
+    "compat": 0.01843,
+    "per_interpret": 0.002539,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 90.0,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-3.8-flash",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-12-06",
+   "pipeline": "baf4a61",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.5,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 3.3,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 2.9,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.6,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 4.2,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.0,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.08168,
+    "compat": 0.01795,
+    "per_interpret": 0.005445,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 95.9,
+   "level": "verified"
+  },
+  {
+   "id": "external:openai:gpt-5-mini",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-5-mini",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 14,
+    "total": 15,
+    "avg_s": 5.1,
+    "failures": [
+     "find something strange in this photo"
+    ]
+   },
+   "compat": {
+    "passed": 12,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 4.8,
+      "failures": []
+     },
+     "report": {
+      "passed": 2,
+      "total": 3,
+      "avg_s": 1.4,
+      "failures": [
+       "find a person in a black top and white trousers"
+      ]
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.3,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 9.9,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 6.2,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.0237,
+    "compat": 0.01775,
+    "per_interpret": 0.00158,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 133.8,
+   "level": "usable"
+  },
+  {
+   "id": "external:openai:gpt-5.4-mini",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-5.4-mini",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 1.3,
+    "failures": []
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 1.3,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 1.2,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.1,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.2,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.3,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.0176,
+    "compat": 0.01358,
+    "per_interpret": 0.001173,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 37.8,
+   "level": "verified"
+  },
+  {
+   "id": "external:openai:gpt-5.4-nano",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-5.4-nano",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 13,
+    "total": 15,
+    "avg_s": 1.8,
+    "failures": [
+     "is there a bus",
+     "count the bicycles or motorcycles"
+    ]
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.1,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 1.4,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.5,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 2.1,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.6,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.00607,
+    "compat": 0.00434,
+    "per_interpret": 0.000405,
+    "calls": 32,
+    "unpriced_calls": 0
+   },
+   "seconds": 51.2,
+   "level": "usable"
+  },
+  {
+   "id": "external:openai:gpt-5.5",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-5.5",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-10-09",
+   "pipeline": "932431d",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.6,
+    "failures": []
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.9,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 4.8,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.8,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 5.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.5,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.1656,
+    "compat": 0.11466,
+    "per_interpret": 0.01104,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 101.5,
+   "level": "verified"
+  },
+  {
+   "id": "external:openai:gpt-5.6-luna",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-5.6-luna",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-10-12",
+   "pipeline": "7d9145e",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.3,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.1,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 4.4,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.9,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 4.2,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.9,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.00732,
+    "compat": 0.00452,
+    "per_interpret": 0.000488,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 87.8,
+   "level": "verified"
+  },
+  {
+   "id": "external:openai:gpt-6-luna",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-6-luna",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-12-06",
+   "pipeline": "baf4a61",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 2.7,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.4,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 3.1,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.6,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 3.3,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.2,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.00353,
+    "compat": 0.00221,
+    "per_interpret": 0.000235,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 76.9,
+   "level": "verified"
+  },
+  {
+   "id": "local:gemma-4-12b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Gemma 4 12B (QAT)",
+   "hf_id": "google/gemma-4-12B-it-qat-q4_0-gguf",
+   "file": "gemma-4-12b-it-qat-q4_0.gguf",
+   "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 2.8,
+    "failures": []
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.5,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 1.3,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.1,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.4,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.4,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.9,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 92.2,
+   "vram_mb": 7844,
+   "level": "verified"
+  },
+  {
+   "id": "local:gemma-4-26b-a4b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Gemma 4 26B-A4B",
+   "hf_id": "ggml-org/gemma-4-26B-A4B-it-GGUF",
+   "file": "gemma-4-26B-A4B-it-Q4_0.gguf",
+   "revision": "bb4531cda34d1ea09d9814959ed4d5833cf2a4c8",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 14,
+    "total": 15,
+    "avg_s": 1.5,
+    "failures": [
+     "count the motorcycles with commercial-use models only"
+    ]
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 1.4,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.7,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.8,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.8,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.6,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 176.7,
+   "vram_mb": 15022,
+   "level": "verified"
+  },
+  {
+   "id": "local:gemma-4-e4b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Gemma 4 E4B (QAT)",
+   "hf_id": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+   "file": "gemma-4-E4B_q4_0-it.gguf",
+   "revision": "4b4a2c1d584be7264f87aac328a1bc739ce81b6c",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 1.8,
+    "failures": []
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 13,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 4,
+      "total": 5,
+      "avg_s": 1.7,
+      "failures": [
+       "find a person in a red hat"
+      ]
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.5,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.4,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.8,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.6,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.3,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 181.1,
+   "vram_mb": 3462,
+   "level": "usable"
+  },
+  {
+   "id": "local:ministral-3-14b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Ministral 3 14B",
+   "hf_id": "mistralai/Ministral-3-14B-Instruct-2512-GGUF",
+   "file": "Ministral-3-14B-Instruct-2512-Q4_K_M.gguf",
+   "revision": "74fac473c43357d7fb2671713608183cc72496d0",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.2,
+    "failures": []
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.0,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 1.1,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.6,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 2.2,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.5,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.7,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 88.8,
+   "vram_mb": 9372,
+   "level": "verified"
+  },
+  {
+   "id": "local:ministral-3-8b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Ministral 3 8B",
+   "hf_id": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
+   "file": "Ministral-3-8B-Instruct-2512-Q4_K_M.gguf",
+   "revision": "0102285ad796bd99af90f58de616092e5630e970",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 14,
+    "total": 15,
+    "avg_s": 2.0,
+    "failures": [
+     "is there a bus"
+    ]
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 1.3,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.6,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.1,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 2.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.4,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.4,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 140.4,
+   "vram_mb": 6326,
+   "level": "verified"
+  },
+  {
+   "id": "local:qwen2.5-1.5b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen2.5 1.5B Instruct",
+   "hf_id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+   "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+   "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 7,
+    "total": 15,
+    "avg_s": 0.9,
+    "failures": [
+     "is there a car with plate 12-ga-3456",
+     "find the cars whose plate contains 7 or 8",
+     "find a person in a red hat and a black leather jacket",
+     "count the people without a hat",
+     "is there a bus",
+     "count the people in jeans",
+     "count the bicycles or motorcycles",
+     "find something strange in this photo"
+    ]
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 8,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 1,
+      "total": 5,
+      "avg_s": 1.1,
+      "failures": [
+       "find a white SUV",
+       "find a person in a red hat",
+       "find a woman in glasses",
+       "find a taxi"
+      ]
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.4,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 1,
+      "total": 2,
+      "avg_s": 0.1,
+      "failures": [
+       "has a red car appeared"
+      ]
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.5,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 1,
+      "total": 2,
+      "avg_s": 0.2,
+      "failures": [
+       "detect car license plates"
+      ]
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.1,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 445.4,
+   "vram_mb": 1684,
+   "level": "not_recommended"
+  },
+  {
+   "id": "local:qwen2.5-7b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen2.5 7B Instruct",
+   "hf_id": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+   "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+   "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 13,
+    "total": 15,
+    "avg_s": 1.1,
+    "failures": [
+     "count the people without a hat",
+     "find something strange in this photo"
+    ]
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 12,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 3,
+      "total": 5,
+      "avg_s": 1.4,
+      "failures": [
+       "find a person in a red hat",
+       "find a taxi"
+      ]
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.6,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.2,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.3,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.9,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.2,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 162.7,
+   "vram_mb": 5222,
+   "level": "usable"
+  },
+  {
+   "id": "local:qwen3-14b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen3 14B",
+   "hf_id": "Qwen/Qwen3-14B-GGUF",
+   "file": "Qwen3-14B-Q4_K_M.gguf",
+   "revision": "530227a7d994db8eca5ab5ced2fb692b614357fd",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 2.3,
+    "failures": []
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.0,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 1.0,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.8,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 2.1,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.6,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.4,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 84.3,
+   "vram_mb": 10050,
+   "level": "verified"
+  },
+  {
+   "id": "local:qwen3-4b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen3 4B",
+   "hf_id": "Qwen/Qwen3-4B-GGUF",
+   "file": "Qwen3-4B-Q4_K_M.gguf",
+   "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 9,
+    "total": 15,
+    "avg_s": 1.6,
+    "failures": [
+     "count the cars whose plate contains 098",
+     "is there a car with plate 12-ga-3456",
+     "find the cars whose plate contains 7 or 8",
+     "find a person in a red hat and a black leather jacket",
+     "count the motorcycles with commercial-use models only",
+     "find something strange in this photo"
+    ]
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 12,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 4,
+      "total": 5,
+      "avg_s": 0.9,
+      "failures": [
+       "find a person in a red hat"
+      ]
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.5,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.5,
+      "failures": []
+     },
+     "summary": {
+      "passed": 0,
+      "total": 1,
+      "avg_s": 0.5,
+      "failures": [
+       "summary of 8 alarms"
+      ]
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.9,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.2,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 240.3,
+   "vram_mb": 4064,
+   "level": "not_recommended"
+  },
+  {
+   "id": "local:qwen3-8b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen3 8B",
+   "hf_id": "Qwen/Qwen3-8B-GGUF",
+   "file": "Qwen3-8B-Q4_K_M.gguf",
+   "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 14,
+    "total": 15,
+    "avg_s": 1.3,
+    "failures": [
+     "count the people in jeans"
+    ]
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 13,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 4,
+      "total": 5,
+      "avg_s": 1.3,
+      "failures": [
+       "find a person in a red hat"
+      ]
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.7,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.6,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.8,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.8,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.3,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 158.1,
+   "vram_mb": 6172,
+   "level": "usable"
+  },
+  {
+   "id": "local:qwen3.5-4b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen3.5 4B",
+   "hf_id": "unsloth/Qwen3.5-4B-GGUF",
+   "file": "Qwen3.5-4B-Q4_K_M.gguf",
+   "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 11,
+    "total": 15,
+    "avg_s": 1.4,
+    "failures": [
+     "is there a car with plate 12-ga-3456",
+     "find the cars whose plate contains 7 or 8",
+     "find the white car",
+     "count the motorcycles with commercial-use models only"
+    ]
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 12,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 1.1,
+      "failures": []
+     },
+     "report": {
+      "passed": 2,
+      "total": 3,
+      "avg_s": 0.5,
+      "failures": [
+       "find a person in a black top and white trousers"
+      ]
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.7,
+      "failures": []
+     },
+     "summary": {
+      "passed": 0,
+      "total": 1,
+      "avg_s": 0.9,
+      "failures": [
+       "summary of 8 alarms"
+      ]
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.6,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.3,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 209.0,
+   "vram_mb": 3454,
+   "level": "not_recommended"
+  },
+  {
+   "id": "local:qwen3.5-9b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen3.5 9B",
+   "hf_id": "unsloth/Qwen3.5-9B-GGUF",
+   "file": "Qwen3.5-9B-Q4_K_M.gguf",
+   "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 1.4,
+    "failures": []
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 1.4,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.7,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 1.3,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.2,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.9,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.4,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 129.6,
+   "vram_mb": 5748,
+   "level": "verified"
+  },
+  {
+   "id": "local:qwen3.6-35b-a3b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen3.6 35B-A3B",
+   "hf_id": "ggml-org/Qwen3.6-35B-A3B-GGUF",
+   "file": "Qwen3.6-35B-A3B-Q4_K_M.gguf",
+   "revision": "baec3ebee244827cda0f4557eafa8b28f7545fa6",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 1.4,
+    "failures": []
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 1.2,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.7,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.7,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.4,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.9,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.4,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 165.7,
+   "vram_mb": 20024,
+   "level": "verified"
+  },
+  {
+   "id": "local:qwen3.8-27b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "Qwen3.8 27B",
+   "hf_id": "ggml-org/Qwen3.8-27B-GGUF",
+   "file": "Qwen3.8-27B-Q4_K_M.gguf",
+   "revision": "71bc7b627595dc8a91039addd9c791ae548d6747",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 7.1,
+    "failures": []
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 5.2,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 2.5,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.8,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 5.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.1,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 1.1,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 39.0,
+   "vram_mb": 18682,
+   "level": "verified"
+  },
+  {
+   "id": "local:gpt-oss-20b",
+   "kind": "local",
+   "provider": "llama.cpp",
+   "model": "gpt-oss 20b",
+   "hf_id": "ggml-org/gpt-oss-20b-GGUF",
+   "file": "gpt-oss-20b-MXFP4.gguf",
+   "revision": "ef9b12f2ff56c69cf32153a02784e7a3c88bf524",
+   "license": "apache-2.0",
+   "interface": "llama.cpp llama-server (OpenAI-compatible, generation grammar)",
+   "settings": {
+    "runtime": "llama.cpp b11499",
+    "ctx": 8192,
+    "device": "NVIDIA GeForce RTX 4090"
+   },
+   "date": "2026-10-09",
+   "pipeline": null,
+   "interpret": {
+    "passed": 14,
+    "total": 15,
+    "avg_s": 0.9,
+    "failures": [
+     "is there a car with plate 12-ga-3456"
+    ]
+   },
+   "compat": {
+    "date": "2026-10-09",
+    "passed": 14,
+    "total": 14,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 0.6,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 0.4,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.6,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.7,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 0.6,
+      "failures": []
+     },
+     "edge_alert": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 0.3,
+      "failures": []
+     }
+    }
+   },
+   "speed_tok_s": 230.0,
+   "vram_mb": 11730,
+   "level": "verified"
+  }
+ ],
+ "updated": "2026-12-06"
+}

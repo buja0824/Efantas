@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-ops-i18n="p5.ops.c1b66eae754686">Efantas Ops — ⑥ Review</title>
+<link rel="stylesheet" href="/static/styles.css?v=20260909a">
+<script src="/static/desktop/locales/en.js"></script>
+<script src="/static/desktop/locales/ko.js"></script>
+<script src="/static/desktop/locales/catalog.js"></script>
+<script src="/static/desktop/locale.js"></script>
+<script src="/static/legacy-locale.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Efantas <span>Ops</span></div>
+  <nav>
+    <a href="/"><!--ops-i18n:p5.ops.034999faab0545-->Home</a>
+    <a href="/search"><!--ops-i18n:p5.ops.c82fdab17ea8bd-->① Search/commands</a>
+    <a href="/monitor"><!--ops-i18n:p5.ops.1d23e165e2c595-->② Live monitor</a>
+    <a href="/logs"><!--ops-i18n:p5.ops.6633a3890a561f-->③ Logs·Chat</a>
+    <a href="/device"><!--ops-i18n:p5.ops.8317c34855d59e-->④ Device control</a>
+    <a href="/offline"><!--ops-i18n:p5.ops.51290df6a9985c-->⑤ Recorded analysis</a>
+    <a class="active" href="/review"><!--ops-i18n:p5.ops.7bc734e047d15f-->⑥ Review</a>
+  </nav>
+  <div class="meta" id="meta"><!--ops-i18n:p5.ops.4c320564746fe3-->Loading collection sessions…</div>
+  <select aria-label="Language" id="ops-language"><option value="en">English</option><option value="ko">Korean</option></select>
+</header>
+
+<main class="grid review">
+  <section class="panel">
+    <h2><!--ops-i18n:p5.ops.11f2c3eda42afd-->Collection sessions <small id="smeta"></small></h2>
+    <div id="sessions" class="rows"></div>
+    <h2><!--ops-i18n:p5.ops.67c48cf5a17fb8-->People (segments) <small id="segmeta"></small></h2>
+    <div class="row wrap" style="margin-bottom:6px">
+      <label class="chk"><input type="checkbox" id="f-unlabeled" checked><!--ops-i18n:p5.ops.9043d64b8a1e10--> Not reviewed only</label>
+      <label class="chk"><input type="checkbox" id="f-pairs"><!--ops-i18n:p5.ops.b4f089fb7e43d3--> Beside-vehicle candidates only</label>
+      <label class="chk"><input type="checkbox" id="f-riding"><!--ops-i18n:p5.ops.f98183a9bfbae8--> Only those the system saw as "riding"</label>
+      <label class="chk"><input type="checkbox" id="f-review"><!--ops-i18n:p5.ops.92cb40c492acc0--> Needs re-review only (someone else mixed in)</label>
+      <label><!--ops-i18n:p5.ops.65b10fe00be62c-->Minimum frames <input id="f-frames" type="number" value="10" min="1" size="3" data-ops-i18n-title="p5.ops.ad6eb0ee0f9301" title="Hide people seen in fewer frames than this"></label>
+    </div>
+    <div id="segments" class="rows seglist"></div>
+  </section>
+
+  <section class="panel">
+    <h2><!--ops-i18n:p5.ops.03fdfd31ca6f31-->Segment review <small id="cmeta"></small></h2>
+    <div id="card" class="muted"><!--ops-i18n:p5.ops.f8c5c7ecab617f-->Choose a session and a person (segment) on the left. For each person (segment), answer questions 1–4 and save. Shortcuts: 1·2·3·0 answer, S save and next, N skip</div>
+    <div id="strip" class="strip"></div>
+    <div id="crops" class="cropsrow"></div>
+    <form id="lab" class="labform" autocomplete="off" hidden>
+      <div class="q">
+        <div class="qh">1. <b><!--ops-i18n:p5.ops.9c724be92054d5-->The person in the red box</b><!--ops-i18n:p5.ops.73372c261df42a-->: what are they doing now? <span class="muted"><!--ops-i18n:p5.ops.836a06420c8eda-->(required · the red box in the photos above and the crops below show the same person)</span></div>
+        <div class="qopts">
+          <label class="opt"><input type="radio" name="label" value="rider"><span><!--ops-i18n:p5.ops.95791c04f7fcfb-->🛵 Motorbike or bicycle: <b><!--ops-i18n:p5.ops.1c2b07cf22376d-->Riding</b></span><small><!--ops-i18n:p5.ops.c757f47bbbb483-->Here when seated in the saddle, even standing with feet on the ground · shortcut 1</small></label>
+          <label class="opt"><input type="radio" name="label" value="not_riding"><span>🚶 <b><!--ops-i18n:p5.ops.1609cc50a1cce1-->Walking or standing</b></span><small><!--ops-i18n:p5.ops.459ea98f2ba5e6-->Here when not riding, even with a vehicle beside · shortcut 2</small></label>
+          <label class="opt"><input type="radio" name="label" value="unknown"><span>❓ <b><!--ops-i18n:p5.ops.dde574ea72941e-->Unknown</b></span><small><!--ops-i18n:p5.ops.8f58876e4e1231-->Occluded · too small · getting on/off · shortcut 3</small></label>
+          <label class="opt"><input type="radio" name="label" value="invalid_detection"><span>✖ <b><!--ops-i18n:p5.ops.90fe16cca4015f-->Not a person</b></span><small><!--ops-i18n:p5.ops.f247b6d6afecc6-->A sign, a mannequin or part of a motorbike detected as a person by mistake · shortcut 0</small></label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="qh"><!--ops-i18n:p5.ops.a3c77e2521de07-->2. Anything unusual? <span class="muted"><!--ops-i18n:p5.ops.18ad25d88d44ab-->(check only what applies)</span></div>
+        <div class="qopts small">
+          <label class="chk"><input type="checkbox" name="tag" value="passenger"><!--ops-i18n:p5.ops.887429ac9e64e1--> A passenger on the back seat</label>
+          <label class="chk"><input type="checkbox" name="tag" value="bicycle"><!--ops-i18n:p5.ops.cf242b0182cc5b--> A bicycle, not a motorbike</label>
+          <label class="chk"><input type="checkbox" name="tag" value="pushing"><!--ops-i18n:p5.ops.06e679b1a1f3cc--> Pushing it alongside, not riding</label>
+          <label class="chk"><input type="checkbox" name="tag" value="transition"><!--ops-i18n:p5.ops.0ae105122ee4d2--> Getting on or off</label>
+          <label class="chk"><input type="checkbox" name="tag" value="occluded"><!--ops-i18n:p5.ops.977708745e65ac--> The motorbike is hidden, but the photos before and after show they are riding</label>
+          <label class="chk"><input type="checkbox" name="tag" value="out_of_scope"><!--ops-i18n:p5.ops.2e493c4938e819--> Out of scope this time (a passenger inside a car, a wheelchair, …)</label>
+          <label class="chk warn"><input type="checkbox" name="tag" value="identity_mixed"><!--ops-i18n:p5.ops.b76b9599d13a32--> Among the photos, <b><!--ops-i18n:p5.ops.97997b6819824a-->someone else is mixed in</b><!--ops-i18n:p5.ops.00a58dfd08df2f--> (the person differs between photos — click the crops above to exclude those photos, and label by the main person)</label>
+          <label class="chk warn"><input type="checkbox" name="tag" value="multi_person"> <b><!--ops-i18n:p5.ops.a31a9ed1d334f1-->Two or more people in one box</b><!--ops-i18n:p5.ops.5198fc47c2a485--> (in every photo — if both do the same thing, use that label; if not, 'Unknown')</label>
+          <label class="chk warn"><input type="checkbox" name="tag" value="context_insufficient"> <b><!--ops-i18n:p5.ops.324a1bb29263fe-->Not enough photos</b><!--ops-i18n:p5.ops.0b7cd5f8b577af--> to judge (the pictures are at fault, not an ambiguous scene)</label>
+        </div>
+        <div class="row" style="margin-top:8px"><label style="flex:1 1 auto"><!--ops-i18n:p5.ops.3ed8da6177250f-->Other notes <input id="l-note" style="width:100%" data-ops-i18n-placeholder="p5.ops.8d209fff60c443" placeholder="Anything not listed above — e.g. a rider with a delivery bag in photo B, crop 3 is someone else, the photos are too dark…"></label></div>
+      </div>
+      <div class="q">
+        <div class="qh"><!--ops-i18n:p5.ops.3dd315a6daf188-->3. How did you decide?</div>
+        <div class="qopts small">
+          <label class="chk"><input type="radio" name="vis" value="visible" checked><!--ops-i18n:p5.ops.8affc1c029a059--> The crops alone were enough</label>
+          <label class="chk"><input type="radio" name="vis" value="occluded"><!--ops-i18n:p5.ops.7e9ee6cb4433cc--> I needed the photos before and after (the strip above)</label>
+          <label class="chk"><input type="radio" name="vis" value="low_res"><!--ops-i18n:p5.ops.b07e3783267cdb--> Too small; I could barely decide</label>
+        </div>
+      </div>
+      <div class="q" id="pairs-q">
+        <div class="qh"><!--ops-i18n:p5.ops.b93f222680b13d-->4. Is this person <b><!--ops-i18n:p5.ops.f8b4ab9b7c44fc-->right at the side</b><!--ops-i18n:p5.ops.ec651c29d93823--> of the vehicles below? <span class="muted"><!--ops-i18n:p5.ops.ef8c5a8cb2237f-->(answer for each vehicle · "beside" = next to the vehicle's flank on the same ground · only in front of or behind it in the same lane is "No" · the motorbike they ride is also "No" · if overlap hides the real distance, "Not sure")</span></div>
+        <div id="pairs" class="pairs"></div>
+      </div>
+      <details class="adv">
+        <summary><!--ops-i18n:p5.ops.35a64aa3ca0aec-->Advanced (usually left alone — segment times · track numbers · reason)</summary>
+        <div class="row wrap">
+          <label><!--ops-i18n:p5.ops.4b7f29f74eb49f-->Start (s) <input id="l-start" type="number" step="any" size="7"></label>
+          <label><!--ops-i18n:p5.ops.ccc9839d4ffac2-->End (s) <input id="l-end" type="number" step="any" size="7"></label>
+          <label><!--ops-i18n:p5.ops.4cd4f543d95102-->Track numbers <input id="l-tracks" size="18" data-ops-i18n-title="p5.ops.72725eeb672e27" title="Comma-separated — remove to split, add to merge"></label>
+          <label><!--ops-i18n:p5.ops.aee32e61ff9f48-->Memo (for reviewers) <input id="l-reason" size="24"></label>
+          <button type="button" id="b-split" class="ghost" data-ops-i18n-title="p5.ops.286e39ab0bde42" title="Keep only the first track and move the rest to a new segment"><!--ops-i18n:p5.ops.791c3767ca0269-->Someone else is mixed into this segment → split</button>
+        </div>
+        <div id="advinfo" class="muted" style="font-size:12px"></div>
+      </details>
+      <div class="row wrap actions">
+        <button type="submit"><!--ops-i18n:p5.ops.75bdb3f8a8221c-->Save and next (S)</button>
+        <button type="button" id="b-next" class="ghost"><!--ops-i18n:p5.ops.eaad0cf3f6acd1-->Skip (N)</button>
+        <button type="button" id="b-del" class="ghost"><!--ops-i18n:p5.ops.d077a8075c4577-->Remove label</button>
+        <span id="lstat" class="muted"></span>
+      </div>
+    </form>
+  </section>
+</main>
+<div id="zoom" class="zoom" hidden><div class="cap"></div><canvas></canvas><div class="muted" style="font-size:12px"><!--ops-i18n:p5.ops.e4f8442ff3b900-->Click anywhere or press Esc to close</div></div>
+<script src="/static/review.js?v=20261023a"></script>
+</body>
+</html>

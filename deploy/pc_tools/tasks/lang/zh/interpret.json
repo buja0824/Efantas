@@ -1,0 +1,18 @@
+{
+ "_about": "The words of this language in the mixed-language lists of tasks/interpret.py (the other languages' words are in tasks/lang/<language>/interpret.json under the same key; the code joins them in the order ko, en, ja, zh, es, fr, ru, ar).",
+ "gendered_concepts": {
+  "woman": [
+   "女人",
+   "女士",
+   "女的"
+  ],
+  "man": [
+   "男人",
+   "男士",
+   "男的"
+  ]
+ },
+ "plate_words": [
+  "牌"
+ ]
+}

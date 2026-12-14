@@ -1,0 +1,25 @@
+{
+  "spec_version": "efantas.data/v0",
+  "run_id": "run_outfit",
+  "items": [
+    {
+      "kind": "attribute",
+      "condition_id": "beanie",
+      "object_ref": {
+        "input_id": "input_outfit",
+        "frame_index": 1,
+        "object_id": "person_a"
+      },
+      "attribute": "headwear.type",
+      "value": null,
+      "truth": "unknown",
+      "model_ref": {
+        "card_id": "fixture:attribute",
+        "revision": "fixture-r1",
+        "runtime": "fixture"
+      },
+      "reason": "The head region is occluded.",
+      "reason_code": "occluded"
+    }
+  ]
+}

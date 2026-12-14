@@ -1,0 +1,9 @@
+{
+  "shared": {
+    "error": "ValueError: 승인되지 않은 후보: exception-secret /private/model.json",
+    "text": "ValueError: 승인되지 않은 후보: exception-secret"
+  },
+  "a_structured_invalid_code_overrides_misleading_unapproved": {
+    "failed_text": "ValueError: 승인되지 않은 후보: /private-do-not-store/model.json"
+  }
+}

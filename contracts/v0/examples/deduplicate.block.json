@@ -1,0 +1,38 @@
+{
+  "spec_version": "efantas.block/v0",
+  "block_id": "objects.deduplicate",
+  "block_version": "0.1.0",
+  "description": "Synthetic capability-list example: objects.deduplicate",
+  "inputs": [
+    {
+      "name": "objects",
+      "type": "objects",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "objects",
+      "type": "objects"
+    }
+  ],
+  "params_schema": {
+    "type": "object",
+    "properties": {
+      "iou_threshold": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": [
+      "iou_threshold"
+    ],
+    "additionalProperties": false
+  },
+  "model_required": false,
+  "implemented": true,
+  "limitations": [
+    "This is a synthetic contract example. It does not mean a new executor has been implemented in this repository."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "partial_drafts_survive_reload_normalized_origins_share": {
+    "update_text": "아직 용도를 결정하지 않음",
+    "expected": "아직 용도를 결정하지 않음",
+    "text": "모델 이름",
+    "text_2": "모델 계열",
+    "text_3": "용도"
+  },
+  "storage_failure_never_advances_saved_time_or": {
+    "pattern": "저장하지 못했습니다"
+  },
+  "new_families_and_tasks_remain_editable_and": {
+    "pattern": "새 계열도 초안으로 보관"
+  },
+  "fresh_adapter_metadata_is_descriptive_aux_is": {
+    "pattern": "모델 자체의 호환성, 내보내기, 배포 가능 여부는 별도",
+    "pattern_2": "독립 실행 단계가 아닙니다",
+    "pattern_3": "현재 어댑터 목록을 확인할 수 없습니다"
+  },
+  "existing_cards_are_reported_without_changing_the": {
+    "pattern": "같은 ID의 카드가 서버 목록에 있습니다",
+    "pattern_2": "마지막 수신 목록"
+  },
+  "source_specific_inputs_keep_memos_hf_format": {
+    "pattern": "학습 결과 위치",
+    "pattern_2": "NGC 모델 위치"
+  },
+  "shared": {
+    "message": "조회 완료"
+  },
+  "preparation_is_explicit_deduplicated_while_loading_and": {
+    "pattern": "내 입력.*출처에서 확인.*등록 예정값",
+    "pattern_2": "새 모델 등록 기능을 선택"
+  },
+  "registration_requires_enabled_capability_and_explicit_confirmation": {
+    "pattern": "등록한 카드 보기"
+  }
+}

@@ -1,0 +1,241 @@
+/* Shared reading rules. Keep diagram coordinates and input hit areas unchanged. */
+:root {
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", "Noto Sans Mono CJK KR", monospace;
+  --muted: #586c60;
+  font-family: var(--font-ui);
+}
+
+body {
+  font-family: var(--font-ui);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+button, input, select, textarea { font-family: var(--font-ui); letter-spacing: 0; }
+
+/* The body stays readable when a pane becomes narrow. Text wraps instead of shrinking. */
+#main { font-size: 15px; line-height: 1.75; }
+#main :is(h1, h2, h3, h4, h5) {
+  letter-spacing: 0;
+  font-weight: 700;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main h1, #main .page-heading h1 { font-size: clamp(26px, 2.25vw, 32px); line-height: 1.45; }
+#main[data-pane-size="compact"] h1 { font-size: 26px; }
+#main h2 { font-size: 20px; line-height: 1.55; }
+#main h3 { font-size: 17px; line-height: 1.6; }
+#main :is(h4, h5) { font-size: 15px; line-height: 1.65; }
+#main :is(p, li, dd, label, legend, summary) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main p:where(:not(.pt-answer-summary, .pt-request, .pt-read-text)) {
+  font-size: 15px;
+  line-height: 1.75;
+}
+#main :is(.page-heading, .section-heading, .settings-section-heading) p {
+  margin-top: 10px;
+  max-width: 76ch;
+}
+#main :is(.page-heading, .section-heading, .settings-section-heading) {
+  column-gap: 20px;
+  row-gap: 12px;
+}
+#main :is(.pt-section, .pt-card, .td-section, .td-card, .app-settings-card,
+  .llm-setup-card, .llm-local-card, .prompt-interpretation, .prompt-validation) > h3 {
+  margin-bottom: 14px;
+}
+#main :is(.pt-card, .td-card, .pt-node, .discovery-model) > h4 { margin-bottom: 10px; }
+
+/* Space follows actual paragraphs and explanations, not every element in a grid. */
+#main :is(.pt-section, .pt-card, .pt-status, .pt-error, .td-section, .td-card,
+  .app-settings-card, .llm-setup-card, .llm-local-card, .prompt-interpretation,
+  .prompt-validation, .prompt-choices, .prompt-plan) > p + p { margin-top: 12px; }
+#main :is(.pt-section, .pt-card, .pt-status, .pt-error, .td-section, .td-card,
+  .app-settings-card, .llm-setup-card, .llm-local-card, .prompt-launcher,
+  .prompt-interpretation, .prompt-validation) > p { max-width: 76ch; }
+#main :is(.pt-events, .pt-conditions, .pt-segment-list, .pt-interpretation-warnings,
+  .query-coverage-warnings, .query-preview-requirements, .td-section, .prompt-history) li {
+  line-height: 1.8;
+}
+#main :is(.pt-conditions, .pt-interpretation-warnings, .query-coverage-warnings,
+  .query-preview-requirements, .td-section, .prompt-history) li + li { margin-top: 10px; }
+#main :is(.pt-facts, .td-facts, .llm-local-facts, .te-model-facts, .operation-facts, .registration-prepared dl) {
+  font-size: 14px;
+  line-height: 1.75;
+  row-gap: 10px;
+}
+#main :is(.pt-facts, .td-facts, .operation-facts) dt { color: #53665d; }
+#main :is(.pt-facts, .td-facts, .llm-local-facts, .te-model-facts) :is(dt, dd) {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Panel width, rather than desktop width, determines how facts can be read. */
+#main[data-pane-size="compact"] :is(.pt-facts, .td-facts, .llm-local-facts) {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 4px;
+}
+#main[data-pane-size="compact"] :is(.pt-facts, .td-facts, .llm-local-facts) dd {
+  margin-bottom: 12px;
+}
+#main[data-pane-size="compact"] .te-model-facts > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-block: 12px;
+}
+#main[data-pane-size="compact"] .pt-stage > summary {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#main[data-pane-size="compact"] .pt-stage > summary > .pt-badge {
+  margin-left: 41px;
+}
+
+/* Labels belong to their field. Checkbox and switch alignment keep their own rules. */
+#main :is(.field-label, .photo-tasks label, .app-settings-card label,
+  .prompt-source label, .discovery-filter label, .llm-local-card label) {
+  font-size: 14px;
+  line-height: 1.7;
+}
+#main .field-label { margin-top: 18px; margin-bottom: 8px; }
+#main .photo-tasks label { margin-top: 18px; margin-bottom: 9px; }
+#main :is(input, select, textarea):where(:not([type="checkbox"], [type="radio"], [type="range"])) {
+  font-size: 15px;
+  line-height: 1.7;
+}
+#main textarea { line-height: 1.8; }
+#main input::placeholder, #main textarea::placeholder { color: #627568; opacity: 1; }
+#main :is(.field-help, .settings-note, .sample-note, .pt-muted, .pt-reason,
+  .td-help, .panel-layout-note, .input-meta, .prompt-source, .prompt-launcher small,
+  .prompt-backnav small, .prompt-models small, .discovery-model p, .model-discovery small,
+  .wb-feature p, .wb-input-note, .wb-catalog-note, .wb-all-features summary small) {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+#main :is(.field-help, .sample-note) { margin-top: 9px; }
+#main :is(.settings-note, .panel-layout-note) { margin-top: 14px; }
+#main :is(small, .field-help, .settings-note, .sample-note, .eyebrow) { font-size: 13px; line-height: 1.75; }
+#main :is(.eyebrow, .process-label, .wb-overline) { font-size: 13px; letter-spacing: 0; }
+#main :is(.button, .quiet-link, .pt-view-link, .photo-tasks button) {
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main :is(.badge, .pt-badge, .td-badge, .guide-kind, .wb-pill, .wb-role-chip,
+  .model-origin, .llm-local-badge) { font-size: 12px; line-height: 1.6; }
+
+/* Explanations wrap by Korean words; identifiers and source code may break anywhere. */
+#main :is(code, pre, kbd, samp), .assistant-compose pre {
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 1.75;
+  letter-spacing: 0;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+#main pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
+#main :is(.gc-model-full, .prompt-models p, .discovery-model h4, .model-id) {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+/* Diagram node dimensions are fixed. Do not scale their in-node typography. */
+#main .gc-node { font-size: 14px; line-height: 1.45; }
+#main .gc-node :is(.gc-kind, small) { font-size: 12px; line-height: 1.45; }
+#main .gc-node .model-origin { font-size: 10px; line-height: 1.4; }
+
+/* The important answer and the current action stand apart from supporting text. */
+#main .photo-tasks .pt-answer-summary { font-size: 18px; line-height: 1.8; margin: 14px 0 18px; }
+#main .photo-tasks :is(.pt-request, .pt-read-text) { font-size: 16px; line-height: 1.8; }
+#main .prompt-now h2 { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.55; }
+#main .prompt-now p, #main .process-guide p { max-width: 76ch; }
+#main :is(.pt-stage-heading small, .pt-step-nav small) {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+#main .pt-stage-heading small { margin-top: 8px; word-break: keep-all; overflow-wrap: anywhere; }
+#main :is(.pt-section, .pt-card, .td-card) > p:last-child { margin-bottom: 0; }
+#main :is(.pt-check, .gc-accept, .prompt-discover-toggle) {
+  line-height: 1.75;
+  column-gap: 10px;
+  text-align: left;
+}
+#main :is(.pt-check, .gc-accept, .prompt-discover-toggle) > span {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main :is(.pt-check, .gc-accept, .prompt-discover-toggle) input[type="checkbox"] {
+  min-width: 18px;
+  min-height: 18px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  flex-shrink: 0;
+}
+#main .ac-consent input[type="checkbox"] {
+  min-width: 17px;
+  min-height: 17px;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+}
+
+#main :is(.ac-preview-note, .ac-region-fields p, .ac-start-row span, .ac-frame-count) {
+  font-size: 13px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ac-global, .ac-global .button { font-size: 13px; line-height: 1.7; }
+.sidebar :is(.nav-caption, .workspace-tag small, .sidebar-foot, .role-fold,
+  .role-outline button, .role-outline button small, .workspace-nav-section > summary),
+.breadcrumb, .connection-label, .status-bar { font-size: 13px; line-height: 1.7; }
+body[data-app-narrow="true"] .connection-label { font-size: 13px; }
+.work-terminal :is(.terminal-caption, .work-pane-heading > span),
+.execution-summary small { font-size: 13px !important; }
+
+/* Chat is another reading pane, rather than a compact log. */
+#assistant-panel { font-size: 14px; line-height: 1.75; }
+#assistant-panel .assistant-message { font-size: 14px; margin-bottom: 16px; padding: 14px; }
+#assistant-panel .assistant-message :is(p, blockquote) {
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#assistant-panel .assistant-message :is(strong, .button) { font-size: 13px; }
+#assistant-panel :is(.assistant-empty, .assistant-connection p, .assistant-connection small,
+  .assistant-compose small, .assistant-compose details) { font-size: 13px; line-height: 1.75; }
+#assistant-panel :is(.assistant-connection, .assistant-empty) { color: var(--muted); }
+#assistant-panel .assistant-compose textarea { font-size: 14px; line-height: 1.8; }
+#assistant-panel :is(.assistant-connection strong, .assistant-purpose label, .assistant-buttons .button) {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Navigation remains compact, while the two lower panes keep different text styles. */
+.sidebar :is(nav a, .role-outline button, .sidebar-action) { line-height: 1.65; }
+.sidebar :is(.brand, .workspace-nav-section > summary) { letter-spacing: 0; }
+.sidebar nav a, .sidebar .role-outline button > span { word-break: keep-all; overflow-wrap: anywhere; }
+.work-guidance { font-family: var(--font-ui); font-size: 14px; line-height: 1.75; }
+.work-guidance p { font-size: 14px; line-height: 1.8; }
+.work-guidance :is(.work-options, small) { font-size: 13px; line-height: 1.75; }
+.work-terminal, .work-terminal :is(p, time, code, .terminal-lines) {
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+.work-terminal p.terminal-current { font-size: 14px; line-height: 1.8; }
+
+@media (max-width: 800px) {
+  #main .page-heading { align-items: flex-start; }
+  #main .photo-tasks > .page-heading { flex-direction: column; }
+  #main :is(.pt-stage-heading small, .pt-facts dd, .td-facts dd) { line-height: 1.8; }
+}

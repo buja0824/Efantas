@@ -1,0 +1,39 @@
+{
+  "photo_status_and_stop_are_independent_from": {
+    "expected": "사진 분석 중",
+    "expected_2": "■ 사진 분석 중지"
+  },
+  "photo_stop_requires_current_active_run_and": {
+    "pattern": "취소 처리 중",
+    "pattern_2": "서버에 연결",
+    "pattern_3": "해석한 요청을 확인"
+  },
+  "legacy_route_retains_recovery_deployment_and_stop": {
+    "status_message": "러너 재기동 대기",
+    "deploy_cancel_message": "배포 확인",
+    "expected": "수색 자동 복구 중 · 배포 확인"
+  },
+  "bridge_updates_and_hash_changes_repaint_cached": {
+    "expected": "수색 실행 중",
+    "expected_2": "사진 분석 중",
+    "pattern": "사진 분석 취소 처리 중",
+    "label": "화면",
+    "pattern_2": "화면 전달 중",
+    "expected_3": "수색 상태 확인 중"
+  },
+  "recovered_video_history_waits_for_connection_checks": {
+    "pattern": "영상 분석 서버 확인 중",
+    "expected": "■ 영상 분석 중지"
+  },
+  "live_camera_and_screen_keep_video_status": {
+    "expected": "영상 분석 중",
+    "expected_2": "■ 영상 분석 중지",
+    "pattern": "영상 분석 서버 확인 중"
+  },
+  "all_common_workspace_routes_retain_the_common": {
+    "pattern": "분석"
+  },
+  "home_offers_the_common_cancel_scope_and": {
+    "pattern": "기기 수색도 실행 중"
+  }
+}
