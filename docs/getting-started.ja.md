@@ -1,6 +1,8 @@
 [English](getting-started.md) | [한국어](getting-started.ko.md) | [日本語](getting-started.ja.md)
 
-# Efantasを使い始める
+# ソースから始める
+
+ソースコードから、ターミナルのコマンドでEfantasを起動します。GitHub Releasesのファイル1つでアプリをインストールする場合は、[インストーラーで始める](install-from-release.ja.md)を参照してください。
 
 モデルをインストールする前に、分析を実行する機器を選択してください。デスクトップアプリと分析サーバーは、別々のPCで実行できます。
 
@@ -18,11 +20,20 @@
 
 ## 始める前に
 
-Ubuntuでは、次のシステムパッケージを先にインストールしてください。手順1から `python3-venv` と `libxcb-cursor0`（ソースアプリの Qt ウィンドウ）が必要で、残りは手順2のサーバーのインストールに必要です。
+Ubuntuでは、次のシステムパッケージを先にインストールしてください。`git` はソースの取得に、`python3-venv` と `libxcb-cursor0`（ソースアプリの Qt ウィンドウ）は手順1から必要で、残りは手順2のサーバーのインストールに必要です。
 
 ```bash
-sudo apt install -y build-essential psmisc python3-venv libxcb-cursor0 python3-pip python3-dev curl
+sudo apt install -y build-essential psmisc python3-venv libxcb-cursor0 python3-pip python3-dev curl git
 ```
+
+次にソースを取得し、以降のコマンドはそのフォルダー（リポジトリのルート）で実行してください。リポジトリのアドレスは、リポジトリページの **Code** ボタンからコピーします。
+
+```bash
+git clone <リポジトリのアドレス>
+cd Efantas
+```
+
+gitがない場合は、[Releases](../../../releases)からソースコードのアーカイブをダウンロードして展開し、そのフォルダーを開いてください。
 
 ## 1. デスクトップアプリを起動する
 

@@ -6,7 +6,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md)
 
-**[Official website: efantas.ai](https://efantas.ai)** · [Quick start](docs/getting-started.md) · [Documentation](docs/README.md)
+**[Official website: efantas.ai](https://efantas.ai)** · [Install with the installer](docs/install-from-release.md) · [Start from source](docs/getting-started.md) · [Documentation](docs/README.md)
 
 Describe a task, review its model/processing plan, and inspect results with evidence. Efantas is an open-source desktop app and MCP toolset built around shared task and run records.
 
@@ -20,20 +20,16 @@ Describe a task, review its model/processing plan, and inspect results with evid
 | Find vehicles with 7 in the plate | Detection → OCR → text condition |
 | Find a person matching several clothing conditions | Detection → attributes on the same object |
 
-## Try the source app
+## Get started
 
-Ubuntu example. An analysis server and prepared models are needed for actual inference.
+Choose one of two ways on Ubuntu Linux.
 
-```bash
-sudo apt install -y python3-venv libxcb-cursor0
-python3 -m venv .venv-desktop
-.venv-desktop/bin/python -m pip install -r deploy/desktop_preview/requirements.txt
-.venv-desktop/bin/python deploy/desktop_preview/launch.py
-```
+| Way | What it does | Guide |
+|---|---|---|
+| Release installer | Installs the app and its analysis tools with one file from [GitHub Releases](../../releases) (x86_64). | [Install with the release installer](docs/install-from-release.md) |
+| Source code | Runs the app and the analysis server from this repository with terminal commands. | [Start from source](docs/getting-started.md) |
 
-## Downloads
-
-Efantas is under active development. This repository provides the source code. Starting with 0.95.0, GitHub Releases also carry an Ubuntu installer (x86_64) together with the source code of the libraries bundled in the app (Qt, PySide6/shiboken6, FFmpeg, ICU and the Ubuntu system libraries); installers are also planned for efantas.ai. Check the published OS/version instructions before downloading. **Windows 10/11 is not supported yet**: server porting and native app/installer testing remain incomplete. macOS is outside the current support scope.
+Efantas is under active development. Releases also carry the source code of the libraries bundled in the app (Qt, PySide6/shiboken6, FFmpeg, ICU and the Ubuntu system libraries); you do not need those files to install. Installers are also planned for efantas.ai. **Windows 10/11 is not supported yet**: server porting and native app/installer testing remain incomplete. macOS is outside the current support scope.
 
 ## Language
 

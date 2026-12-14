@@ -6,7 +6,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md)
 
-**[공식 사이트: efantas.ai](https://efantas.ai)** · [시작하기](docs/getting-started.ko.md) · [문서 목록](docs/README.ko.md)
+**[공식 사이트: efantas.ai](https://efantas.ai)** · [설치 파일로 시작하기](docs/install-from-release.ko.md) · [소스로 시작하기](docs/getting-started.ko.md) · [문서 목록](docs/README.ko.md)
 
 요청을 설명하고 모델·처리 계획을 확인한 뒤 근거와 함께 결과를 살펴보십시오. Efantas는 같은 작업·실행 기록을 사용하는 오픈소스 데스크톱 앱과 MCP 도구입니다.
 
@@ -20,20 +20,16 @@
 | 번호판에 7이 있는 차량 찾기 | 탐지 → OCR → 문자열 조건 |
 | 복합 의상 조건으로 사람 찾기 | 탐지 → 같은 대상의 속성 |
 
-## 소스로 앱을 실행하십시오
+## 시작 방법을 고르십시오
 
-Ubuntu 예시입니다. 실제 추론에는 분석 서버와 준비된 모델이 필요합니다.
+Ubuntu Linux에서 두 가지 방법 중 하나를 고르십시오.
 
-```bash
-sudo apt install -y python3-venv libxcb-cursor0
-python3 -m venv .venv-desktop
-.venv-desktop/bin/python -m pip install -r deploy/desktop_preview/requirements.txt
-.venv-desktop/bin/python deploy/desktop_preview/launch.py
-```
+| 방법 | 내용 | 안내 |
+|---|---|---|
+| 설치 파일 | [GitHub Releases](../../releases)의 파일 하나로 앱과 분석 도구를 설치합니다(x86_64). | [설치 파일로 시작하기](docs/install-from-release.ko.md) |
+| 소스 코드 | 이 저장소의 소스에서 터미널 명령으로 앱과 분석 서버를 실행합니다. | [소스로 시작하기](docs/getting-started.ko.md) |
 
-## 다운로드
-
-Efantas는 개발 중이며 이 저장소는 소스를 제공합니다. 0.95.0부터 GitHub Releases에 Ubuntu 설치 파일(x86_64)과 앱에 든 라이브러리(Qt · PySide6/shiboken6 · FFmpeg · ICU · Ubuntu 시스템 라이브러리)의 소스를 함께 올립니다. efantas.ai에서도 설치 파일을 제공할 예정입니다. 다운로드 전에 게시된 OS·버전 안내를 확인하십시오. **Windows 10/11은 아직 지원하지 않습니다.** 서버 이식과 네이티브 앱·설치기 시험이 끝나지 않았습니다. macOS는 현재 지원 대상이 아닙니다.
+Efantas는 개발 중입니다. Release에는 앱에 든 라이브러리(Qt · PySide6/shiboken6 · FFmpeg · ICU · Ubuntu 시스템 라이브러리)의 소스도 함께 올리며, 설치에는 필요하지 않습니다. efantas.ai에서도 설치 파일을 제공할 예정입니다. **Windows 10/11은 아직 지원하지 않습니다.** 서버 이식과 네이티브 앱·설치기 시험이 끝나지 않았습니다. macOS는 현재 지원 대상이 아닙니다.
 
 ## 언어
 

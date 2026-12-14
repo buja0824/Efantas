@@ -1,6 +1,8 @@
 [English](getting-started.md) | [한국어](getting-started.ko.md) | [日本語](getting-started.ja.md)
 
-# Start with Efantas
+# Start from source
+
+Run Efantas from its source code with terminal commands. To install the app with one file from GitHub Releases instead, see [Install with the release installer](install-from-release.md).
 
 Choose where analysis will run before installing models. The desktop interface and analysis server can run on different computers.
 
@@ -18,11 +20,20 @@ Choose where analysis will run before installing models. The desktop interface a
 
 ## Before you start
 
-On Ubuntu, install these system packages first. Step 1 already needs `python3-venv` and `libxcb-cursor0` (the source app's Qt window); the server installer in step 2 needs the rest.
+On Ubuntu, install these system packages first. `git` gets the source code, step 1 needs `python3-venv` and `libxcb-cursor0` (the source app's Qt window), and the server installer in step 2 needs the rest.
 
 ```bash
-sudo apt install -y build-essential psmisc python3-venv libxcb-cursor0 python3-pip python3-dev curl
+sudo apt install -y build-essential psmisc python3-venv libxcb-cursor0 python3-pip python3-dev curl git
 ```
+
+Then get the source code and run the remaining commands from its folder, the repository root. Copy the repository URL from the **Code** button on the repository page:
+
+```bash
+git clone <repository URL>
+cd Efantas
+```
+
+Without git, download a release's source code archive from [Releases](../../../releases), unpack it and open its folder.
 
 ## 1. Run the desktop app
 

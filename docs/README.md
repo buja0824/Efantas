@@ -6,7 +6,8 @@ Choose the guide for your next action. Documentation is available in English, Ko
 
 | Guide | Use it for |
 |---|---|
-| [Start and connect](getting-started.md) | App, server and first task |
+| [Install with the release installer](install-from-release.md) | One installer file from GitHub Releases |
+| [Start from source](getting-started.md) | App, server and first task from the source code |
 | [How to](how-to/README.md) | Step by step: count, find by clothing, video appearances, read text, the screen |
 | [Analysis scope](features.md) | Inputs, tracking, unknown results |
 | [Models and local LLMs](models.md) | Roles, registration, licenses |

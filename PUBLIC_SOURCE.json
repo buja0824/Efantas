@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "kind": "efantas-public-source",
- "source_commit": "785a9b0a061b16497f55628d4677870e1d1308a0",
- "source_time": "2026-12-14T13:49:41Z",
- "file_count": 1528,
- "tree_sha256": "497ad749d58f9b4853ac68f92116a230edc551dd4122782a48607edc0a5eb7bc",
+ "source_commit": "bcd24cc1c9496cb0aae40512e41e230a6bd251c9",
+ "source_time": "2026-12-14T15:05:29Z",
+ "file_count": 1531,
+ "tree_sha256": "298811a55ed83b17e3aba1e76d766470eafc6c0a93b58a3aa14e33626292a7b7",
  "checked": {
   "tool": "public_export",
   "strict": true,
@@ -70,20 +70,20 @@
   },
   {
    "path": "README.ja.md",
-   "sha256": "ca3280b1d20d57c6673e058d6d18df5933672baaaa4d1da79d7962e77a08b1e3",
-   "size": 4861,
+   "sha256": "7ee6d563d69f6caf555da6bf4dae55fbcb01a4687c87532c54597d82223c180c",
+   "size": 4949,
    "mode": "644"
   },
   {
    "path": "README.ko.md",
-   "sha256": "16667d868b21548026723c04e5710864b535f234d3de5105afe59bd9faeefbc8",
-   "size": 4258,
+   "sha256": "efd7f5281839702417c08f5ac87def4bdc9d26184095198fe7e28f14f81b1399",
+   "size": 4333,
    "mode": "644"
   },
   {
    "path": "README.md",
-   "sha256": "8e718266be9f030a2320b9109ef897a3dfac2b787a2cd4aed5d94a98fae66bb7",
-   "size": 4092,
+   "sha256": "7473b6fa158d0e12b5397420d402d1b6133e65bc97f167b2f877a20f0a526fb6",
+   "size": 4110,
    "mode": "644"
   },
   {
@@ -3514,20 +3514,20 @@
   },
   {
    "path": "docs/README.ja.md",
-   "sha256": "051b8fb3f8ea9318c386b3861961eb1ba7bd39d7b79b3f84a565e1a0c20c1a04",
-   "size": 1707,
+   "sha256": "544bed1bb4968d0cc1e0ca1db9bd562e742bff2bbae7baaa2d621ccd4cc28798",
+   "size": 1845,
    "mode": "644"
   },
   {
    "path": "docs/README.ko.md",
-   "sha256": "e11fed863bbdfc35e1d854c1448ffa27e8fdfb2e7b0352274fb43429300ef840",
-   "size": 1585,
+   "sha256": "f33e47ca32abf493b3ddacf7ce0fdca26981c8877d7f6b4b2d42a72544402184",
+   "size": 1710,
    "mode": "644"
   },
   {
    "path": "docs/README.md",
-   "sha256": "5cdb26ed8924934e2d0d4b7ea2477c6bb136da86e65539a5eede0568a819667c",
-   "size": 1529,
+   "sha256": "1be72acee52436a6f6c612b29276142e42b4e2f4a9c9bf533fcd07f5c598aea1",
+   "size": 1658,
    "mode": "644"
   },
   {
@@ -3568,20 +3568,20 @@
   },
   {
    "path": "docs/getting-started.ja.md",
-   "sha256": "06fc07d482d617a6c1e72e42147b5535c49dfa129bc247ce17f835ffb3567382",
-   "size": 8598,
+   "sha256": "659b89d7fb01903d0a3a566cc1b3a362426ac0961a10d98e491395a8807d0cd6",
+   "size": 9401,
    "mode": "644"
   },
   {
    "path": "docs/getting-started.ko.md",
-   "sha256": "c7b7f6e41f19f28ad03f5479265dc8b2b2e061672c678d432a7210c195fffaa6",
-   "size": 7823,
+   "sha256": "078950f9e2b94da8228a97857dc9db46170fe2a9b83481f4a254881b29dab1b3",
+   "size": 8440,
    "mode": "644"
   },
   {
    "path": "docs/getting-started.md",
-   "sha256": "d19f8e6bb22d03e2f7f682ddfbd27304b1df73d7bf7d64ef666c21bc3d69a2d1",
-   "size": 6702,
+   "sha256": "aef36cd64419bf8e34e6794a0faa7d473853d989fc836d409a7f7ec52a7dbc01",
+   "size": 7258,
    "mode": "644"
   },
   {
@@ -3696,6 +3696,24 @@
    "path": "docs/how-to/video-who-appeared-when.md",
    "sha256": "95907fb6da951916faf3a3dd23565f5ebf5f582f01dc9885a197baa059ca499f",
    "size": 1475,
+   "mode": "644"
+  },
+  {
+   "path": "docs/install-from-release.ja.md",
+   "sha256": "86338b0860d4e931d03b3db85ac8d9a64babb2c85fb80a7cc217a80e5939e466",
+   "size": 8042,
+   "mode": "644"
+  },
+  {
+   "path": "docs/install-from-release.ko.md",
+   "sha256": "64add3e064d3a329437a2814fbc417af10e12ddecd6e671c871ce82693bd5690",
+   "size": 6515,
+   "mode": "644"
+  },
+  {
+   "path": "docs/install-from-release.md",
+   "sha256": "5ffc895ff0722b59b9f9df9f66848f18f111320cae626c84c9a80d4439cb033e",
+   "size": 5723,
    "mode": "644"
   },
   {

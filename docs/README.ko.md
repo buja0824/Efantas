@@ -6,7 +6,8 @@
 
 | 문서 | 확인할 내용 |
 |---|---|
-| [실행과 연결](getting-started.ko.md) | 앱·서버·첫 분석 |
+| [설치 파일로 시작하기](install-from-release.ko.md) | GitHub Releases의 설치 파일 하나 |
+| [소스로 시작하기](getting-started.ko.md) | 소스에서 앱·서버·첫 분석 |
 | [따라 하기](how-to/README.ko.md) | 단계별: 세기, 옷차림으로 찾기, 영상 등장, 글자 읽기, 화면 |
 | [분석 범위](features.ko.md) | 입력·추적·판단할 수 없는 결과 |
 | [모델과 로컬 LLM](models.ko.md) | 역할·등록·라이선스 |

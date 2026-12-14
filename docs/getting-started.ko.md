@@ -1,6 +1,8 @@
 [English](getting-started.md) | [한국어](getting-started.ko.md) | [日本語](getting-started.ja.md)
 
-# Efantas 시작하기
+# 소스로 시작하기
+
+소스 코드에서 터미널 명령으로 Efantas를 실행합니다. GitHub Releases의 파일 하나로 앱을 설치하려면 [설치 파일로 시작하기](install-from-release.ko.md)를 보십시오.
 
 모델을 설치하기 전에 분석할 기기를 선택하십시오. 데스크톱 앱과 분석 서버는 서로 다른 PC에서 실행할 수 있습니다.
 
@@ -18,11 +20,20 @@
 
 ## 시작하기 전에
 
-Ubuntu에서는 다음 시스템 패키지를 먼저 설치하십시오. 1단계부터 `python3-venv`와 `libxcb-cursor0`(원본 앱의 Qt 창)가 필요하고, 나머지는 2단계의 서버 설치에 필요합니다.
+Ubuntu에서는 다음 시스템 패키지를 먼저 설치하십시오. `git`은 소스를 받을 때, `python3-venv`와 `libxcb-cursor0`(원본 앱의 Qt 창)는 1단계부터 필요하고, 나머지는 2단계의 서버 설치에 필요합니다.
 
 ```bash
-sudo apt install -y build-essential psmisc python3-venv libxcb-cursor0 python3-pip python3-dev curl
+sudo apt install -y build-essential psmisc python3-venv libxcb-cursor0 python3-pip python3-dev curl git
 ```
+
+그다음 소스를 받고, 이어지는 명령은 그 폴더(저장소 루트)에서 실행하십시오. 저장소 주소는 저장소 페이지의 **Code** 단추에서 복사하십시오.
+
+```bash
+git clone <저장소 주소>
+cd Efantas
+```
+
+git이 없으면 [Releases](../../../releases)에서 소스 코드 압축 파일을 받아 풀고 그 폴더를 여십시오.
 
 ## 1. 데스크톱 앱을 실행하십시오
 

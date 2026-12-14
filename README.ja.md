@@ -6,7 +6,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md)
 
-**[公式サイト: efantas.ai](https://efantas.ai)** · [使い始める](docs/getting-started.ja.md) · [文書一覧](docs/README.ja.md)
+**[公式サイト: efantas.ai](https://efantas.ai)** · [インストーラーで始める](docs/install-from-release.ja.md) · [ソースから始める](docs/getting-started.ja.md) · [文書一覧](docs/README.ja.md)
 
 タスクを説明し、モデル・処理計画を確認して、根拠とともに結果を確認してください。Efantasは同じタスク・実行記録を利用するオープンソースのデスクトップアプリとMCPツールです。
 
@@ -20,20 +20,16 @@
 | ナンバーに7を含む車を探す | 検出 → OCR → 文字条件 |
 | 複数の服装条件に合う人を探す | 検出 → 同一対象の属性 |
 
-## ソースからアプリを起動する
+## 始め方を選ぶ
 
-Ubuntuの例です。実際の推論には分析サーバーと準備済みモデルが必要です。
+Ubuntu Linuxで、次の2つの方法から選んでください。
 
-```bash
-sudo apt install -y python3-venv libxcb-cursor0
-python3 -m venv .venv-desktop
-.venv-desktop/bin/python -m pip install -r deploy/desktop_preview/requirements.txt
-.venv-desktop/bin/python deploy/desktop_preview/launch.py
-```
+| 方法 | 内容 | 案内 |
+|---|---|---|
+| インストーラー | [GitHub Releases](../../releases)のファイル1つで、アプリと分析ツールをインストールします(x86_64)。 | [インストーラーで始める](docs/install-from-release.ja.md) |
+| ソースコード | このリポジトリのソースから、ターミナルのコマンドでアプリと分析サーバーを起動します。 | [ソースから始める](docs/getting-started.ja.md) |
 
-## ダウンロード
-
-Efantasは開発中で、このリポジトリはソースを提供します。0.95.0からは、GitHub ReleasesにUbuntu用インストーラー(x86_64)と、アプリに同梱したライブラリ(Qt、PySide6/shiboken6、FFmpeg、ICU、Ubuntuのシステムライブラリ)のソースも添付します。efantas.aiでもインストーラーを提供する予定です。ダウンロード前に公開されたOS・版の案内を確認してください。**Windows 10/11はまだサポートしていません。** サーバーの移植とネイティブアプリ・インストーラーの試験が未完了です。macOSは現在の対応対象外です。
+Efantasは開発中です。Releasesには、アプリに同梱したライブラリ(Qt、PySide6/shiboken6、FFmpeg、ICU、Ubuntuのシステムライブラリ)のソースも添付します。インストールには不要です。efantas.aiでもインストーラーを提供する予定です。**Windows 10/11はまだサポートしていません。** サーバーの移植とネイティブアプリ・インストーラーの試験が未完了です。macOSは現在の対応対象外です。
 
 ## 言語
 

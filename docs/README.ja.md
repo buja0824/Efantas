@@ -6,7 +6,8 @@
 
 | 文書 | 確認内容 |
 |---|---|
-| [起動と接続](getting-started.ja.md) | アプリ・サーバー・最初の分析 |
+| [インストーラーで始める](install-from-release.ja.md) | GitHub Releasesのインストーラー1つ |
+| [ソースから始める](getting-started.ja.md) | ソースからアプリ・サーバー・最初の分析 |
 | [使い方](how-to/README.ja.md) | 手順: 数える、服装で探す、動画の登場、文字を読む、画面 |
 | [分析範囲](features.ja.md) | 入力・追跡・不明結果 |
 | [モデルとローカルLLM](models.ja.md) | 役割・登録・ライセンス |
