@@ -359,6 +359,74 @@ class AssistantTests(unittest.TestCase):
         self.assertFalse(self.client.busy)
         self.assertFalse(self.client.history)
 
+    def test_claude_conversation_keeps_its_first_system_and_tools(self):
+        # Claude accepts the thinking it gets back only while system and tools are unchanged (Fable 5.2 rejects the request otherwise)
+        def thought(body):
+            body['content'].insert(0, {'type': 'thinking', 'thinking': 'plan', 'signature': 'opaque-signature'})
+            return body
+        def names(index):
+            return [tool['name'] for tool in self.server.requests[index][2]['tools']]
+        language = self.app.property('efantas_app_language')
+        self.addCleanup(self.app.setProperty, 'efantas_app_language', language)
+        self.app.setProperty('efantas_app_language', 'ko')
+        mcp = self.client.mcp
+        self.client.configure('claude', 'claude-fable-5-2', 'sk-fake-desktop-only')
+        self.server.add(thought(answer('claude')))
+        self.send()
+        first = self.server.requests[-1][2]
+        self.assertNotIn('mcp_get_status', names(-1))
+        # MCP becomes ready and the app language changes after the first answer: the next turn sends what the first one did
+        mcp.tools.update({'get_status', 'get_stats', 'query_logs'})
+        mcp.state_code = 'ready'
+        self.app.setProperty('efantas_app_language', 'en')
+        self.server.add(answer('claude'))
+        self.send()
+        self.assertTrue(self.client.verified)
+        self.assertEqual(self.server.requests[-1][2]['tools'], first['tools'])
+        self.assertEqual(self.server.requests[-1][2]['system'], first['system'])
+        self.assertEqual(self.server.requests[-1][2]['messages'][1]['content'][0]['type'], 'thinking')
+        # a new conversation takes the tools and language of its own start
+        self.client.newConversation()
+        self.server.add(answer('claude'))
+        self.send()
+        self.assertIn('mcp_get_status', names(-1))
+        self.assertNotEqual(self.server.requests[-1][2]['system'], first['system'])
+        # MCP still connecting at the start: its tools are declared at once; when it is not connected a call gets the error result
+        self.client.newConversation()
+        mcp.tools.clear()
+        mcp.state_code = 'connecting'
+        self.server.add(thought(calls('claude', [('mcp_get_status', {})])))
+        self.server.add(answer('claude'))
+        self.send()
+        self.assertTrue(self.client.verified)
+        self.assertIn('mcp_get_status', names(-2))
+        self.assertEqual(names(-1), names(-2))
+        result = self.server.requests[-1][2]['messages'][-1]['content'][0]
+        self.assertEqual(result['type'], 'tool_result')
+        self.assertIn('error', json.dumps(result))
+        # other providers follow the live tool set as before
+        self.client.configure('openai', 'fixture-model', 'sk-fake-desktop-only')
+        self.server.add(answer('openai'))
+        self.send()
+        mcp.tools.update({'get_status'})
+        mcp.state_code = 'ready'
+        self.server.add(answer('openai'))
+        self.send()
+        self.assertEqual([tool['name'] for tool in self.server.requests[-2][2]['tools']].count('mcp_get_status'), 0)
+        self.assertIn('mcp_get_status', [tool['name'] for tool in self.server.requests[-1][2]['tools']])
+        mcp.tools.clear()
+
+    def test_gemini_4_thinks_low_with_room_for_the_answer(self):
+        history = [{'role': 'user', 'content': 'hello'}]
+        for model in ('gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'models/gemini-4-neon'):
+            with self.subTest(model=model):
+                self.assertEqual(self.protocol.payload('gemini', model, history, [])['generationConfig'],
+                                 {'maxOutputTokens': 32768, 'candidateCount': 1, 'thinkingConfig': {'thinkingLevel': 'low'}})
+        for model in ('gemini-3.6-flash', 'gemini-2.5-pro', 'gemini-40-test'):
+            with self.subTest(model=model):
+                self.assertEqual(self.protocol.payload('gemini', model, history, [])['generationConfig'],
+                                 {'maxOutputTokens': 4096, 'candidateCount': 1})
+
 
 if __name__ == '__main__':
     unittest.main()

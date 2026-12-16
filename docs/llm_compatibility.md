@@ -4,7 +4,7 @@
 
 These are **recorded Efantas checks**, not a general model leaderboard. The source of record is `deploy/pc_tools/llm_verified.json`, written by `llm_verify.py`. Model availability, prices, revisions, and settings may change after the listed test dates.
 
-**Record snapshot:** last measurement update **2026-10-12**, covering **20 cloud configurations and 15 local models**. The public tables were checked against the generated internal table and saved JSON on **2026-10-23**; this documentation update did not make new model/API calls.
+**Record snapshot:** last measurement update **2026-12-16**, covering **23 cloud configurations and 15 local models**. Four more cloud model IDs that their providers shut down or now answer with another model are listed separately below. The tables were made from the saved JSON on **2026-12-16**, right after that day's measurements.
 
 ## Read the results
 
@@ -30,28 +30,44 @@ All costs below are **historical estimates per interpretation request**, not cur
 
 | Provider | Model | Setting | Interpretation (15) | Mean | Compatibility | Cost/request | Rating | Test date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| anthropic | `claude-haiku-5-5` | - | 15/15 | 3.4s | 13/13 | $0.00149 | Verified | 2026-10-12 |
+| anthropic | `claude-fable-5-2` | - | 15/15 | 4.5s | 13/13 | $0.09133 | Verified | 2026-12-16 |
+| anthropic | `claude-haiku-5-5` | - | 15/15 | 2.8s | 13/13 | $0.00126 | Verified | 2026-12-06 |
 | anthropic | `claude-opus-5-5` | - | 15/15 | 4.0s | 13/13 | $0.02039 | Verified | 2026-10-09 |
 | anthropic | `claude-sonnet-4-6` | - | 15/15 | 5.2s | 13/13 | $0.01430 | Verified | 2026-10-09 |
-| anthropic | `claude-sonnet-5-5` | - | 15/15 | 2.6s | 13/13 | $0.00978 | Verified | 2026-10-09 |
+| anthropic | `claude-sonnet-5-5` | - | 15/15 | 2.8s | 13/13 | $0.02106 | Verified | 2026-12-06 |
 | gemini | `gemini-3.1-pro-preview` | reasoning low | 15/15 | 5.8s | 13/13 | $0.01073 | Verified | 2026-10-09 |
-| gemini | `gemini-3.5-flash` | reasoning low | 15/15 | 2.0s | 13/13 | $0.00582 | Verified | 2026-10-09 |
 | gemini | `gemini-3.6-flash` | reasoning low | 15/15 | 2.1s | 13/13 | $0.00551 | Verified | 2026-10-12 |
-| gemini | `gemini-3.7-flash` | reasoning low | 15/15 | 3.0s | 13/13 | $0.00242 | Verified | 2026-10-09 |
-| gemini | `gemini-3.8-flash` | reasoning low | 15/15 | 3.1s | 13/13 | $0.00246 | Verified | 2026-10-09 |
 | gemini | `gemini-3.8-flash` | reasoning none | 15/15 | 3.2s | 13/13 | $0.00254 | Verified | 2026-10-09 |
+| gemini | `gemini-3.8-flash` | reasoning low | 15/15 | 3.5s | 13/13 | $0.00545 | Verified | 2026-12-06 |
+| gemini | `gemini-4-carbon` | reasoning low | 15/15 | 5.8s | 13/13 | $0.02149 | Verified | 2026-12-16 |
+| gemini | `gemini-4-hydrogen` | reasoning low | 15/15 | 3.1s | 13/13 | $0.01267 | Verified | 2026-12-16 |
+| gemini | `gemini-4-neon` | reasoning low | 15/15 | 5.6s | 13/13 | $0.02559 | Verified | 2026-12-16 |
 | openai | `gpt-5.4-mini` | - | 15/15 | 1.3s | 13/13 | $0.00117 | Verified | 2026-10-09 |
 | openai | `gpt-5.5` | - | 15/15 | 3.6s | 13/13 | $0.01104 | Verified | 2026-10-09 |
 | openai | `gpt-5.6-luna` | - | 15/15 | 3.3s | 13/13 | $0.00049 | Verified | 2026-10-12 |
-| openai | `gpt-6-luna` | - | 15/15 | 2.9s | 13/13 | $0.00019 | Verified | 2026-10-12 |
+| openai | `gpt-6-luna` | - | 15/15 | 2.7s | 13/13 | $0.00023 | Verified | 2026-12-06 |
+| openai | `gpt-6.1-terra` | - | 15/15 | 4.6s | 13/13 | $0.00155 | Verified | 2026-12-16 |
+| openai | `gpt-6.2-sol` | - | 15/15 | 3.8s | 13/13 | $0.00328 | Verified | 2026-12-16 |
+| openai | `gpt-6.3-astra` | - | 15/15 | 3.8s | 13/13 | $0.01343 | Verified | 2026-12-16 |
 | gemini | `gemini-3.1-flash-lite` | reasoning low | 14/15 | 2.1s | 13/13 | $0.00125 | Verified | 2026-10-09 |
 | gemini | `gemini-3.5-flash-lite` | reasoning low | 14/15 | 1.6s | 13/13 | $0.00154 | Verified | 2026-10-12 |
 | gemini | `gemini-3-flash-preview` | reasoning low | 15/15 | 2.3s | 12/13 (summary 0/1) | $0.00194 | Usable (partial failures) | 2026-10-09 |
-| openai | `gpt-5-mini` | - | 14/15 | 5.1s | 12/13 (report 2/3) | $0.00158 | Usable (partial failures) | 2026-10-09 |
 | openai | `gpt-5.4-nano` | - | 13/15 | 1.8s | 13/13 | $0.00040 | Usable (partial failures) | 2026-10-09 |
-| gemini | `gemini-2.5-flash` | reasoning low | 0/15 | 0.4s | 0/13 (query_compile 0/5, report 0/3, server_chat 0/2, summary 0/1, model_pick 0/2) — HTTPError: HTTP 404: This model models/gemini-2.5-flash is no longer available to new user | $0.00000 | Failed (connection/format) | 2026-10-09 |
 
 </details>
+
+## Retired or redirected model IDs
+
+The provider shut these IDs down or now answers them with another model, so the app no longer offers them. The last measurement stays here as a record.
+
+| Provider | Model | What changed | Since | Last measurement |
+| --- | --- | --- | --- | --- |
+| gemini | `gemini-2.5-flash` | Deprecated; requests now go to `gemini-3.5-flash-lite`, and only earlier users can call it | 2026-12-01 | Failed (connection/format) · 0/15 · 0/13 (2026-10-09) |
+| gemini | `gemini-3.5-flash` | Deprecated; requests now go to `gemini-3.6-flash` | 2026-10-08 | Verified · 15/15 · 13/13 (2026-10-09) |
+| gemini | `gemini-3.7-flash` | Deprecated; requests now go to `gemini-3.8-flash` | 2026-10-08 | Verified · 15/15 · 13/13 (2026-10-09) |
+| openai | `gpt-5-mini` | Shut down by OpenAI; the replacement is `gpt-6.1-terra` | 2026-12-11 | Usable (partial failures) · 14/15 · 12/13 (2026-10-09) |
+
+`gpt-5.4-nano` still answers but is deprecated: OpenAI shuts it down on 2027-04-01 and names `gpt-6-luna` as the replacement.
 
 ## Local models (llama.cpp)
 
@@ -80,8 +96,8 @@ All costs below are **historical estimates per interpretation request**, not cur
 
 ## Measurement context
 
-- Costs use public unit prices multiplied by response token counts: **2026-10-09 prices**, except the two luna models, which use **2026-10-12** prices.
+- Costs use the public unit prices of each test date multiplied by the response token counts. Cache writes, which OpenAI bills at 1.25× the input price for GPT-5.6 and later models, are not included, so those rows are slightly low.
 - Local measurements: **RTX 4090**, **llama.cpp b11499**, **ctx 8192**. GPU memory and token speeds are measurements for this setup, not minimum hardware requirements.
-- Cost/request was measured while running 15 requests consecutively. OpenAI may price repeated instruction input as cached tokens (`cached_tokens` in the response), so isolated requests can cost more. For `gpt-6-luna`, the uncached estimate is about **$0.0008 per request**, using measured token counts from **2026-10-12**.
+- Cost/request was measured while running 15 requests consecutively. OpenAI may price repeated instruction input as cached tokens (`cached_tokens` in the response), so isolated requests can cost more. For `gpt-6-luna`, an earlier run (**2026-10-12**, not the one in the table) put the uncached cost at about **$0.0008 per request**.
 
-The tables retain the original model IDs, scores, timing, memory, cost estimates, dates, and recorded error text. A successful check does not guarantee task accuracy on other inputs.
+The main tables retain the original model IDs, scores, timing, memory, cost estimates, and dates; the table of retired IDs keeps only each one's last rating and scores. A successful check does not guarantee task accuracy on other inputs.

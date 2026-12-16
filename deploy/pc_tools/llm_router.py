@@ -7,7 +7,7 @@ rare and important judgments such as request interpretation · periodic summarie
 Rules
   - Only **external profiles (connections with a key)** are affected. The local sLLM has a single model, so it is not changed.
   - "base" = the configured default model (LLM_API_MODEL). The default assignment uses cheap models only for OpenAI endpoints (other providers use different names).
-  - How to change it (earlier wins): environment variable LLM_MODEL_<purpose> (e.g. LLM_MODEL_REPORT=gpt-5-nano) > <settings folder>/llm_routing.json > default assignment.
+  - How to change it (earlier wins): environment variable LLM_MODEL_<purpose> (e.g. LLM_MODEL_REPORT=gpt-6-luna) > <settings folder>/llm_routing.json > default assignment.
     With LLM_ROUTING=off, everything is base.
   - If the assigned model does not exist (404 · model_not_found) or the reasoning-effort argument is rejected, it falls back once and calls again (base / without the argument).
   - Keys · bodies are not recorded. Usage records only token counts and estimated cost (public price table).
@@ -36,32 +36,39 @@ PURPOSES = {
     "model_pick": i18n.source_text(i18n.Msg("llm_router.top.purpose_model_pick")),
     "task_spec": i18n.source_text(i18n.Msg("llm_router.top.purpose_task_spec")),
 }
-# default assignment — for OpenAI endpoints. Other purposes use base
-OPENAI_DEFAULTS = {"report": "gpt-5-mini", "server_chat": "gpt-5-mini"}
-# reasoning effort — only for light purposes on cheap models. Top models keep the provider default (allowed values differ per model)
-EFFORT = {("report", "gpt-5-mini"): "minimal", ("report", "gpt-5-nano"): "minimal",
-          ("server_chat", "gpt-5-mini"): "low", ("server_chat", "gpt-5-nano"): "low"}
-# public prices (USD / 1M tokens: input, cached input (cache read), output), standard tier, short context, as of 2026-12-05:
+# default assignment — for OpenAI endpoints. Other purposes use base. gpt-5-mini, the earlier choice, was shut down on 2026-12-11;
+# gpt-6-luna is the cheapest model on the compatibility list and was measured at its default reasoning effort
+OPENAI_DEFAULTS = {"report": "gpt-6-luna", "server_chat": "gpt-6-luna"}
+# reasoning effort per (purpose, model name prefix) — empty now: the cheap models it was for (gpt-5-mini · gpt-5-nano) were shut down,
+# and gpt-6-luna keeps the provider default it was measured with. Top models keep the provider default too (allowed values differ per model)
+EFFORT: dict = {}
+# public prices (USD / 1M tokens: input, cached input (cache read), output), standard tier, short context, as of 2026-12-16:
 # developers.openai.com/api/docs/pricing (above 272K input tokens the long-context rate is higher), aistudio.google.com/docs/pricing (paid standard;
-# 3.6 · 3.8 Flash double on 2027-01-01; gemini-4-argon routes to Carbon from 2026-12-15), platform.claude.com/docs/en/about-claude/pricing
-# (Haiku 5.5: prompts up to 100K). A dated or suffixed name (-preview, -2025-08-07) takes the price of its longest listed prefix.
-PRICES = {"gpt-6.2-astra": (8.0, 0.40, 40.0), "gpt-6.2-sol": (2.0, 0.10, 10.0), "gpt-6-astra": (10.0, 1.0, 50.0), "gpt-6.1-sol": (2.0, 0.10, 10.0),
-          "gpt-6.1-terra": (1.0, 0.05, 5.0), "gpt-6-sol": (2.0, 0.20, 10.0), "gpt-6-luna": (0.10, 0.01, 0.50),
+# 3.6 · 3.8 Flash double on 2027-01-01), platform.claude.com/docs/en/about-claude/pricing (Haiku 5.5: prompts up to 100K).
+# Cache writes have no column: OpenAI GPT-5.6 and later, and Gemini 4 from 2027-01-12, bill them at 1.25x input, so long prompts cost a little more.
+# Retired names Google still answers are billed at their target's rates: gemini-2.5-pro → 3.8 Flash, gemini-2.5-flash → 3.5 Flash-Lite,
+# gemini-4-argon → 4 Carbon (the pages do not say for gemini-3.5-flash · 3.7-flash, so their last listed prices stay).
+# The OpenAI models shut down on 2026-12-11 (gpt-5 · gpt-5-mini · gpt-5-nano · gpt-5-pro · o3 · o3-pro) and gpt-4.1-nano are in SHUT_DOWN:
+# no price, not even through a shorter prefix (gpt-4.1-nano is not billed as gpt-4.1).
+# A dated or suffixed name (-preview, -2026-03-17) takes the price of its longest listed prefix.
+SHUT_DOWN = ("gpt-5", "gpt-5-mini", "gpt-5-nano", "gpt-5-pro", "o3", "o3-pro", "gpt-4.1-nano")
+PRICES = {"gpt-6.3-astra": (8.0, 0.40, 40.0), "gpt-6.2-astra": (8.0, 0.40, 40.0), "gpt-6.2-sol": (2.0, 0.10, 10.0), "gpt-6-astra": (10.0, 1.0, 50.0),
+          "gpt-6.1-sol": (2.0, 0.10, 10.0), "gpt-6.1-terra": (1.0, 0.05, 5.0), "gpt-6-sol": (2.0, 0.20, 10.0), "gpt-6-luna": (0.10, 0.01, 0.50),
+          "gpt-5.6": (5.0, 0.50, 30.0),                                                       # the gpt-5.6 alias routes to gpt-5.6-sol
           "gpt-5.6-sol": (5.0, 0.50, 30.0), "gpt-5.6-terra": (2.0, 0.20, 12.0), "gpt-5.6-luna": (0.20, 0.02, 1.20),
           "gpt-5.5": (5.0, 0.50, 30.0), "gpt-5.4": (2.50, 0.25, 15.0), "gpt-5.4-mini": (0.75, 0.075, 4.50), "gpt-5.4-nano": (0.20, 0.02, 1.25),
-          "gpt-5.3-codex": (1.75, 0.175, 14.0), "gpt-5.2": (1.75, 0.175, 14.0), "gpt-5.1": (1.25, 0.125, 10.0), "gpt-5": (1.25, 0.125, 10.0),
-          "gpt-5-mini": (0.25, 0.025, 2.0), "gpt-5-nano": (0.05, 0.005, 0.40), "chat-latest": (5.0, 0.50, 30.0),
-          "gpt-4.1": (2.0, 0.50, 8.0), "gpt-4.1-mini": (0.40, 0.10, 1.60), "gpt-4.1-nano": (0.10, 0.025, 0.40),
-          "gpt-4o": (2.50, 1.25, 10.0), "gpt-4o-mini": (0.15, 0.075, 0.60), "o3": (2.0, 0.50, 8.0),
-          "gpt-5.5-pro": (30.0, 30.0, 180.0), "gpt-5.4-pro": (30.0, 30.0, 180.0), "gpt-5.2-pro": (21.0, 21.0, 168.0),   # pro models: no cached-input
-          "gpt-5-pro": (15.0, 15.0, 120.0), "o3-pro": (20.0, 20.0, 80.0),                                               # discount (else the shorter name's price)
+          "gpt-5.3-codex": (1.75, 0.175, 14.0), "gpt-5.2": (1.75, 0.175, 14.0), "gpt-5.1": (1.25, 0.125, 10.0), "chat-latest": (5.0, 0.50, 30.0),
+          "gpt-5-search-api": (1.25, 0.125, 10.0),
+          "gpt-4.1": (2.0, 0.50, 8.0), "gpt-4.1-mini": (0.40, 0.10, 1.60), "gpt-4o": (2.50, 1.25, 10.0), "gpt-4o-mini": (0.15, 0.075, 0.60),
+          "gpt-5.5-pro": (30.0, 30.0, 180.0), "gpt-5.4-pro": (30.0, 30.0, 180.0), "gpt-5.2-pro": (21.0, 21.0, 168.0),   # pro models: no cached-input discount
           "gemini-4-carbon": (4.0, 0.20, 20.0), "gemini-4-neon": (3.0, 0.15, 15.0), "gemini-4-hydrogen": (1.50, 0.075, 7.50),
           "gemini-4-argon": (4.0, 0.20, 20.0),
           "gemini-3.8-flash": (0.75, 0.075, 3.75), "gemini-3.7-flash": (0.75, 0.075, 3.75), "gemini-3.6-flash": (0.75, 0.075, 3.75),
           "gemini-3.5-flash": (1.50, 0.15, 9.0), "gemini-3.5-flash-lite": (0.30, 0.03, 2.50), "gemini-3.1-flash-lite": (0.25, 0.025, 1.50),
           "gemini-3.1-pro": (2.0, 0.20, 12.0), "gemini-3-flash": (0.50, 0.05, 3.0), "gemini-2.5-flash": (0.30, 0.03, 2.50),
-          "gemini-2.5-flash-lite": (0.10, 0.01, 0.40), "gemini-2.5-pro": (1.25, 0.125, 10.0),
-          "claude-fable-5-2": (8.0, 0.20, 40.0), "claude-fable-5-1": (10.0, 1.0, 50.0), "claude-fable-5": (10.0, 1.0, 50.0),
+          "gemini-2.5-flash-lite": (0.10, 0.01, 0.40), "gemini-2.5-pro": (0.75, 0.075, 3.75),
+          "claude-fable-5-2": (8.0, 0.20, 40.0), "claude-fable-5-1": (10.0, 0.25, 50.0), "claude-fable-5": (10.0, 1.0, 50.0),
+          "claude-mythos-5-2": (8.0, 0.20, 40.0), "claude-mythos-5-1": (10.0, 0.25, 50.0), "claude-mythos-5": (10.0, 1.0, 50.0),
           "claude-opus-5-5": (4.0, 0.20, 20.0), "claude-opus-5": (5.0, 0.50, 25.0), "claude-opus-4": (5.0, 0.50, 25.0),
           "claude-sonnet-5-5": (2.0, 0.10, 10.0), "claude-sonnet-5": (2.0, 0.20, 10.0), "claude-sonnet-4-6": (3.0, 0.30, 15.0),
           "claude-haiku-5-5": (0.10, 0.01, 0.50), "claude-haiku-4-5": (1.0, 0.10, 5.0)}
@@ -113,7 +120,7 @@ def _file_table() -> dict:
 
 def _not_dearer(base: str | None, other: str) -> bool:
     """Whether base is not more expensive than other (both input · output prices). False if the prices are unknown — the default assignment stays.
-    The default assignment (report → gpt-5-mini) is meant to cut cost when base is a top model. With a cheaper base (gpt-6-luna), the assignment would actually raise the cost."""
+    The default assignment (report → gpt-6-luna) is meant to cut cost when base is a top model. With a base no dearer than it, the assignment would not save anything."""
     pb, po = price_of(base), price_of(other)
     return bool(pb and po and pb[0] <= po[0] and pb[2] <= po[2])
 
@@ -167,7 +174,7 @@ def price_of(model: str | None):
     if not model:
         return None
     best = None
-    for k, v in PRICES.items():
+    for k, v in list(PRICES.items()) + [(k, None) for k in SHUT_DOWN]:
         if model.startswith(k) and (best is None or len(k) > len(best[0])):
             best = (k, v)
     return best[1] if best else None
@@ -292,7 +299,7 @@ def adapt_body(url: str | None, model: str | None, body: dict) -> dict:
     """Adjust for the differences between providers' OpenAI-compatible endpoints:
     - Gemini: without a reasoning effort, 3.x Flash spends the generation limit on hidden thinking and the answer gets cut off → default 'low', generation limit at least 2048
     - Anthropic: 5.x models reject temperature, and forced JSON accepts only json_schema (strict required) → drop temperature · json_object.
-      5.x hidden thinking uses the generation limit → limit at least 2048; for Sonnet 5.x thinking is turned off with thinking=between_tools
+      5.x hidden thinking uses the generation limit → limit at least 2048; for Sonnet 5.5 thinking is turned off with thinking=between_tools
       (the prompt says to output JSON only, so Claude outputs clean JSON. The receiving side strips code fences — json_text)"""
     b = dict(body)
     prov = provider_of(url)
@@ -313,8 +320,8 @@ def adapt_body(url: str | None, model: str | None, body: dict) -> dict:
             b["max_tokens"] = int(b.pop("max_completion_tokens"))
         if five:                                              # with 5.x, hidden thinking uses the generation limit — Sonnet 5.5 reports came back empty at a 400 limit (measured)
             b["max_tokens"] = max(int(b.get("max_tokens") or 0), THINKING_MIN_TOKENS)
-        if re.match(r"claude-sonnet-5", str(model or "")) and "thinking" not in b:
-            b["thinking"] = {"type": "between_tools"}         # Sonnet 5.x's 'thinking off' value (disabled is rejected; other models reject between_tools — measured)
+        if re.match(r"claude-sonnet-5-5(?![0-9])", str(model or "")) and "thinking" not in b:
+            b["thinking"] = {"type": "between_tools"}         # Sonnet 5.5's 'thinking off' value (disabled is rejected; other models, Sonnet 5 too, reject between_tools)
         b.pop("stream_options", None)
     return b
 
@@ -445,33 +452,39 @@ def self_test() -> bool:
     loc = (KO["self_test.2"], "http://127.0.0.1:8080/v1/chat/completions", None, None)
     saved = {k: os.environ.pop(k, None) for k in list(os.environ) if k.startswith("LLM_MODEL_") or k == "LLM_ROUTING"}
     try:
-        chk("report → mini", route(ext, "report")[3], "gpt-5-mini")
+        chk("report → luna", route(ext, "report")[3], "gpt-6-luna")
+        chk("chat → luna", route(ext, "server_chat")[3], "gpt-6-luna")
         chk("request interpretation → base", route(ext, "query_compile")[3], "gpt-5.5")
-        chk("when base is cheaper, reports use base too", route(ext[:3] + ("gpt-6-luna",), "report")[3], "gpt-6-luna")
-        chk("a base with an unknown price keeps the default assignment", route(ext[:3] + ("gpt-99-unknown",), "report")[3], "gpt-5-mini")
+        chk("a base no dearer than the assigned model keeps base", route(ext[:3] + ("gpt-6-luna-x",), "report")[3], "gpt-6-luna-x")
+        chk("a base with an unknown price keeps the default assignment", route(ext[:3] + ("gpt-99-unknown",), "report")[3], "gpt-6-luna")
+        chk("the default assignment names models that are priced", all(price_of(m) for m in OPENAI_DEFAULTS.values()), True)
         chk("max_completion_tokens for reasoning models", fit_reasoning("gpt-6-luna", {"max_tokens": 120, "temperature": 0, "messages": []}), {"max_completion_tokens": 1500, "messages": []})
         chk("a body already adjusted is left as is", fit_reasoning("gpt-5.5", {"max_completion_tokens": 8000}), {"max_completion_tokens": 8000})
         chk("another model's body is left as is", fit_reasoning("gemini-3.6-flash", {"max_tokens": 120, "temperature": 0}), {"max_tokens": 120, "temperature": 0})
         chk("reasoning names: gpt-6-luna · not gpt-oss", (_is_reasoning("gpt-6-luna"), _is_reasoning("gpt-oss-20b"), _is_reasoning("gpt-4.1-nano")), (True, False, False))
         chk("local is left as is", route(loc, "report"), loc)
         chk("another provider gets base", route(("x", "https://api.example.com/v1/chat/completions", "k", "m1"), "report")[3], "m1")
-        os.environ["LLM_MODEL_REPORT"] = "gpt-5-nano"
-        chk("the environment variable wins", route(ext, "report")[3], "gpt-5-nano")
+        os.environ["LLM_MODEL_REPORT"] = "gpt-6.1-terra"
+        chk("the environment variable wins", route(ext, "report")[3], "gpt-6.1-terra")
         os.environ["LLM_ROUTING"] = "off"
         chk("off means base", route(ext, "report")[3], "gpt-5.5")
         os.environ.pop("LLM_ROUTING"); os.environ.pop("LLM_MODEL_REPORT")
-        chk("reasoning effort: report mini = minimal", effort("report", "gpt-5-mini"), "minimal")
+        chk("reasoning effort: the cheap model keeps its measured default", effort("report", "gpt-6-luna"), None)
         chk("reasoning effort: not given to the top model", effort("query_compile", "gpt-5.5"), None)
         chk("cost 820/225 gpt-5.5", cost_usd("gpt-5.5", {"prompt_tokens": 820, "completion_tokens": 225}), 0.01085)
-        chk("cost counts the cache", cost_usd("gpt-5-mini", {"prompt_tokens": 1000, "completion_tokens": 0, "prompt_tokens_details": {"cached_tokens": 1000}}), 0.000025)
-        chk("a model name with a date gets the price too", price_of("gpt-5-mini-2025-08-07"), PRICES["gpt-5-mini"])
-        _DEAD["gpt-5-mini"] = time.time()
+        chk("cost counts the cache", cost_usd("gpt-6-luna", {"prompt_tokens": 1000, "completion_tokens": 0, "prompt_tokens_details": {"cached_tokens": 1000}}), 0.00001)
+        chk("a model name with a date gets the price too", price_of("gpt-5.4-mini-2026-03-17"), PRICES["gpt-5.4-mini"])
+        chk("a shut-down model has no price, not a neighbour's", (price_of("gpt-5-mini"), price_of("o3"), price_of("gpt-4.1-nano-2025-04-14")), (None, None, None))
+        chk("a live model under a shut-down prefix keeps its price", (price_of("gpt-5-search-api"), price_of("gpt-4.1-mini")), (PRICES["gpt-5-search-api"], PRICES["gpt-4.1-mini"]))
+        chk("the gpt-5.6 alias gets Sol's price, not gpt-5's", price_of("gpt-5.6"), PRICES["gpt-5.6-sol"])
+        chk("the newest models are priced", [price_of(m) is not None for m in ("gpt-6.3-astra", "gemini-4-hydrogen", "claude-fable-5-2")], [True] * 3)
+        _DEAD["gpt-6-luna"] = time.time()
         chk("a model confirmed missing gets base for a while", route(ext, "report")[3], "gpt-5.5")
         _DEAD.clear()
         before = copy.deepcopy(_LEDGER["by"])
-        record_usage("report", "gpt-5-mini", {"prompt_tokens": 820, "completion_tokens": 225})
+        record_usage("report", "gpt-6-luna", {"prompt_tokens": 820, "completion_tokens": 225})
         snap = usage_snapshot()
-        chk("counted in the usage totals", snap["days"][snap["today"]]["by_purpose"]["report"]["gpt-5-mini"]["calls"] >= 1, True)
+        chk("counted in the usage totals", snap["days"][snap["today"]]["by_purpose"]["report"]["gpt-6-luna"]["calls"] >= 1, True)
         _LEDGER["by"] = before
         gem = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
         ant = "https://api.anthropic.com/v1/chat/completions"
@@ -485,7 +498,9 @@ def self_test() -> bool:
             os.environ["LLM_REASONING_EFFORT"] = eff_env
         a = adapt_body(ant, "claude-haiku-5-5", {"temperature": 0.2, "response_format": {"type": "json_object"}, "max_completion_tokens": 500})
         chk("Anthropic 5.x: temperature · json_object removed, limit 2048 or more", (sorted(a), a["max_tokens"]), (["max_tokens"], 2048))
-        chk("Anthropic Sonnet 5.x: thinking off between_tools", adapt_body(ant, "claude-sonnet-5-5", {"max_tokens": 400}).get("thinking"), {"type": "between_tools"})
+        chk("Anthropic Sonnet 5.5: thinking off between_tools", adapt_body(ant, "claude-sonnet-5-5", {"max_tokens": 400}).get("thinking"), {"type": "between_tools"})
+        chk("Anthropic Sonnet 5 · Fable 5.2: no between_tools (they reject it)",
+            [adapt_body(ant, m, {"max_tokens": 400}).get("thinking") for m in ("claude-sonnet-5", "claude-sonnet-5-20260501", "claude-fable-5-2")], [None] * 3)
         chk("Anthropic 4.x: temperature kept", adapt_body(ant, "claude-sonnet-4-6", {"temperature": 0.2}).get("temperature"), 0.2)
         chk("OpenAI is not touched", adapt_body(ext[1], "gpt-5.5", {"temperature": 0.2}), {"temperature": 0.2})
         chk("JSON fence stripped", json_text('```json\n{"a": 1}\n```'), '{"a": 1}')

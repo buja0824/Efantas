@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "kind": "efantas-public-source",
- "source_commit": "6e87bae3eabba5de878dda65a93a29df852a3607",
- "source_time": "2026-12-16T06:36:59Z",
+ "source_commit": "7b1207be3b4fa8366e4938405dd8914617680532",
+ "source_time": "2026-12-16T09:01:08Z",
  "file_count": 1565,
- "tree_sha256": "9189b717a0cd9e57dde83f108f13a579cbe99426cabdec25f95c08e6865e2763",
+ "tree_sha256": "6ebd3feee2e2e614d63a70f60d8b31cea5dd5a695b0d2b686d856850bb095717",
  "checked": {
   "tool": "public_export",
   "strict": true,
@@ -478,8 +478,8 @@
   },
   {
    "path": "deploy/desktop_preview/assistant_api.py",
-   "sha256": "b01070be78b8d8560d6f64c15ab66dbaf7f210d45a47d8ae7487816b4e92fd9d",
-   "size": 71472,
+   "sha256": "7088f2a45f3b63bfd3e6316ac320c1d65bfadc91a6b51d8f35088f0d4901c74d",
+   "size": 72501,
    "mode": "644"
   },
   {
@@ -502,8 +502,8 @@
   },
   {
    "path": "deploy/desktop_preview/assistant_protocol.py",
-   "sha256": "ee768858c12fe8b03e7b17febad3ac0c3979d00db7e040f31b01b3da3c613e08",
-   "size": 39664,
+   "sha256": "1b947c62cb729666600023d25d2019ec1288fe4f3d30ce9cca7ac0232a6825bb",
+   "size": 40102,
    "mode": "644"
   },
   {
@@ -646,8 +646,8 @@
   },
   {
    "path": "deploy/desktop_preview/llm_compatibility.py",
-   "sha256": "0b3a4ea2ee48fb9f0c7f886e6abd1a9a7523b872134209e3f1f6ab3d313ac5a4",
-   "size": 9764,
+   "sha256": "848fc61fa102df6dfd3fed8499f0c57df065530d452854d2544c12d4cf1d3606",
+   "size": 9965,
    "mode": "644"
   },
   {
@@ -2566,8 +2566,8 @@
   },
   {
    "path": "deploy/pc_tools/i18n/en.json",
-   "sha256": "45f998bc65c1d963aacf36d4766adf103843a549a34ddaffde158966711ab2c7",
-   "size": 379820,
+   "sha256": "e668d5105bb75e7e2c3d2ac3425682bc3204f875bc1933bfecdc4b65c434ce7f",
+   "size": 380171,
    "mode": "644"
   },
   {
@@ -2590,8 +2590,8 @@
   },
   {
    "path": "deploy/pc_tools/i18n/ko.json",
-   "sha256": "fbf4e66b8a0840169ab4171e9804e4575127fe58c2fec5db2adc1f985ac21754",
-   "size": 390473,
+   "sha256": "2a213469fd321907c859eb3a2447e8242a55b489e1d8b41c36b96c0995f84f97",
+   "size": 390886,
    "mode": "644"
   },
   {
@@ -2632,8 +2632,8 @@
   },
   {
    "path": "deploy/pc_tools/llm_router.py",
-   "sha256": "d7a1b609738aea7049793c0a24f083f61ab8fe836e304b2cb83dede7880d50dd",
-   "size": 30572,
+   "sha256": "cb71b3c44dc27f30209c2fccd2e72e50e5b7ff7b7acdf72ba650e85a49ab5812",
+   "size": 32567,
    "mode": "644"
   },
   {
@@ -2644,14 +2644,14 @@
   },
   {
    "path": "deploy/pc_tools/llm_verified.json",
-   "sha256": "fdb9bc4ccea3b375f6a0c2c3672aaf606ff41be169d1182c93adb86dafe5739b",
-   "size": 49894,
+   "sha256": "8151346a5ddc532ceef87f430e85f663995cbb4d5c779adcf5bd9aa402dbfb80",
+   "size": 59006,
    "mode": "644"
   },
   {
    "path": "deploy/pc_tools/llm_verify.py",
-   "sha256": "1076c68c99f7a88006d562af64034875ae5ae31ffb10c64187936ebab2e8cdde",
-   "size": 14783,
+   "sha256": "bdbd1054ae10b2b5621c273467ccd00a9c0cc4f241c2eb784953cb31bc66aef5",
+   "size": 19014,
    "mode": "644"
   },
   {
@@ -3442,7 +3442,7 @@
   },
   {
    "path": "deploy/pc_tools/tasks/test_i18n.py",
-   "sha256": "f36c16de9ee6d85db2a4153aa3a289c703f65a86ce9f75780df2aa8936a67428",
+   "sha256": "80dc371f229cd93333e5c688880994e62ee0799d7df676ad49248ba037c64d13",
    "size": 498619,
    "mode": "644"
   },
@@ -3496,8 +3496,8 @@
   },
   {
    "path": "deploy/pc_tools/test_llm_compat.py",
-   "sha256": "17e9c1d55e382a9fe5d2bb18770e6be20d9f16f0bffd1210f60fff3c448d24af",
-   "size": 10102,
+   "sha256": "7c476eff17d839d338cb111fbce45d5d7268d20739cb468bf9b1696fd3827ac7",
+   "size": 12540,
    "mode": "644"
   },
   {
@@ -3880,20 +3880,20 @@
   },
   {
    "path": "docs/llm_compatibility.ja.md",
-   "sha256": "274998fc0dee902a3cb65c8a0c052ed303633d6cd74cc65ef5c722cfab276164",
-   "size": 8922,
+   "sha256": "7dff2c191831b12b978deadefdc04d5eebc59b408dc33f4367a578d768f302ad",
+   "size": 10709,
    "mode": "644"
   },
   {
    "path": "docs/llm_compatibility.ko.md",
-   "sha256": "46de3ce967a964a04ae807cfd1c1220106cb32e5bc1358e51e222b73af74651d",
-   "size": 8374,
+   "sha256": "730485a6b34a568ee3705a11734b27d6a403d848c16f8cb7e30b2d8dc65928ea",
+   "size": 9928,
    "mode": "644"
   },
   {
    "path": "docs/llm_compatibility.md",
-   "sha256": "741e2450bfd40d59b59ffba685ea30a342cdf8db346c69ecb90b0808b276ac9c",
-   "size": 7848,
+   "sha256": "609194d1a6cef93f37f1224287eadfc35e19513e6e33064cc407efa68a770ad5",
+   "size": 9147,
    "mode": "644"
   },
   {
@@ -7780,8 +7780,8 @@
   },
   {
    "path": "tests/desktop_preview/llm_compatibility_test.py",
-   "sha256": "9d3985cebdc5bfd3eadec1b2c6ae1b4eb331c6853807344bb8660710c2cf436a",
-   "size": 6601,
+   "sha256": "b873885df128b7491c307f648e44c42d2f88545a1a223a6d5f05208e63711953",
+   "size": 7351,
    "mode": "644"
   },
   {
@@ -9220,8 +9220,8 @@
   },
   {
    "path": "tests/desktop_preview/test_assistant.py",
-   "sha256": "d10dc1772db1b0a635cad3d2335e8a6431eea61aeb360ec405fa71a831b62fe0",
-   "size": 20072,
+   "sha256": "647f327308dd0555dc6dbfdd2f27c7d81eb659127bb02389c8bf65d5d3664337",
+   "size": 24103,
    "mode": "644"
   },
   {

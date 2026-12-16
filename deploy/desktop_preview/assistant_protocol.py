@@ -146,6 +146,10 @@ def payload(provider, model, history, tools, *, system=None, tool_choice=None):
         value = {'systemInstruction': {'parts': [{'text': system}]},
                  'contents': _gemini_contents(history),
                  'generationConfig': {'maxOutputTokens': 4096, 'candidateCount': 1}}
+        if re.match(r'(?:models/)?gemini-4(?![0-9])', str(model or '')):
+            # Gemini 4 always thinks (Neon and Hydrogen at high by default) and its output limit covers thinking and answer:
+            # low thinking, as the server measured these models, and the 32,768 Google asks of older callers (Carbon's own limit).
+            value['generationConfig'].update(maxOutputTokens=32768, thinkingConfig={'thinkingLevel': 'low'})
         if tools:
             # parametersJsonSchema supports the app's additionalProperties restriction;
             # the older OpenAPI-shaped "parameters" field does not accept that keyword.

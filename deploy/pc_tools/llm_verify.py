@@ -12,7 +12,7 @@ The public documents docs/llm_compatibility*.md (en · ko · ja) are updated sep
   python llm_verify.py table --write ../../docs/llm_verify_table.md
 
 Keys are read from the project .env (config.provider_settings — aliases such as GEMINIAPI_KEY·CLAUDEAPI_KEY·OPENAPI_KEY) and never printed.
-Per-purpose automatic assignment (report→gpt-5-mini in llm_router, etc.) is turned off for the measurement — it looks at the case where this one model handles every purpose.
+Per-purpose automatic assignment (report→gpt-6-luna in llm_router, etc.) is turned off for the measurement — it looks at the case where this one model handles every purpose.
 """
 from __future__ import annotations
 
@@ -69,7 +69,30 @@ def save(reg: dict):
 
 
 def upsert(reg: dict, entry: dict):
+    if entry.get("kind") == "external" and "retired" not in entry:
+        # a new measurement of a retired model ID keeps the mark, at any reasoning effort (a redirected ID answers with another model) —
+        # the mark belongs to provider + model as in retire(), not to the record id that carries the effort; retire --undo clears it
+        old = next((e for e in reg["entries"] if e.get("kind") == "external" and e.get("provider") == entry.get("provider")
+                    and e.get("model") == entry.get("model") and e.get("retired")), None)
+        if old is not None:
+            entry = {**entry, "retired": old["retired"]}
     reg["entries"] = [e for e in reg["entries"] if e["id"] != entry["id"]] + [entry]
+
+
+def retire(reg: dict, provider: str, model: str, date: str, note: str, undo: bool = False) -> int:
+    """Mark the external records of one model ID as shut down or redirected by its provider (or clear the mark with undo).
+    The records stay as history; the app does not offer a marked model, and the table lists it in its own section. Returns: records changed."""
+    prov = "anthropic" if provider == "claude" else provider
+    n = 0
+    for e in reg["entries"]:
+        if e.get("kind") == "external" and e.get("provider") == prov and e.get("model") == model:
+            if undo:
+                if e.pop("retired", None) is None:
+                    continue                                    # nothing to clear: not counted
+            else:
+                e["retired"] = {"date": date, "note": note}
+            n += 1
+    return n
 
 
 def _git_sha() -> str | None:
@@ -189,32 +212,50 @@ def table(reg: dict) -> str:
              + ", ".join(f"{n} → `{v['default_model']}`" for n, v in _cfg().PROVIDERS.items())
              + i18n.t("llm_verify.table.settings_tail"), ""]
     for kind, title in (("external", i18n.t("llm_verify.table.external")), ("local", i18n.t("llm_verify.table.local"))):
-        es = [e for e in reg["entries"] if e["kind"] == kind]
-        if not es:
+        es = [e for e in reg["entries"] if e["kind"] == kind and not e.get("retired")]
+        gone = [e for e in reg["entries"] if e["kind"] == kind and e.get("retired")]
+        if not es and not gone:
             continue
-        lines += [f"## {title}", ""]
-        if kind == "external":
-            lines += [i18n.t("llm_verify.table.external_header"), "|---|---|---|---|---|---|---|---|---|"]
-        else:
-            lines += [i18n.t("llm_verify.table.local_header"), "|---|---|---|---|---|---|---|---|---|---|"]
-        order = {"verified": 0, "usable": 1, "not_recommended": 2, "failed": 3}
-        for e in sorted(es, key=lambda e: (order[e["level"]], -((e.get("interpret") or {}).get("passed") or 0), e["model"])):
-            it, c = e.get("interpret") or {}, e.get("compat") or {}
-            bad = ", ".join(f"{p} {v['passed']}/{v['total']}" for p, v in (c.get("purposes") or {}).items() if v["passed"] < v["total"])
-            ccell = f"{c.get('passed', '-')}/{c.get('total', '-')}" + (f" ({bad})" if bad else "")
-            if e["level"] == "failed" and (e.get("error_sample") or it.get("error_sample")):
-                ccell += f" — {(e.get('error_sample') or it['error_sample'])[:90]}"
-            if kind == "external":
+        if es:
+            lines += _kind_table(kind, title, es)
+        if gone:                                                # shut down or redirected IDs: kept as a record, apart from the models that can be chosen
+            lines += [f"## {i18n.t('llm_verify.table.retired')}", "", i18n.t("llm_verify.table.retired_intro"), "",
+                      i18n.t("llm_verify.table.retired_header"), "|---|---|---|---|---|"]
+            for e in sorted(gone, key=lambda e: (e.get("provider") or "", e["model"], e.get("date") or "")):
+                r = e["retired"] if isinstance(e["retired"], dict) else {}
+                it, c = e.get("interpret") or {}, e.get("compat") or {}
                 eff = (e.get("settings") or {}).get("reasoning_effort")
-                lines.append(f"| {e['provider']} | `{e['model']}` | {(i18n.t('llm_verify.table.effort_prefix') + eff) if eff else '-'} | {it.get('passed')}/{it.get('total')} | {it.get('avg_s')}s | {ccell} | "
-                             f"${(e.get('cost_usd') or {}).get('per_interpret', 0):.5f} | {LEVELS[e['level']]} | {e.get('date')} |")
-            else:
-                lines.append(f"| {e['model']} | `{e['hf_id']}` | {e.get('license')} | {it.get('passed')}/{it.get('total')} | {it.get('avg_s')}s | {ccell} | "
-                             f"{e.get('speed_tok_s')} tok/s | {((e.get('vram_mb') or 0) / 1024):.1f}GB | {LEVELS[e['level']]} | {e.get('date')} |")
-        lines.append("")
+                when = (i18n.t("llm_verify.table.effort_prefix") + eff + ", " if eff else "") + str(e.get("date"))
+                lines.append(f"| {e.get('provider') or '-'} | `{e['model']}` | {r.get('note') or '-'} | {r.get('date') or '-'} | "
+                             f"{LEVELS[e['level']]} · {it.get('passed')}/{it.get('total')} · {c.get('passed', '-')}/{c.get('total', '-')} ({when}) |")
+            lines.append("")
     lines += [i18n.t("llm_verify.table.cost_note"),
               i18n.t("llm_verify.table.cache_note"), ""]
     return "\n".join(lines)
+
+
+def _kind_table(kind: str, title: str, es: list) -> list:
+    lines = [f"## {title}", ""]
+    if kind == "external":
+        lines += [i18n.t("llm_verify.table.external_header"), "|---|---|---|---|---|---|---|---|---|"]
+    else:
+        lines += [i18n.t("llm_verify.table.local_header"), "|---|---|---|---|---|---|---|---|---|---|"]
+    order = {"verified": 0, "usable": 1, "not_recommended": 2, "failed": 3}
+    for e in sorted(es, key=lambda e: (order[e["level"]], -((e.get("interpret") or {}).get("passed") or 0), e["model"])):
+        it, c = e.get("interpret") or {}, e.get("compat") or {}
+        bad = ", ".join(f"{p} {v['passed']}/{v['total']}" for p, v in (c.get("purposes") or {}).items() if v["passed"] < v["total"])
+        ccell = f"{c.get('passed', '-')}/{c.get('total', '-')}" + (f" ({bad})" if bad else "")
+        if e["level"] == "failed" and (e.get("error_sample") or it.get("error_sample")):
+            ccell += f" — {(e.get('error_sample') or it['error_sample'])[:90]}"
+        if kind == "external":
+            eff = (e.get("settings") or {}).get("reasoning_effort")
+            lines.append(f"| {e['provider']} | `{e['model']}` | {(i18n.t('llm_verify.table.effort_prefix') + eff) if eff else '-'} | {it.get('passed')}/{it.get('total')} | {it.get('avg_s')}s | {ccell} | "
+                         f"${(e.get('cost_usd') or {}).get('per_interpret', 0):.5f} | {LEVELS[e['level']]} | {e.get('date')} |")
+        else:
+            lines.append(f"| {e['model']} | `{e['hf_id']}` | {e.get('license')} | {it.get('passed')}/{it.get('total')} | {it.get('avg_s')}s | {ccell} | "
+                         f"{e.get('speed_tok_s')} tok/s | {((e.get('vram_mb') or 0) / 1024):.1f}GB | {LEVELS[e['level']]} | {e.get('date')} |")
+    lines.append("")
+    return lines
 
 
 def main():
@@ -225,6 +266,10 @@ def main():
     p.add_argument("--no-record", action="store_true")
     sub.add_parser("sync-local")
     p = sub.add_parser("table"); p.add_argument("--write")
+    p = sub.add_parser("retire", help="Mark a measured external model ID as shut down or redirected by its provider (the record stays; the app stops offering it)")
+    p.add_argument("--provider", required=True, choices=["gemini", "anthropic", "claude", "openai"]); p.add_argument("--model", required=True)
+    p.add_argument("--date", help="When the provider shut it down or started redirecting it (YYYY-MM-DD)"); p.add_argument("--note", help="What happened, in English")
+    p.add_argument("--undo", action="store_true", help="Clear the mark")
     a = ap.parse_args()
     reg = load()
     if a.cmd == "run":
@@ -234,6 +279,23 @@ def main():
             upsert(reg, e); save(reg)
     elif a.cmd == "sync-local":
         print(f"{sync_local(reg)} local entries recorded"); save(reg)
+    elif a.cmd == "retire":
+        if not a.undo:
+            if not (a.date and a.note and a.note.strip()):
+                raise SystemExit("retire needs --date and --note (or --undo)")
+            try:
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.date):
+                    raise ValueError
+                time.strptime(a.date, "%Y-%m-%d")
+            except ValueError:
+                raise SystemExit(f"not a date (YYYY-MM-DD): {a.date}")
+            if re.search(r"[|\r\n]", a.note):
+                raise SystemExit("the note goes into one table cell: no '|' and no line breaks")
+        n = retire(reg, a.provider, a.model, a.date, (a.note or "").strip(), undo=a.undo)
+        if not n:
+            raise SystemExit(f"no external record of {a.provider} {a.model}")
+        save(reg)
+        print(f"{n} record(s) of {a.model} " + ("unmarked" if a.undo else "marked retired"))
     elif a.cmd == "table":
         t = table(reg)
         if a.write:

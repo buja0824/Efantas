@@ -148,6 +148,40 @@ class RecordsKeepCaseNames(unittest.TestCase):
         self.assertEqual(entry["interface"], "Chat Completions — api.openai.com/v1")
 
 
+class RetiredModelIds(unittest.TestCase):
+    """A model ID its provider shut down or redirected: the mark belongs to provider + model (any reasoning effort), undo counts only
+    the marks it clears, the table lists the IDs even when none of their kind can still be chosen, and retire keeps a table cell intact."""
+    def entry(self, model, effort=None, **extra):
+        return {"id": f"external:openai:{model}" + (f":{effort}" if effort else ""), "kind": "external", "provider": "openai", "model": model,
+                "settings": {"reasoning_effort": effort}, "level": "verified", "interpret": {"passed": 15, "total": 15, "avg_s": 1.0},
+                "compat": {"passed": 13, "total": 13, "purposes": {}}, "cost_usd": {"per_interpret": 0.001}, "date": "2026-12-16", **extra}
+
+    def test_the_mark_follows_the_model_id(self):
+        import llm_verify as V
+        reg = {"entries": [self.entry("old-model")]}
+        self.assertEqual(V.retire(reg, "openai", "old-model", "2026-12-11", "Shut down"), 1)
+        V.upsert(reg, self.entry("old-model", "low"))                  # measured again at another effort: still retired
+        self.assertEqual([(e.get("retired") or {}).get("date") for e in reg["entries"]], ["2026-12-11", "2026-12-11"])
+        self.assertEqual(V.retire(reg, "openai", "old-model", None, None, undo=True), 2)
+        self.assertEqual(V.retire(reg, "openai", "old-model", None, None, undo=True), 0)
+
+    def test_the_table_lists_retired_ids_when_no_current_one_is_left(self):
+        import llm_verify as V
+        text = V.table({"entries": [self.entry("old-model", "low", retired={"date": "2026-12-11", "note": "Shut down"})]})
+        self.assertIn("| openai | `old-model` | Shut down | 2026-12-11 |", text)
+        self.assertIn("low, 2026-12-16)", text)
+
+    def test_retire_rejects_a_loose_date_and_a_cell_breaking_note(self):
+        import llm_verify as V
+        from unittest import mock
+        for date, note in (("2027-4-1", "Shut down"), ("2027-04-01", "Shut down | moved"), ("2027-04-01", "Shut down\nmoved")):
+            argv = ["llm_verify.py", "retire", "--provider", "openai", "--model", "gpt-5-mini", "--date", date, "--note", note]
+            with self.subTest(date=date, note=note), mock.patch.object(sys, "argv", argv), mock.patch.object(V, "save") as save:
+                with self.assertRaises(SystemExit):
+                    V.main()
+                save.assert_not_called()
+
+
 class NoFallback(unittest.TestCase):
     def test_external_measurement_blocks_local_fallback(self):
         """When measuring an external model, the 'external failure → local' fallback must not answer in its place (a defect where a 404 model passed 8/13)"""

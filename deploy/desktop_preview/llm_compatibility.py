@@ -67,6 +67,10 @@ def _score(value):
 def _entry(value):
     if not isinstance(value, dict) or value.get('kind') != 'external':
         return None
+    if value.get('retired'):
+        # The provider shut this model ID down or now answers it with another
+        # model. The record stays for history; the app does not offer it.
+        return None
     provider = value.get('provider')
     provider = 'claude' if provider == 'anthropic' else provider
     model, level = value.get('model'), value.get('level')

@@ -2,6 +2,70 @@
  "note": "Record of the LLMs confirmed compatible with this app, written by llm_verify.py (do not edit by hand)",
  "entries": [
   {
+   "id": "external:anthropic:claude-fable-5-2",
+   "kind": "external",
+   "provider": "anthropic",
+   "model": "claude-fable-5-2",
+   "interface": "OpenAI-compatible Chat Completions — api.anthropic.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-12-16",
+   "pipeline": "43793475",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 4.5,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 3.8,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 5.6,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 4.2,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 12.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 4.3,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 1.37001,
+    "compat": 0.39907,
+    "per_interpret": 0.091334,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 135.1,
+   "level": "verified"
+  },
+  {
    "id": "external:anthropic:claude-haiku-5-5",
    "kind": "external",
    "provider": "anthropic",
@@ -355,7 +419,11 @@
    },
    "seconds": 12.7,
    "level": "failed",
-   "error_sample": "HTTPError: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features"
+   "error_sample": "HTTPError: HTTP 404: This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features",
+   "retired": {
+    "date": "2026-12-01",
+    "note": "Deprecated; requests now go to gemini-3.5-flash-lite, and access is limited to earlier users"
+   }
   },
   {
    "id": "external:gemini:gemini-3-flash-preview",
@@ -611,7 +679,11 @@
     "unpriced_calls": 0
    },
    "seconds": 81.0,
-   "level": "verified"
+   "level": "verified",
+   "retired": {
+    "date": "2026-10-08",
+    "note": "Deprecated; requests now go to gemini-3.6-flash"
+   }
   },
   {
    "id": "external:gemini:gemini-3.5-flash-lite",
@@ -805,7 +877,11 @@
     "unpriced_calls": 0
    },
    "seconds": 88.5,
-   "level": "verified"
+   "level": "verified",
+   "retired": {
+    "date": "2026-10-08",
+    "note": "Deprecated; requests now go to gemini-3.8-flash"
+   }
   },
   {
    "id": "external:gemini:gemini-3.8-flash:none",
@@ -935,6 +1011,198 @@
    "level": "verified"
   },
   {
+   "id": "external:gemini:gemini-4-carbon",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-4-carbon",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-12-16",
+   "pipeline": "43793475",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 5.8,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 4.9,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 4.5,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 4.7,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 4.4,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 4.5,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.32229,
+    "compat": 0.10125,
+    "per_interpret": 0.021486,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 149.8,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-4-hydrogen",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-4-hydrogen",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-12-16",
+   "pipeline": "43793475",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.1,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 2.5,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 4.5,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.9,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 5.1,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.8,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.19004,
+    "compat": 0.07815,
+    "per_interpret": 0.012669,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 93.7,
+   "level": "verified"
+  },
+  {
+   "id": "external:gemini:gemini-4-neon",
+   "kind": "external",
+   "provider": "gemini",
+   "model": "gemini-4-neon",
+   "interface": "OpenAI-compatible Chat Completions — generativelanguage.googleapis.com/v1beta/openai",
+   "settings": {
+    "reasoning_effort": "low"
+   },
+   "date": "2026-12-16",
+   "pipeline": "43793475",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 5.6,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 4.9,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 9.8,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 6.3,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 13.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 4.7,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.38393,
+    "compat": 0.18259,
+    "per_interpret": 0.025595,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 175.1,
+   "level": "verified"
+  },
+  {
    "id": "external:openai:gpt-5-mini",
    "kind": "external",
    "provider": "openai",
@@ -999,7 +1267,11 @@
     "unpriced_calls": 0
    },
    "seconds": 133.8,
-   "level": "usable"
+   "level": "usable",
+   "retired": {
+    "date": "2026-12-11",
+    "note": "Shut down by OpenAI; its replacement is gpt-6.1-terra"
+   }
   },
   {
    "id": "external:openai:gpt-5.4-mini",
@@ -1319,6 +1591,198 @@
     "unpriced_calls": 0
    },
    "seconds": 76.9,
+   "level": "verified"
+  },
+  {
+   "id": "external:openai:gpt-6.1-terra",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-6.1-terra",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-12-16",
+   "pipeline": "43793475",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 4.6,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 3.9,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 3.7,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.3,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 6.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.7,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.02329,
+    "compat": 0.0161,
+    "per_interpret": 0.001553,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 121.3,
+   "level": "verified"
+  },
+  {
+   "id": "external:openai:gpt-6.2-sol",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-6.2-sol",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-12-16",
+   "pipeline": "43793475",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.8,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 3.1,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 2.7,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 2.2,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 3.5,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.0,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.04916,
+    "compat": 0.0305,
+    "per_interpret": 0.003277,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 96.7,
+   "level": "verified"
+  },
+  {
+   "id": "external:openai:gpt-6.3-astra",
+   "kind": "external",
+   "provider": "openai",
+   "model": "gpt-6.3-astra",
+   "interface": "Chat Completions — api.openai.com/v1",
+   "settings": {
+    "reasoning_effort": null
+   },
+   "date": "2026-12-16",
+   "pipeline": "43793475",
+   "interpret": {
+    "passed": 15,
+    "total": 15,
+    "avg_s": 3.8,
+    "failures": [],
+    "errors": 0
+   },
+   "compat": {
+    "passed": 13,
+    "total": 13,
+    "purposes": {
+     "query_compile": {
+      "passed": 5,
+      "total": 5,
+      "avg_s": 4.0,
+      "failures": []
+     },
+     "report": {
+      "passed": 3,
+      "total": 3,
+      "avg_s": 2.6,
+      "failures": []
+     },
+     "server_chat": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.1,
+      "failures": []
+     },
+     "summary": {
+      "passed": 1,
+      "total": 1,
+      "avg_s": 4.0,
+      "failures": []
+     },
+     "model_pick": {
+      "passed": 2,
+      "total": 2,
+      "avg_s": 3.6,
+      "failures": []
+     }
+    }
+   },
+   "cost_usd": {
+    "interpret_15": 0.20146,
+    "compat": 0.12638,
+    "per_interpret": 0.013431,
+    "calls": 28,
+    "unpriced_calls": 0
+   },
+   "seconds": 104.9,
    "level": "verified"
   },
   {
@@ -2428,5 +2892,5 @@
    "level": "verified"
   }
  ],
- "updated": "2026-12-06"
+ "updated": "2026-12-16"
 }

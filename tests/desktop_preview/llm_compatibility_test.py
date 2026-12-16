@@ -126,6 +126,16 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(set(record['provider'] for record in rows), {'claude', 'gemini', 'openai'})
         self.assertIn('gemini-3.6-flash', [model for model, _ in compatibility.model_choices(rows, 'gemini')])
 
+    def test_retired_records_are_not_offered(self):
+        self.write([entry(model='claude-current-model'),
+                    entry(model='claude-retired-model', retired={'date': '2026-12-11', 'note': 'Shut down'})])
+        self.assertEqual([model for model, _ in compatibility.model_choices(compatibility.load_registry(self.path), 'claude')],
+                         ['claude-current-model'])
+        rows = compatibility.load_registry(ROOT / 'deploy/pc_tools/llm_verified.json')
+        offered = [model for provider in ('openai', 'gemini') for model, _ in compatibility.model_choices(rows, provider)]
+        for gone in ('gpt-5-mini', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.7-flash'):
+            self.assertNotIn(gone, offered)
+
 
 if __name__ == '__main__':
     unittest.main()

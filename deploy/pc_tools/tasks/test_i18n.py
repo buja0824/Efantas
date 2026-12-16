@@ -915,7 +915,7 @@ class ErrorsCarryMessageIds(unittest.TestCase):
 
 
 HANGUL = __import__("re").compile(KO["<module>.1"])
-PINNED_KO = (3169, "3d4bf2bd00236bdf42e40cd7de9ac361e5a3fa4848fc493ea867b5971f0ef98b")   # The whole Korean source text (number of ids, fingerprint) — each time sentences get message ids, compare with the original text, then update. Texts changed on purpose: check that the fingerprint of the rest is unchanged, then update.
+PINNED_KO = (3172, "2e8811a01d5bdfa778b8cd553d6a861e15717836dbf96eaa59345aa9914b38f0")   # The whole Korean source text (number of ids, fingerprint) — each time sentences get message ids, compare with the original text, then update. Texts changed on purpose: check that the fingerprint of the rest is unchanged, then update.
 
 
 def _strings(o, path=""):

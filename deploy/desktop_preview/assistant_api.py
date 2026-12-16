@@ -95,6 +95,7 @@ class AssistantClient(QObject):
         self.dialog = None
         self.history = []
         self.checkpoint = []
+        self.claude_sent = None
         self.messages = []
         self.proposals = {}
         self.context = {}
@@ -917,6 +918,7 @@ class AssistantClient(QObject):
     def _clear(self):
         self.history = []
         self.checkpoint = []
+        self.claude_sent = None
         self.messages = []
         self.proposals = {}
         self.context = {}
@@ -995,6 +997,17 @@ class AssistantClient(QObject):
             self._fail(_copy('p2.native.assistant.assistant_api.the_tool_query_or_conversation_limit_was_reached', 'The tool-query or conversation limit was reached. Split the request into smaller parts.'))
             return
         tools = list(self.protocol.APP_TOOLS) + [self.protocol.MCP_TOOLS[k] for k in sorted(self.mcp.tools)]
+        system = None
+        if self.provider == 'claude':
+            # Claude accepts the thinking blocks it gets back only while system and tools are as they were when it wrote
+            # them (Claude Fable 5.2 rejects every later request otherwise). MCP tools come and go and the app language
+            # can change, so a conversation keeps what its first request sent: MCP tools still connecting are declared
+            # from the start, and a call to one that is not connected gets the usual error result.
+            if self.claude_sent is None or not any(item.get('role') == 'assistant' for item in self.history):
+                if getattr(self.mcp, 'state_code', '') == 'connecting':
+                    tools = list(self.protocol.APP_TOOLS) + [self.protocol.MCP_TOOLS[k] for k in sorted(self.protocol.MCP_TOOLS)]
+                self.claude_sent = (self.protocol.system_prompt(), tools)
+            system, tools = self.claude_sent
         local = self.provider == 'local'
         sid = self.local_state.get('server_instance_id') if local else None
         origin = self.origin if local else None
@@ -1010,7 +1023,7 @@ class AssistantClient(QObject):
                     self._message('notice', _copy('p2.native.assistant.assistant_api.reduced_older_conversation_history_to_fit_the_local', 'Reduced older conversation history to fit the local model context. The current request and its tool results are preserved.'))
                 request = QNetworkRequest(QUrl(origin + _local.ENDPOINT))
             else:
-                body = self.protocol.payload(self.provider, self.model, self.history, tools)
+                body = self.protocol.payload(self.provider, self.model, self.history, tools, system=system)
                 request = QNetworkRequest(QUrl(self.protocol.endpoint(self.provider, self.model)))
         except (ValueError, KeyError, TypeError) as exc:
             self._fail(str(exc) if local and isinstance(exc, ValueError) else _copy('p2.native.assistant.assistant_api.check_the_provider_and_model_settings_then_try', 'Check the provider and model settings, then try in a new conversation.'))
