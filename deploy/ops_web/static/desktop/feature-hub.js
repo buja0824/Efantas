@@ -115,10 +115,15 @@
       const role=roleOf(mode);
       return catalog().flatMap(page=>{
         const category=groupLabel(categories.find(row=>row.id===page.category)||{id:page.category,label:page.category});
-        const common={route:page.route,category,recommended:page.roles.includes(role)};
+        const common={route:page.route,category,categoryId:page.category,recommended:page.roles.includes(role)};
         return [{...common,id:'route:'+page.route,featureId:'page-'+page.route,label:pageTitle(page),terms:[...labels('route.'+page.route+'.title',page.title),...labels('route.'+page.route+'.description',page.description),...(page.keywords||[])]},
           ...page.sections.map(item=>({...common,id:'feature:'+item.id,featureId:item.id,label:sectionTitle(item),terms:sectionWords(item)}))];
       });
+    }
+    // Translated name of a feature category, for callers that group commands by categoryId.
+    function categoryLabel(id) {
+      const row=categories.find(item=>item.id===id);
+      return row?groupLabel(row):null;
     }
     function searchCommands(value='',mode='general') {
       const tokens=normalize(typeof value==='string'?value.slice(0,160):'').split(' ').filter(Boolean);
@@ -267,7 +272,7 @@
       if(focusFrame!==null)env.cancelAnimationFrame?.(focusFrame);focusFrame=null;
       if(binding){env.document?.removeEventListener?.('input',binding.input);env.document?.removeEventListener?.('compositionend',binding.input);env.document?.removeEventListener?.('click',binding.click);binding=null;}
     }
-    return {render,context,bind,afterRender,destroy,catalog,search,resolve,commands,searchCommands,open};
+    return {render,context,bind,afterRender,destroy,catalog,search,resolve,commands,searchCommands,categoryLabel,open};
   }
   const api=create(root);api.create=create;api.categories=categories.map(row=>({...row}));
   root.EfantasFeatureHub=api;

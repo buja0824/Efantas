@@ -117,7 +117,7 @@ HEAD_JOB_KEYS = ["running", "kind", "title", "started", "finished", "result", "e
 HEAD_IDLE_KEYS = ["running", "kind", "title", "started", "finished", "result", "error", "command_id", "n_lines", "task"]
 HEAD_OVERVIEW_KEYS = {"": ["hardware", "runtime", "models", "recommended", "catalog_version", "paths", "notes", "mode", "external_llm_configured", "install_supported", "how", "server"],
                       "runtime": ["installed", "others", "variant", "variant_why", "download_mb", "tag", "license"],
-                      "models.0": ["id", "title", "hf_id", "file", "quant", "size_mb", "license", "quantized_by", "params_b", "note", "recommend", "measured", "fit",
+                      "models.0": ["id", "title", "hf_id", "revision", "file", "quant", "size_mb", "license", "quantized_by", "params_b", "note", "recommend", "measured", "fit",
                                    "installed", "active", "min_build", "vision"],
                       "how": ["install", "vision", "cancel", "remove", "use"], "recommended": ["id", "verdict", "why"]}
 HEAD_DONE_RECEIPT_KEYS = ["ok", "kind", "command_id", "result", "saved_revision", "note", "state", "saved", "known", "at", "done_at", "replayed",

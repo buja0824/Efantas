@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "kind": "efantas-public-source",
- "source_commit": "1838618fd8ad0f050f9631e90a284a8f6e2681b8",
- "source_time": "2026-12-14T17:42:33Z",
- "file_count": 1547,
- "tree_sha256": "518c672955b3aee37035b0c42a483da5c2303322b78b8438d8f179a260d66cc8",
+ "source_commit": "6e87bae3eabba5de878dda65a93a29df852a3607",
+ "source_time": "2026-12-16T06:36:59Z",
+ "file_count": 1565,
+ "tree_sha256": "9189b717a0cd9e57dde83f108f13a579cbe99426cabdec25f95c08e6865e2763",
  "checked": {
   "tool": "public_export",
   "strict": true,
@@ -34,7 +34,7 @@
   },
   {
    "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
-   "sha256": "773847cf0f2fecc50463cc2a52861f298a07a3abde2a909072869139965193e3",
+   "sha256": "29cdc04f54c48f298a408793c6b3b8e6d446e654d92e8aa351eb1023fec321f1",
    "size": 1806,
    "mode": "644"
   },
@@ -466,8 +466,8 @@
   },
   {
    "path": "deploy/desktop_preview/app_capture.py",
-   "sha256": "580011c7af0692bd98b3b529c6fa7ca0550e9205eee72da6aff2c88e28854f39",
-   "size": 41099,
+   "sha256": "1ed32fa60d695fed4d97f58e36691adf7cc656fee6188b37c4e61ee42141c7fb",
+   "size": 41294,
    "mode": "644"
   },
   {
@@ -478,14 +478,14 @@
   },
   {
    "path": "deploy/desktop_preview/assistant_api.py",
-   "sha256": "cab9c7bcd4d4877bbd3737715cbf24287df7f4b7ba6db6360f7995eb63c7a962",
-   "size": 66800,
+   "sha256": "b01070be78b8d8560d6f64c15ab66dbaf7f210d45a47d8ae7487816b4e92fd9d",
+   "size": 71472,
    "mode": "644"
   },
   {
    "path": "deploy/desktop_preview/assistant_credentials.py",
-   "sha256": "e7e2b92897de517de7bb37871d2dd0a6696f919afdfcd11a4efa926b0cc0d23e",
-   "size": 4584,
+   "sha256": "847ace5966964f073b26e2cb20b23b226d62a8a64c35c4ba4e7b972d3a6bdc15",
+   "size": 4858,
    "mode": "644"
   },
   {
@@ -496,7 +496,7 @@
   },
   {
    "path": "deploy/desktop_preview/assistant_mcp.py",
-   "sha256": "1a075c06625b237dee1e84ca2397ee10c6719b6443fb7c89acbbfa1a97ddc26d",
+   "sha256": "52dace38c041bd72358f5c345b003841dced74cbf497032629e3b4d33af96d82",
    "size": 8345,
    "mode": "644"
   },
@@ -610,8 +610,8 @@
   },
   {
    "path": "deploy/desktop_preview/inline_dialogs.py",
-   "sha256": "c2adb4fc9228159a2303510cbbcca565cf445764233314221f98a6a971d7b759",
-   "size": 18785,
+   "sha256": "4e5486046a66be42d5a873dfd222b52b02bfb52fae79bacfdc25e793736e2859",
+   "size": 23557,
    "mode": "644"
   },
   {
@@ -634,26 +634,26 @@
   },
   {
    "path": "deploy/desktop_preview/launch.py",
-   "sha256": "61a706f5a3ddc3a83413a43b3e71fa7817c7922286b3ac4e4ae9145aef837858",
-   "size": 90538,
+   "sha256": "cd9264720f40baafbbe64f9627892264fed770ede6a588f801e9f2e0b3077e11",
+   "size": 93548,
    "mode": "644"
   },
   {
    "path": "deploy/desktop_preview/lifecycle.py",
-   "sha256": "977d4b7a384dff1b396f1b04e0c22b1108766b51c9c9b7c745bc075d9f14bef0",
-   "size": 32086,
+   "sha256": "4a78636a29f33b7c41a56aa6442a0ab5bc78fe470853309f9e2c78145b569965",
+   "size": 54153,
    "mode": "644"
   },
   {
    "path": "deploy/desktop_preview/llm_compatibility.py",
-   "sha256": "eb2d25d0dc35c8132af5be7f2d19284ada45d10e8428b992371a283e1858e614",
-   "size": 9225,
+   "sha256": "0b3a4ea2ee48fb9f0c7f886e6abd1a9a7523b872134209e3f1f6ab3d313ac5a4",
+   "size": 9764,
    "mode": "644"
   },
   {
    "path": "deploy/desktop_preview/llm_connection.py",
-   "sha256": "b6bcb7e46fc59f91e11d949662302ffca79082850c8bed2e0e4c3e247aaf7896",
-   "size": 25615,
+   "sha256": "01f5a746d9d1224bfe988a17482ca57a7d402fa82e4f6021df2c4e6428f7d3dd",
+   "size": 34262,
    "mode": "644"
   },
   {
@@ -694,7 +694,7 @@
   },
   {
    "path": "deploy/desktop_preview/packaging/EfantasDesktop.spec",
-   "sha256": "a52df9807cc236e4e9d297e5eab45e4cbb35adbb287e9e277381fb0fefcd3096",
+   "sha256": "1b6170c566c145a373b39b732a39a30af47bbdccdaa154a072e60d1bdc5e7f16",
    "size": 3946,
    "mode": "644"
   },
@@ -724,7 +724,7 @@
   },
   {
    "path": "deploy/desktop_preview/packaging/build.py",
-   "sha256": "bbd280cff2c76f7c943b28088a19717c832a61983e3610ab7dcdd17253e9e9fa",
+   "sha256": "152b0799196c7c3907430e7c85a900238dea62a61ee2b203529e1e055060a0dd",
    "size": 11513,
    "mode": "644"
   },
@@ -940,8 +940,8 @@
   },
   {
    "path": "deploy/desktop_preview/photo_tasks.py",
-   "sha256": "3835391f40840b452dcad4355d2bd568c6ce7dafbfcec19d2083afd4df851bb5",
-   "size": 244329,
+   "sha256": "36ee9fdeb2ea1fe3e01c4bf8f423d399c13c59468951cb990cecb0a2c3f334c5",
+   "size": 245321,
    "mode": "644"
   },
   {
@@ -1054,14 +1054,14 @@
   },
   {
    "path": "deploy/desktop_preview/settings.py",
-   "sha256": "0a6baee95cc4c72c584e5268a5d66398504f992a442739c3537d5bd3f7d2cf94",
-   "size": 14005,
+   "sha256": "e4434a2edfe6a5a5907cc170f86bc5a14963cf69b4a83938394a5b02175480a7",
+   "size": 14970,
    "mode": "644"
   },
   {
    "path": "deploy/desktop_preview/setup_flow.py",
-   "sha256": "5d7dd92e378084cec8a8aa6bc0a7154cf673690229c7ba868cb1a300724d4d05",
-   "size": 19893,
+   "sha256": "247d587baca5fec1e13873c5f07dae8e5945405e838811f4d0e7b654823df43b",
+   "size": 22716,
    "mode": "644"
   },
   {
@@ -1108,8 +1108,8 @@
   },
   {
    "path": "deploy/desktop_preview/window_chrome.py",
-   "sha256": "4f0740481d7b72eb91f674c09dcbee0abba6c32818e4db5ce93ca1f057f2e312",
-   "size": 9767,
+   "sha256": "b3c5e1c5de4f959c700c250378427650bd7ecc95fc3e9ca91323c2a86e97d6ba",
+   "size": 9849,
    "mode": "644"
   },
   {
@@ -1444,14 +1444,14 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/action-notice.css",
-   "sha256": "07f8c2fe4fd2eaa59353ed91b5cc440176d762831e800e5f119c66cfdbf837a0",
-   "size": 3062,
+   "sha256": "7b4149b4c2a184939ef8e1baeca60a1bc98ee835b1daca1cdc420c759ef8ce10",
+   "size": 5243,
    "mode": "644"
   },
   {
    "path": "deploy/ops_web/static/desktop/action-notice.js",
-   "sha256": "ea436b009d81e8885a3c66a6d994b286f6cebc4a521d0b2747163c3067a7d4fb",
-   "size": 11327,
+   "sha256": "884085d4a13ecc591b1064a9e04af30e62969d9e1eab741ec11fd1216f9264e3",
+   "size": 11748,
    "mode": "644"
   },
   {
@@ -1468,20 +1468,20 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/app-capture.css",
-   "sha256": "953371cc41d28feb9c0d07aba862ea81ca2ff9fc43303d0993d9675c0e700cb3",
-   "size": 5729,
+   "sha256": "fbe10c7bc31ab6c307c892bec28024d359a383e5e931338792d02764633a9a09",
+   "size": 6926,
    "mode": "644"
   },
   {
    "path": "deploy/ops_web/static/desktop/app-capture.js",
-   "sha256": "0d4c3ce09af2c0d677321bd4b631985963eff498673692fa63c047ea57f7a203",
-   "size": 27679,
+   "sha256": "f2924c0ccb98f38267e2322a6f05aedf836c2d90880e4f2f819ff92aae5b0683",
+   "size": 38375,
    "mode": "644"
   },
   {
    "path": "deploy/ops_web/static/desktop/app-settings.js",
-   "sha256": "c7c4fe216c7667fad746dc4e3067bf820d0479fb2c5f77c6cbebf35b5dd0e19a",
-   "size": 15520,
+   "sha256": "85ac80dcd273f4f2a4f58c6d00434182f5ed2efc0478dbb2f3ae0323aabc637e",
+   "size": 18034,
    "mode": "644"
   },
   {
@@ -1534,8 +1534,8 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/assistant-guide.js",
-   "sha256": "36266f7af178f7ece1475ff2b398678a982350dbae4963d519de478610d4daf8",
-   "size": 10035,
+   "sha256": "76a8dd7557a23f27fcf2345b2a819aaba84c4264dcdd033a1afe30a8efdb3032",
+   "size": 10980,
    "mode": "644"
   },
   {
@@ -1570,8 +1570,8 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/composer.css",
-   "sha256": "6fe593e2153ea1c821dcd74fb0811ef8ab546c664e1d1c73d45d5ae409ffee5c",
-   "size": 6760,
+   "sha256": "f46d148d1ad6e8226e0faefb00a86360ee11168402e12b5f97c39fd34c2e7d19",
+   "size": 7730,
    "mode": "644"
   },
   {
@@ -1594,14 +1594,14 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/connections.css",
-   "sha256": "246c21b73bdb02f9e17c41e82163410b8ce95ee91dd499e67274dc6e3cf03489",
-   "size": 8712,
+   "sha256": "769cf765e06e60e93a08d802b29e0fbed1d05fc90d9696a9da53aea201e77d56",
+   "size": 10414,
    "mode": "644"
   },
   {
    "path": "deploy/ops_web/static/desktop/connections.js",
-   "sha256": "d43e80273031fa784107eba60002f20dc838c28576ded82c036fcaa6ed5e9d4e",
-   "size": 21276,
+   "sha256": "b181c34b6a67efcf7fbfbbdff5bfaf947991a7813ddb638914ae2cfac204dbaa",
+   "size": 29650,
    "mode": "644"
   },
   {
@@ -1642,8 +1642,8 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/feature-hub.js",
-   "sha256": "d4caab71444fc5c6bc18fa0708a0f8f9bd2ecada021d2616d1782d94eb17fc27",
-   "size": 32732,
+   "sha256": "5250f7938282fb827bb2c03172971da408ed2767127aae79c34117ff29f88726",
+   "size": 32995,
    "mode": "644"
   },
   {
@@ -1671,9 +1671,21 @@
    "mode": "644"
   },
   {
+   "path": "deploy/ops_web/static/desktop/image-viewer.css",
+   "sha256": "204552a6d7ed04e92d69807eeea7ccbf935fe5c9b957ac5654427a20437bec89",
+   "size": 4624,
+   "mode": "644"
+  },
+  {
+   "path": "deploy/ops_web/static/desktop/image-viewer.js",
+   "sha256": "ac8cc138c892a1b4f4f5a91a07f36e27d815b1f224e2860f30f0a8450ccb4f98",
+   "size": 21835,
+   "mode": "644"
+  },
+  {
    "path": "deploy/ops_web/static/desktop/index.html",
-   "sha256": "fe5007bc6df1ab4f6f83a28272a6be248c07e32216f44fd8ce07501054e1ba0f",
-   "size": 19730,
+   "sha256": "6de8e454845ad0f7bda3c0eccc46283e1e606929def15747e437004ddc232576",
+   "size": 22072,
    "mode": "644"
   },
   {
@@ -1690,8 +1702,20 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/lifecycle.js",
-   "sha256": "a91db97b2d0d02d982338a09e9dcf948af885ca06cf3df08333d18cb4775e85f",
-   "size": 13847,
+   "sha256": "84f65a298c787fcb95d79d1f63b0cf01fc6cbfd7caba7882b0385dd62f1118f5",
+   "size": 17355,
+   "mode": "644"
+  },
+  {
+   "path": "deploy/ops_web/static/desktop/live-hud.css",
+   "sha256": "e719e5d243543b7afc5ae28c0bcb9960113fb70ccbe3a940bb26be49f2b1242a",
+   "size": 1843,
+   "mode": "644"
+  },
+  {
+   "path": "deploy/ops_web/static/desktop/live-hud.js",
+   "sha256": "4b4ac1888f34eab1d5259d028f66706d0cddaccb5aeaccb9edb4e1b5625d2e8a",
+   "size": 8515,
    "mode": "644"
   },
   {
@@ -1720,14 +1744,14 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/locales/en.js",
-   "sha256": "7c2e9fc6a4a2f6fa871a6f297b612ae2ae7def52bd4896f0a68104e2e3c35019",
-   "size": 855247,
+   "sha256": "a4b81e584de6add3100385c11cc5ac26141e533858fd6b3d024834ab910d2859",
+   "size": 874559,
    "mode": "644"
   },
   {
    "path": "deploy/ops_web/static/desktop/locales/ko.js",
-   "sha256": "f3d0261f2109c6b0d88ea0dfedecf1b7a639755d67180f533be44bb6caa0b847",
-   "size": 948867,
+   "sha256": "3a89d40e54709f13e0802f377509bebc57dc9fdbfedb2ddb230251076fdac1a0",
+   "size": 969835,
    "mode": "644"
   },
   {
@@ -1756,8 +1780,8 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/monitor.js",
-   "sha256": "fcfcc9731a5213fe7c79584cf6e306d43e87412b5bd20f291b20f825c39207ba",
-   "size": 7307,
+   "sha256": "2cd0d8c10b1bcd4f977f10ab93c8ef690a28c7a31660fe069e6176598a0f553c",
+   "size": 8942,
    "mode": "644"
   },
   {
@@ -1786,8 +1810,8 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/panel-layout.css",
-   "sha256": "f84a98bcc07659d88f5c802e937d585eb5460d28041fd32dc07d365a05ae39d2",
-   "size": 13197,
+   "sha256": "ef0dba0215c4f955f0c472ed5533247b91a575ad673e756690f1ac0adbecc5d4",
+   "size": 13811,
    "mode": "644"
   },
   {
@@ -1798,14 +1822,14 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/photo-tasks.css",
-   "sha256": "a7ecb92846eae9ab3005104ca8afc014d471c6318908f9d9ef401df114f46ef1",
-   "size": 27549,
+   "sha256": "10cc155155ba2adb7445e660b22987da559bada85a5278bf1b9522045ab8bdaa",
+   "size": 29846,
    "mode": "644"
   },
   {
    "path": "deploy/ops_web/static/desktop/photo-tasks.js",
-   "sha256": "0217cac63c3f59e534fb7a60504fe40a1f4f8ec18f8e0e60912c18a06d19d32f",
-   "size": 332778,
+   "sha256": "6c2d1a8d4fcff2309024f96aa652f861a5d7132762b63eb1cf2c56af2f176c77",
+   "size": 346597,
    "mode": "644"
   },
   {
@@ -1818,6 +1842,18 @@
    "path": "deploy/ops_web/static/desktop/preview-data.js",
    "sha256": "8f495e2ba9cef8e98ef7738eed1989561473a8bab57b3f1e5121ca5713a33c9f",
    "size": 9046,
+   "mode": "644"
+  },
+  {
+   "path": "deploy/ops_web/static/desktop/process-steps.css",
+   "sha256": "3c162bb6bd5bc619c4fd396d112899fc4b881ea5d351a94108ac12f8a2442f48",
+   "size": 4042,
+   "mode": "644"
+  },
+  {
+   "path": "deploy/ops_web/static/desktop/process-steps.js",
+   "sha256": "42cc05bdf45d03f3766ba027a676f461ab4266e1920947980ef14b226a8c8820",
+   "size": 7782,
    "mode": "644"
   },
   {
@@ -1929,6 +1965,18 @@
    "mode": "644"
   },
   {
+   "path": "deploy/ops_web/static/desktop/step-button.css",
+   "sha256": "89f1d2b26523735b9405f76096a00266805dc06f6f8a8b6c386d22336ddfbc2e",
+   "size": 4023,
+   "mode": "644"
+  },
+  {
+   "path": "deploy/ops_web/static/desktop/step-button.js",
+   "sha256": "4adb2998f38544771f1540595531055baba44d5472ff74b80a574a1f42d48e95",
+   "size": 17254,
+   "mode": "644"
+  },
+  {
    "path": "deploy/ops_web/static/desktop/task-documents.css",
    "sha256": "03f8eecc530df1200350a3cec09d1eb1f62b867a221f3c7d5b5519d7bf0b2bbb",
    "size": 4834,
@@ -2020,20 +2068,20 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/workbench-shell.css",
-   "sha256": "2d5c2bec8af4b60e81fe8f220f0a456a1a6db08695052978cbcace70f03b153a",
-   "size": 76813,
+   "sha256": "f4fd961b7ad6130e9e22500b79ecd8a259dec65b3f6b3ca8ad63f9857ccbea4b",
+   "size": 78224,
    "mode": "644"
   },
   {
    "path": "deploy/ops_web/static/desktop/workbench-shell.js",
-   "sha256": "7c9bf45bb5dca252406c634428bc2095d5418d7a2cb25972b5e877fceb305903",
-   "size": 86325,
+   "sha256": "27c340b404a7e9547c764a43a90555da0679b2033d4520078e436e01a7021109",
+   "size": 87937,
    "mode": "644"
   },
   {
    "path": "deploy/ops_web/static/desktop/workbench-status.js",
-   "sha256": "ed6ccfebf82c62bfdfd2735e6ff04c4f07bbcaa49efea9181011d4d3c65e1973",
-   "size": 7198,
+   "sha256": "8b6a626c2a7251006d4221ebbcdfa345310aeac3a9ec725123fa20665171d7ce",
+   "size": 7687,
    "mode": "644"
   },
   {
@@ -2050,8 +2098,8 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/workbench.js",
-   "sha256": "a01336902b1c002018511d288fb08a37deeadbcb432da371613a3d1acddea680",
-   "size": 31928,
+   "sha256": "be5b7360259f257512fa79f269eeb1de8e5d24e8ae0840426db98acb688dcf90",
+   "size": 32188,
    "mode": "644"
   },
   {
@@ -2074,8 +2122,8 @@
   },
   {
    "path": "deploy/ops_web/static/desktop/workspace.js",
-   "sha256": "2fbac1efefd5d9209d6f41cadd753da18dc2bd5cfa3cd8c31325d0ee27edd520",
-   "size": 24453,
+   "sha256": "3083451f7b6448bf9e30ae949126fbc6e31d51363b13c9014170fb7cd8c9f667",
+   "size": 24713,
    "mode": "644"
   },
   {
@@ -2608,8 +2656,8 @@
   },
   {
    "path": "deploy/pc_tools/local_llm.py",
-   "sha256": "c88c13217bccfd0a3fdcadad599c16c1fde6f76ed6b20ee1578933ac1d2cdb4a",
-   "size": 75386,
+   "sha256": "7b155108c9c449d832dddc89d5a262463e35adda28b6ec4b709894c16d8a8bee",
+   "size": 75417,
    "mode": "644"
   },
   {
@@ -2878,7 +2926,7 @@
   },
   {
    "path": "deploy/pc_tools/tasks/identity_collect.py",
-   "sha256": "ef0e12aaee85ec97005e162e1b768a449fc388d827a6acee395768325e9493d9",
+   "sha256": "cc2c3d491abe6141322221fcd0cfed98df7f9cc7812f1a271d481fe058597d1b",
    "size": 48586,
    "mode": "644"
   },
@@ -3460,8 +3508,8 @@
   },
   {
    "path": "deploy/pc_tools/test_local_llm_i18n.py",
-   "sha256": "96308ddb0653b0c4ca608e0ea8371e7f0a173fce0607b97ae0dbeaa1e37a86cf",
-   "size": 87449,
+   "sha256": "7e91ad2d3cf2ba108958d800e45a40038a89dd2a49057f1f108cf701c618db7d",
+   "size": 87461,
    "mode": "644"
   },
   {
@@ -3682,20 +3730,20 @@
   },
   {
    "path": "docs/how-to/analyze-the-screen.ja.md",
-   "sha256": "8b9a25e6c0799d157e19df33eb7a8241e920497d63b90214635325e4e18c34b2",
-   "size": 1864,
+   "sha256": "1839c866979f47f18588e41879d8a5a71cf390acaea92e5d4f757c0bfb2f210f",
+   "size": 3566,
    "mode": "644"
   },
   {
    "path": "docs/how-to/analyze-the-screen.ko.md",
-   "sha256": "bb42d0ffc2227a3743bbd3b3c6fc3ea9a4d68ca38d6b7c668c1977b3a69624ff",
-   "size": 1613,
+   "sha256": "0aa0c4283177a772dc33ff1b424bbeede4e4e8492607edee3213f73a67aff283",
+   "size": 3224,
    "mode": "644"
   },
   {
    "path": "docs/how-to/analyze-the-screen.md",
-   "sha256": "0291bded7299e22fa1576e05b22a4ce30cb1c478a4c9df98db6b6d647c275ecf",
-   "size": 1488,
+   "sha256": "3c954d14871709a6a4b67f71fe2839c95a0692edad0b4406584f83a9ad397a16",
+   "size": 2917,
    "mode": "644"
   },
   {
@@ -3778,38 +3826,38 @@
   },
   {
    "path": "docs/install-from-release.ja.md",
-   "sha256": "86338b0860d4e931d03b3db85ac8d9a64babb2c85fb80a7cc217a80e5939e466",
+   "sha256": "cab2bc5783949feb32452b833fa1672bbe218d9ce3c53248bff909eb71bfec8c",
    "size": 8042,
    "mode": "644"
   },
   {
    "path": "docs/install-from-release.ko.md",
-   "sha256": "64add3e064d3a329437a2814fbc417af10e12ddecd6e671c871ce82693bd5690",
+   "sha256": "e82f4602b610608359d6dfe886218a7ead6ec6b6dc2351b0fdc7620c0183eb2e",
    "size": 6515,
    "mode": "644"
   },
   {
    "path": "docs/install-from-release.md",
-   "sha256": "5ffc895ff0722b59b9f9df9f66848f18f111320cae626c84c9a80d4439cb033e",
+   "sha256": "710b37992f9f747db2032bf2884037830d4aa0a0c5bdcb0b063705615b5d5474",
    "size": 5723,
    "mode": "644"
   },
   {
    "path": "docs/interface.ja.md",
-   "sha256": "35abf5bcdd8277f575834a63a6438bb421550ff83688bef37c37284c9c10b776",
-   "size": 3264,
+   "sha256": "e571ac2662a31a7fe403e9d80950bcec4770a704e52eb93902fb31f9848a76ee",
+   "size": 4379,
    "mode": "644"
   },
   {
    "path": "docs/interface.ko.md",
-   "sha256": "6f7ff60fb83c504527a8e6acc33c1bec520c95edc2919e415341581f0ac10fa7",
-   "size": 3112,
+   "sha256": "04b031a79963aabdc4ca79658b07956b92083180c47b06cd6244254e837672a8",
+   "size": 4090,
    "mode": "644"
   },
   {
    "path": "docs/interface.md",
-   "sha256": "e0ee7b81876fabef2cba91c83872d24e7a781ca734bd0b7cb41308bfd8176f8f",
-   "size": 2673,
+   "sha256": "ecd2f31f8aeb47bc9165fe7a2d5cf0dac7fc65e58c63077df2666819aae3a883",
+   "size": 3538,
    "mode": "644"
   },
   {
@@ -4114,8 +4162,8 @@
   },
   {
    "path": "tests/desktop_preview/app_capture_ui_smoke.py",
-   "sha256": "d70099a4418d66768c8685304edfb40d965a3f401f87da1c8af7326cd540c98c",
-   "size": 13667,
+   "sha256": "7b62ed09ddc38325ba9028f7f43ead7d820be3ad6c7a3335195fd7e3d15540da",
+   "size": 24221,
    "mode": "644"
   },
   {
@@ -4192,8 +4240,8 @@
   },
   {
    "path": "tests/desktop_preview/assistant_credentials_test.py",
-   "sha256": "7037ab21ddd36f7ae1755275a6c927c43b8f5f232f60ba537548cf48b79b8f42",
-   "size": 4731,
+   "sha256": "823cc7d63f63b97fabc66cd7b10fceb133041cd2aa39bc542a14d62d2dad8b81",
+   "size": 5172,
    "mode": "644"
   },
   {
@@ -4216,8 +4264,8 @@
   },
   {
    "path": "tests/desktop_preview/assistant_guide_motion.test.cjs",
-   "sha256": "eba76bca2301ae387829a6afb7aa9cc186573ec1322129d0ce2167b5d0246a47",
-   "size": 13455,
+   "sha256": "0b6357d8bf8ccabdaaafbffab9c9a08dbd8ef22b2508c28c5fbd43992f35badf",
+   "size": 15343,
    "mode": "644"
   },
   {
@@ -4378,8 +4426,8 @@
   },
   {
    "path": "tests/desktop_preview/capture_inputs.test.cjs",
-   "sha256": "22ba6dd19b0b0d8aefa38c6178cfad6f76ea5eecc1fb1cf2d514a97f43cdd29b",
-   "size": 15982,
+   "sha256": "6a8ffd474fd889d93c559815709a77cc8f5b15654df30a4274d7557d3bce768e",
+   "size": 28833,
    "mode": "644"
   },
   {
@@ -4398,6 +4446,12 @@
    "path": "tests/desktop_preview/capture_locale_smoke.py",
    "sha256": "69084409bc6c0d5ecb5b1cf39b718abbaeda28e2b680258087e0c0957f444f03",
    "size": 15903,
+   "mode": "644"
+  },
+  {
+   "path": "tests/desktop_preview/capture_steps.test.cjs",
+   "sha256": "288cc78dab0da510ea4c2865e8fbb32ab05a14e12344719a8fc8310dcf15a258",
+   "size": 23937,
    "mode": "644"
   },
   {
@@ -4455,6 +4509,12 @@
    "mode": "644"
   },
   {
+   "path": "tests/desktop_preview/close_routing_test.py",
+   "sha256": "9c62b9e7f7f00cd5e3c227857b4f1a7f4c31f4f5305dfd40e5c246091a0ad6e6",
+   "size": 15258,
+   "mode": "644"
+  },
+  {
    "path": "tests/desktop_preview/command_language_2_test.py",
    "sha256": "1662c696c7a42231d2315ca813e9446367933bf4e5cda8e01578373b13b6875d",
    "size": 7405,
@@ -4474,8 +4534,8 @@
   },
   {
    "path": "tests/desktop_preview/commands.test.cjs",
-   "sha256": "ab5ec99e51975de58b668f7c6e28a0106c4be21b476acc09896c6b399a76b4cf",
-   "size": 6589,
+   "sha256": "734499d4418276ec5883ccd6aaa21439551639c14932c3182bff65308316bff1",
+   "size": 8487,
    "mode": "644"
   },
   {
@@ -4689,6 +4749,12 @@
    "mode": "644"
   },
   {
+   "path": "tests/desktop_preview/connection_steps.test.cjs",
+   "sha256": "09c424c003c05d515ad6292221e6a756298bb16ef867bc3f042dbfcc24bd8280",
+   "size": 20202,
+   "mode": "644"
+  },
+  {
    "path": "tests/desktop_preview/connection_summary.test.cjs",
    "sha256": "2b3bb3fd549fff1d473e158d3afc1dad2c42edc32786684f65a5e98dd147c091",
    "size": 8922,
@@ -4714,8 +4780,8 @@
   },
   {
    "path": "tests/desktop_preview/connection_ui_smoke.py",
-   "sha256": "fe61941fbd5d465a7cf18a7d5004bfa6f36644bf23e6ffb3330f82711e289d66",
-   "size": 8469,
+   "sha256": "87947028099f85b61fdf772732d7993b76f775a9e24a44f6e5b30ec79e648511",
+   "size": 10486,
    "mode": "644"
   },
   {
@@ -5320,8 +5386,8 @@
   },
   {
    "path": "tests/desktop_preview/fixtures/ko/commands.test.json",
-   "sha256": "a41a2df28047a7cee13f71382c295f4765a452da8155863f36adbb0bef8b0918",
-   "size": 264,
+   "sha256": "39b0bd5706cd3f119885de8f8d31c344b56e9871c36a909716f6d7b57657ed6a",
+   "size": 461,
    "mode": "644"
   },
   {
@@ -6094,14 +6160,14 @@
   },
   {
    "path": "tests/desktop_preview/fixtures/ko/lifecycle_test.json",
-   "sha256": "256e2776024c915a38d02700700ee715ce43a3e4a3e5a4f7604a39c2939f35b3",
-   "size": 195,
+   "sha256": "d2675afc27bca386264aba562375c039a5a8792fda1365d036d367753020bd2c",
+   "size": 502,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/fixtures/ko/lifecycle_ui.test.json",
-   "sha256": "408e9e68ff6e1106378a7b386a117a5780bcdff4f4fbc3120366a8cf228d810c",
-   "size": 1343,
+   "sha256": "343a58ca989d64302f541c255e3b9cd9dca10bee6f44e109e881fa7b4e894732",
+   "size": 1331,
    "mode": "644"
   },
   {
@@ -6232,8 +6298,8 @@
   },
   {
    "path": "tests/desktop_preview/fixtures/ko/menus.test.json",
-   "sha256": "ef9406fffc7817258d64ad1309574c6d7b29f357244102b882854e3fa3422d0c",
-   "size": 217,
+   "sha256": "1b1b664ea4b6391990588d394143e24631ee4d7a218a841a9adb4970a5a7d207",
+   "size": 274,
    "mode": "644"
   },
   {
@@ -7371,6 +7437,12 @@
    "mode": "644"
   },
   {
+   "path": "tests/desktop_preview/image_viewer_region.test.cjs",
+   "sha256": "86622960728dbb510f3640696f924698c7c027b6513ac8bd45144ab196a2a33c",
+   "size": 17487,
+   "mode": "644"
+  },
+  {
    "path": "tests/desktop_preview/ime_composition_source.test.cjs",
    "sha256": "fe51894304ac415a17841b1447880baefa74e9b1ae2b6b8f62dacc5788fb2ef3",
    "size": 2046,
@@ -7384,20 +7456,20 @@
   },
   {
    "path": "tests/desktop_preview/inline_dialogs_test.py",
-   "sha256": "de28c2f8b0f98b560fee6f5e41b8639110cddba7feed069f5c01d73b59ad16ad",
-   "size": 20297,
+   "sha256": "76bfa23cf6afeced43a103d9d4a6e545f06522ee3b93f640f4400ef52f0adfef",
+   "size": 27253,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/inline_llm_connection_test.py",
-   "sha256": "013b9484b94e210b1a28c7e770214ef05be174c75279870e71cbaa562044d258",
-   "size": 9217,
+   "sha256": "66f0b3e6f21b6ff053c2208e70f18fd9c29d66a86e3328dc307839bdbd615db9",
+   "size": 24591,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/inline_workspace_ui_smoke.py",
-   "sha256": "1fb93757c4d849fa492fa7dc201f1062d3b349b037c402d704204043d26aa224",
-   "size": 9986,
+   "sha256": "849475efadc6618356b537c46b78d577c84fdd70cd8490b9f902b67a7fd464e7",
+   "size": 10112,
    "mode": "644"
   },
   {
@@ -7612,7 +7684,7 @@
   },
   {
    "path": "tests/desktop_preview/lifecycle_copy_test.py",
-   "sha256": "97dc1b3ec1be811eebb06745bf3284d3d18975d56ba5e60df84bb2247c70545f",
+   "sha256": "4fdacb3beb0639145f992c865ddfc633ba87469ad9f4daf572b927cbb2d8d617",
    "size": 22820,
    "mode": "644"
   },
@@ -7624,20 +7696,20 @@
   },
   {
    "path": "tests/desktop_preview/lifecycle_locale.test.cjs",
-   "sha256": "04a46942f55bd393e19deeadff2ebb7e738583be1a62d1384d59d58466a25d95",
-   "size": 10568,
+   "sha256": "602c0b7e892f7dc775c55b1d12235eecde75d6d4f202a94e1698d7c64d3d47d6",
+   "size": 10560,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/lifecycle_test.py",
-   "sha256": "04293a8589041fab697018e122d4bea125dfdde705fa4602e79b0f199f42b2be",
-   "size": 13746,
+   "sha256": "af7ddaa81993e804ec60e23fc75cc9d212e8930a93fd543c8f66472043065190",
+   "size": 40676,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/lifecycle_ui.test.cjs",
-   "sha256": "9b56c7154bceb6b73d0ac47166ea724e567dfb8645121ae1e7f3e48cc9c6e4f2",
-   "size": 9548,
+   "sha256": "b43519fbb9eacf6a41b5051886c310a018d2a1cf552ff62758578ed46d7ec5e2",
+   "size": 15162,
    "mode": "644"
   },
   {
@@ -7648,14 +7720,20 @@
   },
   {
    "path": "tests/desktop_preview/live_assistant_smoke.py",
-   "sha256": "95d6b5fe1001a6b33348d8e08f5c76c3d3b3db15664bfe39d31bbbbdeaecefbb",
-   "size": 4214,
+   "sha256": "9dac774f5fecf2f488dddaa4a69a36b27327ddcc15c9acb98fb798ebc34562f1",
+   "size": 4369,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/live_device_ui_smoke.py",
    "sha256": "f714f7f5a4245b44f3206c2e03a52aae7a4b10246b433497d33188cd45951383",
    "size": 12621,
+   "mode": "644"
+  },
+  {
+   "path": "tests/desktop_preview/live_hud.test.cjs",
+   "sha256": "3b8a1c0c501e1ac66a8b8a9889163f4989920c596b4890ca85fc1591eff41b58",
+   "size": 9273,
    "mode": "644"
   },
   {
@@ -7810,14 +7888,20 @@
   },
   {
    "path": "tests/desktop_preview/menus.test.cjs",
-   "sha256": "b8134fa0ac09e95cf938ee7d51ae91899bb8f79972ea16aa822c9bc1f2758470",
-   "size": 15493,
+   "sha256": "0e2936e3ccb20fa47cc7ef168f9741e7f614a99d77ced57a6fa394b6bf618bdd",
+   "size": 17182,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/menus_ui_smoke.py",
    "sha256": "eff031e559b26d30859f74727074c79b9b5fb3ea28ebcc49a9d61ad2a28c50c7",
    "size": 30712,
+   "mode": "644"
+  },
+  {
+   "path": "tests/desktop_preview/mini_dom.cjs",
+   "sha256": "2b6807ff5c2324d0b84cc929647e0144438ca5cea2406ab4999131bb540326cf",
+   "size": 15461,
    "mode": "644"
   },
   {
@@ -7942,8 +8026,8 @@
   },
   {
    "path": "tests/desktop_preview/monitor.test.cjs",
-   "sha256": "90d569de3ff71362fd00bfc05e9656208cf3abfb9257a7d04ec46b5635046ee2",
-   "size": 3757,
+   "sha256": "81a8b72f00057a7f55bb265c3d47379db7bfb9c173cd313b98489bc503045164",
+   "size": 5565,
    "mode": "644"
   },
   {
@@ -7966,14 +8050,14 @@
   },
   {
    "path": "tests/desktop_preview/native_assistant_copy_test.py",
-   "sha256": "98dc8b4533c16fbc4a548bc51a88c23342b35b0815552fe5815e9864835e1df8",
-   "size": 9628,
+   "sha256": "8631e00b080a6d4a710cbf907bdbe1c0ccdd1cd9285eaa1ffd1746f4f36fc118",
+   "size": 9825,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/native_connection_test.py",
-   "sha256": "3b10221ff0ba7c67084f53e6fbbf6baebd236ccb7cdbe80630aff4f301149a62",
-   "size": 20331,
+   "sha256": "854f29e1ea437612f96e85a37fe2d13eeac76fee4b59578f8d81ebc8939400b3",
+   "size": 23777,
    "mode": "644"
   },
   {
@@ -8229,9 +8313,21 @@
    "mode": "644"
   },
   {
+   "path": "tests/desktop_preview/photo_poll_scope_test.py",
+   "sha256": "5701e6cbc358594166a62bfc30a2e9399ec65e5f4db095aeb63c273aaefda856",
+   "size": 4319,
+   "mode": "644"
+  },
+  {
    "path": "tests/desktop_preview/photo_preparation_flow.test.cjs",
    "sha256": "a3a8230612ec1d501ddfe4392d2bf94f8dd63d122d267db463123edeed4e6ddc",
    "size": 13114,
+   "mode": "644"
+  },
+  {
+   "path": "tests/desktop_preview/photo_process_steps.test.cjs",
+   "sha256": "6a96395eaccdfd9b756521b202580bb4903c90dd5be270f284eb1eb7c7354d78",
+   "size": 26807,
    "mode": "644"
   },
   {
@@ -8242,8 +8338,8 @@
   },
   {
    "path": "tests/desktop_preview/photo_tasks.test.cjs",
-   "sha256": "5fe76af73f6f804af3576b5f653ef1844eabfa3e40ad716fadacce3469adeec5",
-   "size": 171083,
+   "sha256": "0e5ed97a0d807030efedfd0318f8f12c6fa77f2d5ad10870b2f47b583427f285",
+   "size": 177645,
    "mode": "644"
   },
   {
@@ -8266,8 +8362,8 @@
   },
   {
    "path": "tests/desktop_preview/photo_tasks_ui_smoke.py",
-   "sha256": "5e0e649221336c0a70639a7264a29df4f855bce5339363bf71eb6a65cf6f1c2c",
-   "size": 41939,
+   "sha256": "19865d8b6a155c578912a6d2d608b883251e00fad8ec49a67ab6cefb72760468",
+   "size": 45848,
    "mode": "644"
   },
   {
@@ -8316,6 +8412,12 @@
    "path": "tests/desktop_preview/preview_view_2.test.cjs",
    "sha256": "104576069462db571185a44dfab9a24a279706947cf4572a793ede27b6ac7305",
    "size": 14108,
+   "mode": "644"
+  },
+  {
+   "path": "tests/desktop_preview/process_steps.test.cjs",
+   "sha256": "bfcfedcee5e53aeeb1835d5ed72a72ca3407cfc7c5522375b9633f178b160b9a",
+   "size": 7459,
    "mode": "644"
   },
   {
@@ -8590,8 +8692,8 @@
   },
   {
    "path": "tests/desktop_preview/responsive_ui_smoke.py",
-   "sha256": "8c8d23a9fd09fdda7524221c2d6b7ccb8d081528e2e54a85c0d610931bb2e15a",
-   "size": 20684,
+   "sha256": "bb5467d6ac303de411b91188ed285fbc8547a0c7e4aa6d9d70426eb0f348be10",
+   "size": 20717,
    "mode": "644"
   },
   {
@@ -8854,14 +8956,14 @@
   },
   {
    "path": "tests/desktop_preview/settings_2_ui_smoke.py",
-   "sha256": "7dffc56888e1a37c3ddec176b5654e58653d9f9800b12ff94d2de6beb57c8af8",
-   "size": 9975,
+   "sha256": "aedb9db33ebb95c1eba9bf098e0236cb408c0352486a90c1ff7a019160e236ca",
+   "size": 10052,
    "mode": "644"
   },
   {
    "path": "tests/desktop_preview/settings_test.py",
-   "sha256": "46b61608e2005a40eac579befc79187ae05e8bb794b0be3ea216cbaa7feb895b",
-   "size": 17352,
+   "sha256": "d6c50b0fa21468cde5f248ad6cf1df6c7d7ad51b9ee95808592f191e2a746c62",
+   "size": 17368,
    "mode": "644"
   },
   {
@@ -8872,8 +8974,8 @@
   },
   {
    "path": "tests/desktop_preview/setup_flow_test.py",
-   "sha256": "4cde2bf84191c58ec2f613884aa40eded1c37d2dbc542fa572cc602d8994378e",
-   "size": 9908,
+   "sha256": "10064cd1bbf50c7044f5dd38d0cce22fe221d71efee66a97b2bbd22eddaa4b39",
+   "size": 15016,
    "mode": "644"
   },
   {
@@ -8944,8 +9046,8 @@
   },
   {
    "path": "tests/desktop_preview/sources_chrome_ui_smoke.py",
-   "sha256": "bf5ef01ded3fce9beaaa74ac7ef8f69092ba35c367a3483d1cb52ee971b7c288",
-   "size": 12530,
+   "sha256": "e7564e8433e02069df4c37c1c65fc81e144d86c09940eee4450378a184155b64",
+   "size": 12637,
    "mode": "644"
   },
   {
@@ -8958,6 +9060,12 @@
    "path": "tests/desktop_preview/startup_test.py",
    "sha256": "33227db41379f7ce4f58d8a451d4aed06161a8cc5c790d5302cfcbed2842ed64",
    "size": 6107,
+   "mode": "644"
+  },
+  {
+   "path": "tests/desktop_preview/step_button.test.cjs",
+   "sha256": "3da246b1bc4a4f089f9bb7ce592f5996df3833c113b11818db3379e00f39dc74",
+   "size": 21219,
    "mode": "644"
   },
   {
@@ -9124,8 +9232,8 @@
   },
   {
    "path": "tests/desktop_preview/test_native_llm_language.py",
-   "sha256": "d708bfb20555ad1331ea2580290ee773a37f048fe17d3e16c5d36296600b9cb0",
-   "size": 10117,
+   "sha256": "f2923c914dc42ed04a174a90cd623c02a348d45be61a4c013b1fa2751fcbe481",
+   "size": 10386,
    "mode": "644"
   },
   {
@@ -9160,8 +9268,8 @@
   },
   {
    "path": "tests/desktop_preview/ui_journey_check.py",
-   "sha256": "2cf162d7730dcd3ce8e1725a8117959abafc8a8b4bd80eca9252a3102d9eccf1",
-   "size": 20444,
+   "sha256": "7c3cb68916f1bed53c06f7fd3bc89a5bc648bc87962afd02fd6db02346e32a62",
+   "size": 20842,
    "mode": "644"
   },
   {
@@ -9238,8 +9346,8 @@
   },
   {
    "path": "tests/desktop_preview/workbench_status.test.cjs",
-   "sha256": "59d95630e841688c139d9ad1ed78141fe8f9b3f7ae0eb4a6a0f2594bef9d03bd",
-   "size": 9577,
+   "sha256": "c2bef777b8a27f0ca5247c5ce0e9821e03ffed28da6858f645ab4af916c61c7b",
+   "size": 10802,
    "mode": "644"
   },
   {
@@ -9250,8 +9358,8 @@
   },
   {
    "path": "tests/desktop_preview/workbench_ui_smoke.py",
-   "sha256": "a51485e1fd71a64bb74cc64b5e7dd5ec96e44ef866fe9355f51d6065570a501c",
-   "size": 22005,
+   "sha256": "7ccd1854724d045008c001d4a346b1e8208e6a2798f79e63c5116e7e26baea81",
+   "size": 22534,
    "mode": "644"
   },
   {

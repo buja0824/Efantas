@@ -141,8 +141,10 @@ def load_registry(path=None):
     return []
 
 
-def model_choices(records, provider):
-    """One choice per model; multiple measured settings remain in its details."""
+def model_choices(records, provider, default=None, details=False):
+    """One choice per model; multiple measured settings remain in its details.
+
+    details=True adds the latest measurement date and marks the app's default model for the provider."""
     models = {}
     for record in records:
         if record['provider'] == provider:
@@ -153,7 +155,13 @@ def model_choices(records, provider):
         title = model + _copy('p2.native.assistant.llm_compatibility.server', ' : server ') + ' / '.join(levels)
         if len(rows) > 1:
             title += _copy('p2.native.assistant.llm_compatibility.value0_records', ' ({value0} records)', {'value0': len(rows)})
+        if details:
+            title += _copy('p2.native.assistant.llm_compatibility.measured_on_short', ' · measured {date}', {'date': max(row['date'] for row in rows)})
+            if default and model == default:
+                title += _copy('p2.native.assistant.llm_compatibility.default_mark', ' · default')
         result.append((model, title))
+    if details and default:
+        result.sort(key=lambda choice: choice[0] != default)
     return result
 
 

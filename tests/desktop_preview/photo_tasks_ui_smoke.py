@@ -23,7 +23,7 @@ from pathlib import Path
 import tempfile
 import time
 
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QDialogButtonBox, QFileDialog, QLineEdit
@@ -309,6 +309,39 @@ def main():
             check(f'evidence is reachable and uncovered at {width}x{height}', picture['visible'] and picture['uncovered'], picture=picture)
             window.view.grab().save(str(out / f'photo-answer-{width}x{height}.png'))
         window.resize(1440, 960)
+        # The in-app viewer enlarges the evidence image: it mirrors the page picture, follows a swap,
+        # empties when the page stops showing it, never calls the server, and closes back to its button.
+        requests_before = len(fixture.requests)
+        js('document.querySelector(".pt-primary-evidence [data-image-viewer-open]").scrollIntoView({block:"center"});return true')
+        QTest.qWait(80)
+        click('.pt-primary-evidence [data-image-viewer-open]')
+        wait(lambda: js('const d=document.querySelector("#image-viewer");return !!d&&d.open&&d.querySelector(".iv-image").naturalWidth>0'), seconds=5)
+        QTest.qWait(120)
+        viewer = js('const d=document.querySelector("#image-viewer"),i=d.querySelector(".iv-image"),s=document.querySelector(".pt-primary-evidence img"),b=i.getBoundingClientRect();'
+                    'return {same:i.getAttribute("src")===s.getAttribute("src"),focus:document.activeElement===d.querySelector(".iv-stage"),modal:d.matches(":modal"),'
+                    'width:b.width,page:s.getBoundingClientRect().width,title:d.querySelector(".iv-title").textContent===s.closest("[data-viewer-key]").dataset.viewerCaption,zoom:d.querySelector(".iv-zoom").textContent}')
+        check('evidence opens in the modal in-app viewer, focused and larger than on the page', viewer['same'] and viewer['focus'] and viewer['modal'] and viewer['title'] and viewer['width'] > viewer['page'], viewer=viewer)
+        window.view.grab().save(str(out / 'image-viewer.png'))
+        proxy = window.view.focusProxy() or window.view
+        QTest.keyClicks(proxy, '+')
+        QTest.qWait(80)
+        zoomed = js('const i=document.querySelector("#image-viewer .iv-image");return {width:i.getBoundingClientRect().width,fit:document.querySelector("#image-viewer [data-iv-action=fit]").getAttribute("aria-pressed")}')
+        QTest.keyClicks(proxy, '0')
+        QTest.qWait(80)
+        refit = js('return document.querySelector("#image-viewer .iv-image").getBoundingClientRect().width')
+        check('viewer zoom keys enlarge and fit again', zoomed['width'] > viewer['width'] * 1.2 and zoomed['fit'] == 'false' and abs(refit - viewer['width']) < 2, zoomed=zoomed, refit=refit)
+        js('const s=document.querySelector(".pt-primary-evidence img");window.__viewerSource=s.getAttribute("src");'
+           's.setAttribute("src","data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");return true')
+        wait(lambda: js('return document.querySelector("#image-viewer .iv-image").getAttribute("src").startsWith("data:image/png;")'), seconds=3)
+        js('const s=document.querySelector(".pt-primary-evidence img");s.setAttribute("src",window.__viewerSource);s.hidden=true;return true')
+        wait(lambda: js('const d=document.querySelector("#image-viewer"),i=d.querySelector(".iv-image");return i.hidden&&!i.hasAttribute("src")&&!d.querySelector(".iv-empty").hidden'), seconds=3)
+        js('document.querySelector(".pt-primary-evidence img").hidden=false;return true')
+        wait(lambda: js('const i=document.querySelector("#image-viewer .iv-image");return !i.hidden&&i.getAttribute("src")===window.__viewerSource'), seconds=3)
+        check('viewer follows the page picture and never keeps one the page stopped showing', True)
+        QTest.keyClick(proxy, Qt.Key.Key_Escape)
+        wait(lambda: js('return !document.querySelector("#image-viewer")'), seconds=3)
+        check('Esc closes the viewer and focus returns to its button', js('return document.activeElement?.matches(".pt-primary-evidence [data-image-viewer-open]")===true'))
+        check('the viewer fetched nothing: no evidence or image request while it was open', not any('/evidence/' in str(r.get('path', '')) or 'image' in str(r.get('path', '')) for r in fixture.requests[requests_before:]), requests=fixture.requests[requests_before:])
         click('[data-route="photo-tasks"]')
         wait(lambda: js('return document.querySelector("#photo-tasks-view")?.dataset.analysisView==="compose"'))
         wait(lambda: above_fold('[data-answer-summary]')['visible'], seconds=5)

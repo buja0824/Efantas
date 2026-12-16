@@ -143,7 +143,7 @@ class LifecycleCopyTest(unittest.TestCase):
 
     def test_all_native_messages_have_two_languages_and_formal_korean(self):
         rows = {key: row for key, row in catalog()['messages'].items() if key.startswith('lifecycle.native.')}
-        self.assertEqual(len(rows), 50)
+        self.assertEqual(len(rows), 69)
         for key, row in rows.items():
             with self.subTest(key=key):
                 self.assertEqual(set(row), {'ko', 'en'})

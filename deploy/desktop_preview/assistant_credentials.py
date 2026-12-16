@@ -19,7 +19,8 @@ def _copy(key, fallback, values=None):
     """Translate app-authored display copy; preserve external data separately."""
     return _locale.text(key, values, fallback=fallback)
 
-DEFAULT_MODELS = {'claude': 'claude-sonnet-5-5', 'gemini': 'gemini-3.8-flash'}
+# The OpenAI default is the server's measured default, so choosing OpenAI no longer empties the model field.
+DEFAULT_MODELS = {'openai': 'gpt-6-luna', 'claude': 'claude-sonnet-5-5', 'gemini': 'gemini-3.8-flash'}
 ALIASES = {
     'openai': (('OPENAI_API_KEY', 'OPENAPI_KEY', 'OPENAIAPI_KEY'), ('OPENAI_MODEL', 'OPENAI_API_MODEL', 'LLM_API_MODEL')),
     'claude': (('ANTHROPIC_API_KEY', 'CLAUDE_API_KEY', 'CLAUDEAPI_KEY'), ('ANTHROPIC_MODEL', 'CLAUDE_MODEL')),
@@ -28,7 +29,10 @@ ALIASES = {
 
 
 def read_profile(path, provider):
-    """Never execute/expand dotenv values or import unrelated settings into os.environ."""
+    """Never execute/expand dotenv values or import unrelated settings into os.environ.
+
+    The model is only one the file names ('' otherwise), so a key-only file keeps the model the user chose;
+    the form applies DEFAULT_MODELS only when both are empty."""
     if provider not in ALIASES:
         raise ValueError(_copy('p2.native.assistant.assistant_credentials.select_a_provider_first', 'Select a provider first.'))
     key_names, model_names = ALIASES[provider]
@@ -66,4 +70,4 @@ def read_profile(path, provider):
         raise ValueError(_copy('p2.native.assistant.assistant_credentials.no_key_was_found_for_this_provider_check', 'No key was found for this provider. Check {names}.', {'names': ', '.join(key_names)}))
     if len(keys) != 1:
         raise ValueError(_copy('p2.native.assistant.assistant_credentials.multiple_api_keys_were_found_for_this_provider', 'Multiple API keys were found for this provider. Keep only the intended key or enter it directly.'))
-    return {'key': keys.pop(), 'model': next((values[n] for n in model_names if values.get(n)), DEFAULT_MODELS.get(provider, ''))}
+    return {'key': keys.pop(), 'model': next((values[n] for n in model_names if values.get(n)), '')}

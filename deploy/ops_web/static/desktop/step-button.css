@@ -1,0 +1,41 @@
+/* The top bar's step button. Each tone pairs a colour with an icon and words; motion only under body[data-motion="on"]. */
+.step-strip { position:relative; display:inline-flex; align-items:center; gap:2px; min-width:0; flex-shrink:1; }
+.step-strip .step-button { display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:min(46vw,520px); overflow:hidden; }
+.step-strip .step-button > * { white-space:nowrap; }
+.step-button-icon { flex:none; font-size:13px; line-height:1; }
+.step-button-current { flex:none; opacity:.8; }
+.step-button-current::after { content:"\00a0·"; }
+.step-button-label { flex:none; font-weight:600; }
+.step-button-label::after { content:":"; }
+.step-button-title { min-width:0; overflow:hidden; text-overflow:ellipsis; font-weight:700; }
+.step-button-arrow { flex:none; }
+.step-strip .step-menu-toggle { padding-left:6px; padding-right:6px; }
+body[data-workbench-shell=ready] .app-bar .step-strip .step-button[data-tone="error"],
+.step-strip .step-button[data-tone="error"] { color:var(--wb-danger,#9e322d); background:var(--wb-danger-bg,#fff0ee); border-color:currentColor; }
+body[data-workbench-shell=ready] .app-bar .step-strip .step-button[data-tone="warning"],
+.step-strip .step-button[data-tone="warning"] { color:var(--wb-warning,#8a5a00); background:var(--wb-warning-bg,#fff7e0); border-color:currentColor; }
+body[data-workbench-shell=ready] .app-bar .step-strip .step-button[data-tone="step"],
+.step-strip .step-button[data-tone="step"] { color:var(--wb-info,#245f77); background:var(--wb-info-bg,#e8f3f8); border-color:var(--wb-info-border,#a9c7d3); }
+body[data-motion="on"] .step-strip .step-button.step-pulse { animation:step-attention 700ms ease-in-out 3; }
+body[data-motion="on"] .step-strip .step-button.step-moved { animation:step-moved 900ms ease-out 1; }
+@keyframes step-attention { 0%,100% { box-shadow:0 0 0 0 transparent; } 45% { box-shadow:0 0 0 4px currentColor; } }
+@keyframes step-moved { 0% { box-shadow:0 0 0 3px var(--wb-focus,#146c56); } 100% { box-shadow:0 0 0 0 transparent; } }
+@media(prefers-reduced-motion:reduce) { .step-strip .step-button { animation:none !important; } }
+.step-menu { position:fixed; z-index:130; top:56px; right:8px; width:min(380px,calc(100vw - 24px)); max-height:min(70vh,560px); overflow:auto; padding:12px; border:1px solid var(--wb-border-strong,#b9c2bb); border-radius:10px; background:var(--wb-surface-raised,#fff); color:var(--wb-text,#20352a); box-shadow:0 12px 30px #0003; font-size:13px; white-space:normal; }
+.step-menu-heading { margin:0 0 6px; font-weight:700; }
+.step-menu-steps { list-style:none; margin:0 0 10px; padding:0; display:grid; gap:2px; }
+.step-menu-steps button { width:100%; display:flex; gap:8px; align-items:baseline; text-align:left; padding:5px 8px; border:0; border-radius:6px; background:transparent; color:inherit; }
+.step-menu-steps button:hover,.step-menu-steps button:focus-visible { background:var(--wb-surface-alt,#eef3ef); }
+.step-menu-steps button[data-step-state="now"] { font-weight:700; color:var(--wb-info,#245f77); }
+.step-menu-steps button[data-step-state="done"] { opacity:.8; }
+.step-menu-steps small { opacity:.75; }
+.step-menu-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.step-menu-actions .button,.step-menu-attention .button { white-space:normal; }
+.step-menu-attention { margin:0 0 12px; padding:10px; border:1px solid currentColor; border-radius:8px; }
+.step-menu-attention[data-severity="error"] { color:var(--wb-danger,#9e322d); background:var(--wb-danger-bg,#fff0ee); }
+.step-menu-attention[data-severity="warning"] { color:var(--wb-warning,#8a5a00); background:var(--wb-warning-bg,#fff7e0); }
+.step-menu-attention p { margin:6px 0; color:var(--wb-text,#20352a); }
+.step-menu-attention > div { display:flex; flex-wrap:wrap; gap:6px; }
+.step-menu-note { font-size:12px; opacity:.9; }
+@media(max-width:1250px) { .step-button-current { display:none; } }
+@media(max-width:1000px) { .step-button-label { display:none; } .step-strip .step-button { max-width:200px; } }

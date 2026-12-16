@@ -22,3 +22,21 @@ button[aria-disabled="true"][data-blocked-message] { cursor:help; background:#ee
 @keyframes notice-countdown { from { transform:scaleX(1); } to { transform:scaleX(0); } }
 @media(max-width:690px) { .action-notice { right:16px; bottom:48px; padding:16px 46px 15px 16px; } .action-notice-message { font-size:15px; } .action-notice-actions { margin-left:0; } }
 @media(prefers-reduced-motion:reduce) { .action-notice-countdown,.pane-navigation-target { animation:none !important; } }
+/* Severity: a warning keeps the amber look; an error is red with an octagon; a note is blue with an i. */
+.action-notice [data-notice-icon] { display:none; }
+.action-notice:not([data-severity]) [data-notice-icon="warning"],.action-notice[data-severity="warning"] [data-notice-icon="warning"],
+.action-notice[data-severity="error"] [data-notice-icon="error"],.action-notice[data-severity="info"] [data-notice-icon="info"] { display:block; }
+.action-notice[data-severity="error"] { border-color:#b4372f; background:#fff3f1; color:#5c1a14; }
+.action-notice[data-severity="error"] .action-notice-symbol,.action-notice[data-severity="error"] .action-notice-dismiss { color:#b4372f; }
+.action-notice[data-severity="error"] .action-notice-countdown { background:#c94a40; }
+.action-notice[data-severity="info"] { border-color:#3b7a95; background:#eef7fb; color:#173f50; }
+.action-notice[data-severity="info"] .action-notice-symbol,.action-notice[data-severity="info"] .action-notice-dismiss { color:#2f6b85; }
+.action-notice[data-severity="info"] .action-notice-countdown { background:#3b7a95; }
+body[data-workbench-shell=ready] .action-notice[data-severity="error"] { background:var(--wb-danger-bg); border-color:var(--wb-danger); }
+body[data-workbench-shell=ready] .action-notice[data-severity="error"] :is(.action-notice-symbol,.action-notice-dismiss) { color:var(--wb-danger); }
+body[data-workbench-shell=ready] .action-notice[data-severity="error"] .action-notice-countdown { background:var(--wb-danger); }
+body[data-workbench-shell=ready] .action-notice[data-severity="error"] .action-notice-actions .button { border-color:var(--wb-danger); }
+body[data-workbench-shell=ready] .action-notice[data-severity="info"] { background:var(--wb-info-bg); border-color:var(--wb-info); }
+body[data-workbench-shell=ready] .action-notice[data-severity="info"] :is(.action-notice-symbol,.action-notice-dismiss) { color:var(--wb-info); }
+body[data-workbench-shell=ready] .action-notice[data-severity="info"] .action-notice-countdown { background:var(--wb-info); }
+body[data-workbench-shell=ready] .action-notice[data-severity="info"] .action-notice-actions .button { border-color:var(--wb-info); }

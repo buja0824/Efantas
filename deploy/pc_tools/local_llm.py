@@ -1007,7 +1007,7 @@ def overview(cat: dict | None = None, hw: dict | None = None, active_path: str |
         f = fit(m, hw, need_rt, msgs=msgs)
         mp = model_path(m)
         active = bool(act) and mp.exists() and (os.path.realpath(mp) == act or (os.stat(mp).st_dev, os.stat(mp).st_ino) == act_ino)
-        rows.append({"id": m["id"], "title": m["title"], "hf_id": m["hf_id"], "file": m["file"], "quant": m.get("quant"), "size_mb": m["size_mb"],
+        rows.append({"id": m["id"], "title": m["title"], "hf_id": m["hf_id"], "revision": m.get("revision"), "file": m["file"], "quant": m.get("quant"), "size_mb": m["size_mb"],
                      "license": m.get("license"), "quantized_by": _catalog_text(msgs, m.get("quantized_by"), m.get("quantized_by_key")), "params_b": m.get("params_b"),
                      "note": _catalog_text(msgs, m.get("note"), m.get("note_key")),
                      "recommend": m.get("recommend", True), "measured": _measured_view(m.get("measured") or {}),

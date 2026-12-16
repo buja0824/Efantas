@@ -820,6 +820,20 @@ test('video evidence loads only on user click, never rendering all images or iss
   h.controller.accept(ready({...f,images:{[e.evidence_id]:'data:image/jpeg;base64,YWJj'}}));assert.equal((h.html().match(/<img /g)||[]).length,1);assert.match(h.html(),new RegExp(koFixtures.video_evidence_loads_only_on_user_click.pattern_3));assert.equal(h.calls.length,1);
 });
 
+test('a shown evidence image offers one named in-app "view larger" control bound to that image, and none before it loads',()=>{
+  const f=videoFixture(),h=harness(f),e=ui.videoTrackGroups(f)[0].evidence[0],t=key=>globalThis.EfantasLocale.t(key);
+  assert.doesNotMatch(h.html(),/data-image-viewer-open|data-viewer-key|data-image-viewer/);
+  h.controller.accept(ready({...f,images:{[e.evidence_id]:'data:image/jpeg;base64,YWJj'}}));
+  const html=h.html(),figure=html.match(/<figure class="pt-evidence[^"]*" data-viewer-key="([^"]+)" data-viewer-caption="([^"]+)"><img [^>]*data-image-viewer>[\s\S]*?<\/figure>/);
+  assert.ok(figure,'the figure carries the viewer key and caption');assert.equal(figure[1],'evidence:'+e.evidence_id);
+  assert.equal((html.match(/data-image-viewer-open/g)||[]).length,1);
+  const control=figure[0].match(/<button type="button" class="pt-view-large iv-open" data-image-viewer-open aria-label="([^"]+)"><span class="iv-open-icon" aria-hidden="true"><\/span><span>([^<]+)<\/span><\/button><\/figcaption>/);
+  assert.ok(control,'the control sits at the end of the caption');
+  assert.equal(control[2],t('analysis.evidence.view_large'));assert.ok(control[1].startsWith(control[2]),'the visible words begin the accessible name');
+  assert.ok(control[1].includes(figure[2]),'the name says which image opens');
+  assert.doesNotMatch(figure[0],/<svg/);assert.equal(h.calls.length,0,'rendering the control asks the bridge for nothing');
+});
+
 test('video evidence retrieval is read-only but refuses foreign detections and cross-run selections',()=>{
   const f=videoFixture(),h=harness({...f,can_write:false}),e=ui.videoTrackGroups(f)[0].evidence[0];h.controller.action('load-evidence',e.evidence_id);assert.equal(h.calls.length,1);
   const wrong=structuredClone(f);wrong.run.result.data.items.find(i=>i.kind==='detection').track_ref.session_id='foreign';h.controller.accept(ready({...wrong,can_write:false}));h.controller.action('load-evidence',e.evidence_id);assert.equal(h.calls.length,1);
@@ -1207,6 +1221,48 @@ test('nonzero live snapshot frames show evidence actual capture time and text ob
   assert.equal(ui.videoRun(state),false);assert.match(answer,/<img /);assert.match(answer,/47/);assert.match(answer,/2026-10-12T01:02:03Z/);assert.match(answer,new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern));
   assert.match(html,new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern_2));assert.match(html,/EXIT/);assert.match(html,new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern_3));assert.match(html,new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern_4));assert.doesNotMatch(html,new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern_5));assert.match(html,new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern_6));assert.match(html,new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern_7));
   assert.match(ui.renderPlan(state.plan,{state:'ready'}),new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern_8));assert.match(ui.renderPlan(state.plan,{state:'ready'}),new RegExp(koFixtures.nonzero_live_snapshot_frames_show_evidence_actual.pattern_9));
+});
+
+test('a live current-scene result says it is one scene analysed once, reads in local time, and offers a guarded re-run',()=>{
+  const t=(key,values)=>globalThis.EfantasLocale.t(key,values),base=currentFrameFixture();
+  base.plan={...base.plan,plan_id:'plan_live',plan_revision:1,readiness:{state:'ready'},inputs:[{input_id:'in_live',kind:'camera'}],nodes:base.plan.nodes.map(n=>n.block==='source.session_frame'?{...n,params:{input_id:'in_live',session_id:'sess_live'}}:n)};
+  base.run={...base.run,plan_id:'plan_live',plan_revision:1};
+  assert.deepEqual(ui.runMode(base),{kind:'frame'});
+  const answer=ui.renderAnswer(base,'beginner');
+  assert.ok(answer.includes('<span class="pt-badge pt-run-mode">'+t('analysis.mode.frame')+'</span>'),'the answer heading names the run mode');
+  assert.match(answer,/<time datetime="2026-10-12T01:02:03Z">[^<]+<\/time>/);assert.doesNotMatch(answer,/>2026-10-12T01:02:03Z</,'the raw server time is not the visible text');
+  assert.ok(answer.includes(t('analysis.frame.note')));
+  assert.equal(ui.runMode({...base,plan:{...base.plan,plan_revision:2}}),null,'another plan revision never labels this run');
+  assert.equal(ui.runMode({...base,plan:{...base.plan,plan_id:'other'}}),null);
+  const watch={...base,plan:{...base.plan,nodes:[{node_id:'src',block:'source.session',params:{duration_s:30}}]}};
+  assert.deepEqual(ui.runMode(watch),{kind:'watch',seconds:30});
+  assert.ok(ui.renderAnswer(watch,'beginner').includes(t('analysis.mode.watched',{seconds:30})));
+  assert.ok(ui.renderAnswer({...watch,run:{...watch.run,state:'running'}},'beginner').includes(t('analysis.mode.watching')));
+  const approved={...base,task_confirmed:true,plan_confirmed:true,session:{session_id:'sess_live',input_id:'in_live',state:'active'}},starts=h=>h.calls.filter(c=>c[0]==='startRun').length;
+  let h=harness(approved),html=h.controller.render('general','results');
+  const rerun=html.match(/<div class="pt-rerun"><button type="button" data-photo-action="start-run"([^>]*)>([^<]+)<\/button>/);
+  assert.ok(rerun,'a finished current-scene result offers a re-run');assert.equal(rerun[2],t('analysis.rerun.button'));assert.doesNotMatch(rerun[1],/disabled/);
+  assert.ok(html.includes(t('analysis.rerun.note')));
+  h.controller.action('start-run');assert.equal(starts(h),1,'the same approved plan starts once more');
+  // The capture comes first: even when stopping it also dropped the plan approval, the reason given is the capture. The reason
+  // names what helps: a stalled capture is still on; another selected capture needs the plan's own (still on) one selected again.
+  const listed=[{session_id:'sess_live',input_id:'in_live',state:'active'},{session_id:'sess_other',input_id:'in_other',state:'active'}],other={...approved.session,session_id:'sess_other',input_id:'in_other'};
+  for(const [session,extra,reason] of [[{...approved.session,state:'stopped'},{},'capture_off'],[{...approved.session,state:'stopped'},{plan_confirmed:false},'capture_off'],[{...approved.session,state:'failed'},{},'capture_off'],
+    [{...approved.session,state:'stalled'},{},'capture_stalled'],[{...approved.session,state:'stalled'},{plan_confirmed:false},'capture_stalled'],
+    [other,{sessions:listed},'capture_other'],[{...other,state:'stopped'},{sessions:listed},'capture_other'],[other,{},'capture_off'],[other,{sessions:[{...listed[0],state:'stopped'},listed[1]]},'capture_off'],[null,{},'capture_off']]){
+    h=harness({...approved,...extra,session});html=h.controller.render('general','results');
+    assert.ok(html.includes('<div class="pt-rerun"><button type="button" data-photo-action="start-run" aria-disabled="true" data-blocked-message="'+t('analysis.rerun.'+reason)+'"'),JSON.stringify([session,extra,reason]));
+    h.controller.action('start-run');assert.equal(starts(h),0,'the capture this plan reads gives no new scene now: nothing is sent');
+  }
+  // Unapplied plan edits block the re-run as they block the start button, so its look and its click agree.
+  const editable={...approved,capabilities:editCapabilities(),plan:{...approved.plan,nodes:[approved.plan.nodes[0],{node_id:'det',block:'detect',params:{role_id:'car',classes:['car'],score_min:.4}}]}};
+  h=harness(editable);planAction(h,'plan-edit-choice',{name:'detector',value:'open'});
+  assert.ok(Object.keys(h.controller.snapshot().planOverrides).length,'an unapplied plan edit');
+  html=h.controller.render('general','results');
+  assert.ok(html.includes('<div class="pt-rerun"><button type="button" data-photo-action="start-run" aria-disabled="true" data-blocked-message="'+t('analysis.guard.plan_edits')+'"'),'the re-run shows the plan-edit reason');
+  h.controller.action('start-run');assert.equal(starts(h),0,'and its click sends nothing');
+  assert.doesNotMatch(harness({...approved,run:{...approved.run,state:'running'}}).controller.render('general','results'),/pt-rerun/,'no re-run while it runs');
+  assert.doesNotMatch(harness({...approved,plan:{...approved.plan,nodes:[{node_id:'src',block:'source.image'}]}}).controller.render('general','results'),/pt-rerun|pt-run-mode/,'a photo result has neither');
 });
 
 test('parentless ambiguous text retains its own reading and is never assigned another parent',()=>{

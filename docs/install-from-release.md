@@ -35,7 +35,7 @@ To download from a terminal instead, copy each file's link on the Releases page 
 In the download folder, set the version you downloaded and check the file:
 
 ```bash
-VERSION=0.95.0   # the version you downloaded
+VERSION=0.96.0   # the version you downloaded
 sha256sum -c "EfantasDesktop-$VERSION-linux-x86_64.run.sha256"
 ```
 

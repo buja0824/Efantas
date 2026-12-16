@@ -16,7 +16,7 @@ import unittest
 from unittest.mock import patch
 
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
-from PySide6.QtWidgets import QApplication, QDialogButtonBox, QLabel, QWidget
+from PySide6.QtWidgets import QApplication, QDialogButtonBox, QLabel, QLineEdit, QWidget
 from deploy.desktop_preview import (app_locale, assistant_api, assistant_credentials, assistant_local,
                                    assistant_protocol,
                                    assistant_mcp, llm_compatibility, local_llm_client,
@@ -140,6 +140,8 @@ class NativeAssistantCopyTests(unittest.TestCase):
                     client.mcp.status = _KO["text_71e348b85b5e"]
                     client.mcp.changed.emit()
                     self.assertEqual(label.text(), _KO["text_71e348b85b5e"])
+                    # A new connection starts from the provider's default model; empty it to reach the model check.
+                    dialog.findChild(QLineEdit, 'chat-model').clear()
                     dialog.findChild(QDialogButtonBox).accepted.emit()
                     self.assertEqual(dialog.findChild(QLabel, 'llm-connection-error').text(),
                                      app_locale.text('native.llm_connection.invalid_profile', locale=language))

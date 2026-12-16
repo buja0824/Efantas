@@ -61,4 +61,4 @@ if sys.platform == 'darwin':
     app = BUNDLE(collection, name='EfantasDesktop.app',
                  bundle_identifier='com.efantas.desktop.preview',
                  info_plist={'NSHighResolutionCapable': True,
-                             'CFBundleShortVersionString': '0.95.0'})
+                             'CFBundleShortVersionString': '0.96.0'})

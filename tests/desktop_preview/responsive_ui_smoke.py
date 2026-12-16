@@ -44,7 +44,7 @@ function access(selector){
   return {reachable,via:reachable?'scroll':'clipped',rect:initial,after,hiddenScroll,disabled:el.disabled===true};
 }
 const controls={
-  find:access('#workbench-find'),layout:access('#workbench-layout'),role:access('#workspace-open'),guide:access('.app-bar [data-guide-toggle]'),
+  find:access('#workbench-find'),layout:access('#workbench-layout'),role:access('#workspace-open'),guide:access('#step-button'),stepMenu:access('#step-menu-toggle'),
   assistantToggle:access('#assistant-toggle'),bottomPicker:access('[data-shell-command=bottom]'),
   // Idle, the lifecycle row folds away; Work > Exit app… opens the same exit control and guard.
   exit:document.querySelector('.lifecycle-bar')?.dataset.idle==='true'?access('.ide-menubar [data-workbench-menu=work]'):access('[data-lifecycle=exit]'),
@@ -138,7 +138,7 @@ def main():
         check(name + ': document stays within viewport', not value['bodyOverflow'])
         check(name + ': central view retains working space', r['main']['width'] >= 260 and r['main']['height'] >= 160, r['main'])
         check(name + ': central content has no horizontal overflow', r['main']['scrollWidth'] <= r['main']['clientWidth'] + 2)
-        for key in ('find', 'layout', 'role', 'guide', 'assistantToggle', 'exit', 'bottomPicker', 'chooseInput'):
+        for key in ('find', 'layout', 'role', 'guide', 'stepMenu', 'assistantToggle', 'exit', 'bottomPicker', 'chooseInput'):
             check(name + ': ' + key + ' is visible or reachable by a real scroll container', c[key]['reachable'], c[key])
         assistant = assistant or value
         ar, ac = assistant['regions']['assistant'], assistant['controls']

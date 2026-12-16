@@ -148,4 +148,71 @@ class SetupTest(unittest.TestCase):
    self.assertFalse(c.inline_rows);self.assertEqual(c.inline_phase,'error');self.assertFalse(c.busy)
    c.selectInline('0');self.assertIsNone(c.selection)
   finally:c.replies=[];c.close()
+class Window(QObject):
+ """The app window as the setup flow sees it: its own connection for the permission fix, and no blocker."""
+ def __init__(self,profile):super().__init__();self.profile=profile;self.blocker=''
+ def permission_reconnect_profile(self):return self.profile
+ def connection_blocker(self):return self.blocker
+class ReconnectTest(unittest.TestCase):
+ """Device connection's fix for a missing analysis permission connects again to the window's own server only."""
+ @classmethod
+ def setUpClass(cls):cls.app=QApplication.instance() or QApplication([])
+ def setUp(self):
+  self.tmp=TemporaryDirectory();self.addCleanup(self.tmp.cleanup);Probe.instances=[]
+  self.window=Window({'name':'Current server','method':'local','device':'other','wording':'simple','origin':'http://127.0.0.1:8795'})
+  self.flow=setup.SetupFlow(Path(self.tmp.name),self.window);self.flow.transport=SimpleNamespace(HealthProbe=Probe)
+  self.flow.installation=SimpleNamespace(local_candidates=lambda:[{'origin':'http://127.0.0.1:18000','name':'fixture'}],receipts=lambda:[])
+  self.options=[];self.flow.connectRequested.connect(self.options.append)
+  self.states=[];self.flow.stateChanged.connect(lambda raw:self.states.append(json.loads(raw)))
+ def tearDown(self):
+  self.flow.close();self.flow.deleteLater();self.window.deleteLater()
+  QCoreApplication.sendPostedEvents(None,QEvent.Type.DeferredDelete)
+  self.app.processEvents()
+ def answer(self,host='local',mode='edge',ok=True):
+  Probe.instances[-1].finished.emit(ok,'ok',{'mode':mode,'device':{'host':host}})
+ def saved(self):return json.loads((Path(self.tmp.name)/'connections.json').read_text())
+ def test_the_page_learns_whether_this_connection_can_be_reconnected_here(self):
+  self.flow.refresh();self.assertIs(self.states[-1]['reconnect_available'],True)
+  self.window.profile=None;self.flow.refresh();self.assertIs(self.states[-1]['reconnect_available'],False)
+ def test_only_the_current_address_is_checked_even_with_another_saved_choice(self):
+  # Another server on this PC is the saved choice, and the current one is on a port discovery never tries.
+  self.flow.profiles.ProfileStore(self.flow.directory).save({'name':'Other','method':'local','origin':'http://127.0.0.1:8792'})
+  self.flow.reconnectCurrent()
+  self.assertEqual([probe.origin for probe in Probe.instances],['http://127.0.0.1:8795'])
+  self.assertEqual(self.flow.phase,'connecting');self.assertFalse(self.flow.rows)
+  self.answer('local')
+  self.assertEqual(len(self.options),1);option=self.options[0]
+  self.assertEqual(option['api_url'],'http://127.0.0.1:8795')
+  self.assertTrue(all(option[key] for key in ('allow_search','allow_registration','allow_configuration','allow_model_deploy','allow_stop','allow_feedback','setup_route')))
+  self.assertNotIn('allow_server_tools',option)
+  profile=option['connection_profile']
+  self.assertEqual([profile[key] for key in ('origin','method','work_target','usage','device','name')],['http://127.0.0.1:8795','local','local','run','desktop','Current server'])
+  self.assertEqual(self.saved()['selected'],'http://127.0.0.1:8795')
+ def test_a_server_on_this_pc_that_analyzes_elsewhere_keeps_its_address(self):
+  self.flow.reconnectCurrent();self.answer('jetson-01')
+  profile=self.options[0]['connection_profile']
+  self.assertEqual([profile[key] for key in ('origin','work_target','device')],['http://127.0.0.1:8795','remote','embedded'])
+ def test_no_answer_or_a_practice_server_connects_nothing(self):
+  for kwargs in ({'ok':False},{'mode':'sample'},{'host':''}):
+   self.flow.phase='idle';self.flow.reconnectCurrent();self.answer(**kwargs)
+   self.assertEqual(self.options,[],kwargs);self.assertEqual(self.flow.phase,'error')
+   self.assertEqual(self.flow._message_key,'connection.native.setup.connection_changed')
+  self.assertFalse((Path(self.tmp.name)/'connections.json').exists())
+ def test_a_connection_the_window_does_not_offer_is_left_alone(self):
+  self.window.profile=None;self.flow.reconnectCurrent()
+  self.assertEqual(Probe.instances,[]);self.assertEqual(self.flow.phase,'error')
+  self.assertEqual(self.flow._message_key,'connection.native.setup.reconnect_unavailable')
+ def test_busy_or_blocked_windows_and_late_answers_change_nothing(self):
+  for phase in ('scanning','connecting','installing'):
+   self.flow.phase=phase;self.flow.reconnectCurrent();self.assertEqual(Probe.instances,[],phase)
+  self.flow.phase='idle';self.window.blocker='Synthetic work';self.flow.reconnectCurrent()
+  self.assertEqual(Probe.instances,[]);self.assertEqual(self.flow.message,'Synthetic work')
+  self.window.blocker='';self.flow.phase='idle';self.flow.reconnectCurrent();late=Probe.instances[-1]
+  self.flow.phase='idle';self.flow.discover('local')
+  late.finished.emit(True,'ok',{'mode':'edge','device':{'host':'local'}})
+  self.assertEqual(self.options,[],'an answer from before the next action is ignored')
+ def test_the_page_can_call_it_and_nothing_else_was_published(self):
+  names={signature.split('(')[0] for signature in signatures(self.flow)}
+  self.assertIn('reconnectCurrent',names)
+  self.assertFalse(names&{'current_connection','_request'})
 if __name__=='__main__':unittest.main()

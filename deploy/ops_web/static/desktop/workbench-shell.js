@@ -25,6 +25,13 @@
     if(key==='ArrowUp')return current<0?count-1:(current+count-1)%count;
     return current;
   }
+  // Command search results under their category headers. Each group sits where its first (best) match was and keeps
+  // the recommended order inside, so the first row, which Enter opens without a selection, stays the best match.
+  function groupCommands(rows){
+    const groups=new Map();
+    for(const row of Array.isArray(rows)?rows:[]){const id=row?.categoryId||'other';if(!groups.has(id))groups.set(id,[]);groups.get(id).push(row);}
+    return [...groups.values()].flat();
+  }
   const sections={
     workspace:['home','roadmap','features','photo-tasks','activity','analysis-results'],
     inputs:['connections'],
@@ -507,7 +514,7 @@
       group('models',sourceCopy("analysis.plan.model","Model"),[routeItem('preparation','preparation',sourceCopy("route.preparation.title","Preparation")),routeItem('task-models','task_models',sourceCopy("route.task-models.title","Analysis models")),routeItem('models','device_models',sourceCopy("route.models.title","Device models")),routeItem('chain','chain',sourceCopy("route.chain.title","Execution chain")),separator(),routeItem('references','references',sourceCopy("route.references.title","References")),routeItem('identity','identity',sourceCopy("route.identity.title","Person comparison")),featureItem('face-blur-settings')]),
       group('connections',sourceCopy("workflow.log.connection","Connection"),[routeItem('connections','device_connection',sourceCopy("route.connections.title","Device connection")),menuItem('llm-settings','llm_settings',sourceCopy("assistant.ui.step_llm","Configure LLM connection")),featureItem('local-llm-install'),featureItem('sllm-policy'),panelItem('connections','connection_status',sourceCopy("menu.connection_status","Connection status")),menuItem('server-info','server_info',sourceCopy("menu.server_info","Server information…"),{enabled:root.EfantasHost?.mode==='api'&&typeof root.EfantasPlatform.settingsApi?.openServerInfo==='function'})]),
       group('tools',sourceCopy("menu.tools","Tools"),[menuItem('find','find',sourceCopy("menu.find","Find a feature…"),{shortcut:'Ctrl K'}),routeItem('features','features',sourceCopy("route.features.title","Feature library")),separator(),routeItem('task-documents','documents',sourceCopy("route.task-documents.title","Task documents")),routeItem('experiments','experiments',sourceCopy("route.experiments.title","Experiment notes")),routeItem('domains','domains',sourceCopy("route.domains.title","Domains")),routeItem('operations','operations',sourceCopy("route.operations.title","Operations"))]),
-      group('help',sourceCopy("menu.help","Help"),[menuItem('guide','guide',sourceCopy("shell.llm_guide","Let the LLM guide me")),menuItem('help-settings','term_help',sourceCopy("menu.term_help","Term help settings")),menuItem('language','language',sourceCopy("menu.language","Language settings…")),menuItem('about','about',sourceCopy("menu.about","App and installation info"))])
+      group('help',sourceCopy("menu.help","Help"),[menuItem('guide','guide',sourceCopy("shell.llm_guide","Step guide")),menuItem('help-settings','term_help',sourceCopy("menu.term_help","Term help settings")),menuItem('language','language',sourceCopy("menu.language","Language settings…")),menuItem('about','about',sourceCopy("menu.about","App and installation info"))])
     ];
   }
   function executeCommand(id,context={}){
@@ -530,7 +537,7 @@
     if(id==='find'){closeLayoutMenu(false);menus?.close();command.show();return true;}
     if(id==='theme'){root.EfantasWorkbenchTheme?.toggle();return true;}
     if(id==='reset-layout'){reset();announce(copy('reset_done',"The default layout has been restored. Your work, conversation and execution state are kept."));return true;}
-    if(id==='guide'){const button=$('.app-bar [data-guide-toggle]');if(!button)return false;button.click();return true;}
+    if(id==='guide'){const guide=root.EfantasAssistantGuide;if(!guide?.enable)return false;guide.enable(!guide.enabled());return true;}
     if(id==='exit'||id==='stop'){const button=$('[data-lifecycle="'+id+'"]');if(!button||button.hidden||button.disabled)return false;button.click();return true;}
     if(id==='inspect-block'){
       const key=context?.data?.nodeKey;if(typeof key!=='string'||![...nodes.main.querySelectorAll('.pt-node[data-key]')].some(node=>node.dataset.key===key))return false;
@@ -563,6 +570,7 @@
     const input=dialog.querySelector('input'),list=dialog.querySelector('.ide-command-items');
     let bottomOnly=false,lastHTML=null,active=-1,activeId=null;
     const rows=()=>[...list.querySelectorAll('button')];
+    const groupTitle=(id,fallback=id)=>id==='start'?copy('command_group_start',"Start and guides"):id==='panels'?copy('bottom_tabs',"Panel tabs"):root.EfantasFeatureHub?.categoryLabel?.(id)||fallback;
     function select(index,scroll=false){
       const choices=rows();active=index>=0&&index<choices.length?index:-1;
       choices.forEach((row,i)=>row.setAttribute('aria-selected',String(i===active)));
@@ -577,11 +585,19 @@
       const terms=(key,fallback)=>root.EfantasLocale?.searchTerms?.(key,fallback)||[fallback];
       const shared=bottomOnly?[]:(root.EfantasFeatureHub?.searchCommands?.(input.value,mode)||[]).map(item=>({...item,value:item.id.startsWith('feature:')?item.featureId:item.route,attribute:item.featureId==='language'?'data-command-action':item.id.startsWith('feature:')?'data-shell-feature':'data-shell-open'}));
       const known=new Set(shared.map(item=>item.id));
-      const fallback=bottomOnly?[]:[...(root.EfantasWorkspace.routeIds||[]),'analysis-blocks'].filter(id=>!known.has('route:'+id)).map(id=>({id:'route:'+id,value:id,label:title(id),attribute:'data-shell-open',category:root.EfantasLocale?.tFor?.('en','route.'+id+'.title',{},id)||id,terms:[...terms(id==='analysis-blocks'?'dock.blocks':'route.'+id+'.title',title(id)),...terms('route.'+id+'.description',''),...(root.EfantasWorkbench?.catalog?.().find(row=>row.route===id)?.keywords||[])]}));
-      const choices=shared.concat(fallback,bottomPanels.map(id=>({id:'panel:'+id,value:id,label:panelTitle(id),attribute:'data-shell-panel',category:copy('bottom_tabs',"Panel tabs"),terms:terms('dock.'+id,panelTitle(id))})));
-      if(!bottomOnly&&!root.EfantasFeatureHub?.searchCommands)choices.push({id:'language',value:'language',label:menuText('language',sourceCopy("menu.language","Language settings…")),attribute:'data-command-action',category:'Language',terms:[...terms('menu.language',sourceCopy("p2.shell.workbench_shell.dfa8a189df","Language settings")),...(root.EfantasLocale?.searchTerms?.("p2.shell.workbench_shell.b0f5f8d7f6","Korean English language")||["Korean English language"])]});
+      const english=id=>root.EfantasLocale?.tFor?.('en','route.'+id+'.title',{},id)||id;
+      // Pages outside the feature catalog: the block editor belongs with analysis, the rest are start pages and guides.
+      const fallback=bottomOnly?[]:[...(root.EfantasWorkspace.routeIds||[]),'analysis-blocks'].filter(id=>!known.has('route:'+id)).map(id=>{const categoryId=id==='analysis-blocks'?'analysis':'start';return {id:'route:'+id,value:id,label:title(id),attribute:'data-shell-open',categoryId,category:groupTitle(categoryId,english(id)),terms:[...terms(id==='analysis-blocks'?'dock.blocks':'route.'+id+'.title',title(id)),english(id),...terms('route.'+id+'.description',''),...(root.EfantasWorkbench?.catalog?.().find(row=>row.route===id)?.keywords||[])]};});
+      const choices=shared.concat(fallback,bottomPanels.map(id=>({id:'panel:'+id,value:id,label:panelTitle(id),attribute:'data-shell-panel',categoryId:'panels',category:groupTitle('panels'),terms:terms('dock.'+id,panelTitle(id))})));
+      if(!bottomOnly&&!root.EfantasFeatureHub?.searchCommands)choices.push({id:'language',value:'language',label:menuText('language',sourceCopy("menu.language","Language settings…")),attribute:'data-command-action',categoryId:'connections',category:groupTitle('connections','Language'),terms:[...terms('menu.language',sourceCopy("p2.shell.workbench_shell.dfa8a189df","Language settings")),...(root.EfantasLocale?.searchTerms?.("p2.shell.workbench_shell.b0f5f8d7f6","Korean English language")||["Korean English language"])]});
       const normalize=v=>String(v).normalize('NFKC').toLocaleLowerCase().trim();const query=normalize(input.value.slice(0,160)).split(/\s+/).filter(Boolean);
-      const html=choices.filter(item=>{const content=normalize([item.label,item.id,item.route||'',item.category,...(item.terms||[])].join(' '));return query.every(term=>content.includes(term)||content.replace(/\s+/g,'').includes(term));}).map((item,index)=>'<button type="button" role="option" tabindex="-1" aria-selected="false" id="workbench-command-option-'+index+'" data-command-id="'+esc(item.id)+'" '+item.attribute+'="'+esc(item.value)+'">'+esc(item.label)+'<small>'+esc(item.category)+'</small></button>').join('')||'<p>'+esc(copy('no_match',"No matching features."))+'</p>';
+      const matched=choices.filter(item=>{const content=normalize([item.label,item.id,item.route||'',item.category,...(item.terms||[])].join(' '));return query.every(term=>content.includes(term)||content.replace(/\s+/g,'').includes(term));});
+      // Matches are grouped under category headers. Headers are plain text, never options, so the arrow keys,
+      // Home/End and Enter still move only between the buttons; the best match stays the first row (groupCommands).
+      const ordered=groupCommands(matched);
+      let group,index=0;
+      const html=ordered.map(item=>{const id=item.categoryId||'other',head=id===group?'':'<div class="ide-command-group" aria-hidden="true">'+esc(item.category)+'</div>';group=id;
+        return head+'<button type="button" role="option" tabindex="-1" aria-selected="false" id="workbench-command-option-'+(index++)+'"'+(String(item.id).startsWith('feature:')?' class="ide-command-sub"':'')+' data-command-id="'+esc(item.id)+'" '+item.attribute+'="'+esc(item.value)+'">'+esc(item.label)+'<small class="sr-only">'+esc(item.category)+'</small></button>';}).join('')||'<p>'+esc(copy('no_match',"No matching features."))+'</p>';
       if(lastHTML!==html){list.innerHTML=html;lastHTML=html;select(rows().findIndex(row=>row.dataset.commandId===activeId));}
     }
     input.addEventListener('input',event=>{if(event.isComposing)return;activeId=null;populate();select(-1);});
@@ -850,6 +866,6 @@
     system(id,visible);
   }
   root.EfantasWorkbenchShell={enabled,sync,open:activatePage,show,reveal:revealPanel,responsiveModeFor,reset,executeCommand,openLayoutMenu,snapshot:()=>({ready,engine:ready?'dockview':'legacy',route,mode,section,currentPage,layoutKey,responsiveMode,layoutPreset:layoutSelected,theme:root.EfantasWorkbenchTheme?.get()||'light',error:bootFailure,panels:api?.panels.map(p=>p.id)||[]})};
-  if(typeof module!=='undefined'&&module.exports)module.exports={validLayout,sectionFor,sections,layoutKey,initialSizes,responsiveModeFor,preferredSizes,scaledSizes,commandIndex};
+  if(typeof module!=='undefined'&&module.exports)module.exports={validLayout,sectionFor,sections,layoutKey,initialSizes,responsiveModeFor,preferredSizes,scaledSizes,commandIndex,groupCommands};
   if(doc&&root.EfantasPlatform)root.EfantasPlatform.ready.then(mount);
 })(globalThis);

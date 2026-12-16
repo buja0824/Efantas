@@ -2,11 +2,12 @@
 const koFixtures = require('./fixtures/ko/commands.test.json');
 const {test,afterEach}=require('node:test');
 const assert=require('node:assert/strict');
+const fs=require('node:fs');
 require('../../deploy/ops_web/static/desktop/locales/catalog.js');
 const locale=require('../../deploy/ops_web/static/desktop/locale.js');
 const workbench=require('../../deploy/ops_web/static/desktop/workbench.js');
 const hub=require('../../deploy/ops_web/static/desktop/feature-hub.js');
-const {commandIndex}=require('../../deploy/ops_web/static/desktop/workbench-shell.js');
+const {commandIndex,groupCommands}=require('../../deploy/ops_web/static/desktop/workbench-shell.js');
 afterEach(()=>locale.setLanguage('ko'));
 
 function subject(extra={}){
@@ -92,6 +93,30 @@ test('command navigation chooses first/last from the unselected state and wraps 
   assert.equal(commandIndex(0,'ArrowUp',4),3);
   assert.equal(commandIndex(2,'Home',4),0);
   assert.equal(commandIndex(0,'End',4),3);
+});
+
+test('grouped results keep the best match first, so Enter without a selection opens the same row as before the grouping',()=>{
+  // The command dialog orders its matches with this helper before it adds the category headers.
+  assert.ok(fs.readFileSync(require.resolve('../../deploy/ops_web/static/desktop/workbench-shell.js'),'utf8').includes('const ordered=groupCommands(matched);'),'the command dialog does not order its matches with groupCommands');
+  const value=subject();
+  for(const [language,mode,query,first] of [
+    ['ko','general',koFixtures.grouped_results_keep_the_best_match_first.search,'route:progress'],
+    ['ko','general',koFixtures.grouped_results_keep_the_best_match_first.device,'route:progress'],
+    ['ko','beginner',koFixtures.grouped_results_keep_the_best_match_first.face,'feature:face-blur-settings'],
+    ['ko','general',koFixtures.grouped_results_keep_the_best_match_first.report,'route:results'],
+    ['ko','general',koFixtures.grouped_results_keep_the_best_match_first.progress,'feature:device-history'],
+    ['ko','general',koFixtures.grouped_results_keep_the_best_match_first.record,'feature:device-history'],
+    ['en','general','device','route:progress'],['en','beginner','face','feature:face-blur-settings']]){
+    locale.setLanguage(language);
+    const rows=value.searchCommands(query,mode),grouped=groupCommands(rows),label=language+' '+mode+': '+query;
+    const blocks=[...new Set(rows.map(row=>row.categoryId))];
+    assert.ok(blocks.length>1,label);
+    assert.equal(rows[0]?.id,first,label);
+    assert.equal(grouped[0],rows[0],label);
+    // One block per category, in the order of each category's first match; inside a block the recommended order stays.
+    assert.deepEqual(grouped,blocks.flatMap(id=>rows.filter(row=>row.categoryId===id)),label);
+  }
+  assert.deepEqual(groupCommands(undefined),[]);
 });
 
 test('empty results and invalid selection values never produce an actionable row',()=>{

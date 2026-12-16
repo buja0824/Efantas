@@ -1,0 +1,18 @@
+/* Live input display (live-hud.js): a small box in the top-right corner of this PC's capture preview. */
+.live-hud { position:absolute; top:8px; right:8px; z-index:2; max-width:calc(100% - 16px); padding:6px 10px; border-radius:6px; background:rgba(10,18,24,.82); color:#f3f7f5; font-size:12px; line-height:1.5; font-variant-numeric:tabular-nums; pointer-events:none; }
+.live-hud[hidden] { display:none; }
+.live-hud .lh-rows { display:grid; grid-template-columns:auto auto; gap:1px 12px; margin:0; }
+.live-hud .lh-row { display:contents; }
+/* The box is always dark over the picture, so its text keeps light colours in both themes (the theme colours #main dt, dd). */
+.live-hud dt, body[data-workbench-shell] #main .live-hud dt { color:#c7d5cf; }
+.live-hud dd, body[data-workbench-shell] #main .live-hud dd { margin:0; color:#f3f7f5; font-weight:600; text-align:right; white-space:nowrap; }
+.live-hud .lh-icon { display:inline-block; margin-right:5px; color:#66d9ad; }
+.live-hud [data-lh="state"] .lh-icon { font-size:10px; vertical-align:1px; }
+.live-hud [data-kind="running"] dd, body[data-workbench-shell] #main .live-hud [data-kind="running"] dd { color:#ffd27a; }
+.ac-global>span.ac-global-hud { flex:0 1 auto; font-variant-numeric:tabular-nums; font-weight:600; }
+.ac-global>span.ac-global-hud[hidden] { display:none; }
+.live-hud-fields { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px 18px; margin:10px 0 0; padding:0; border:0; min-width:0; }
+.live-hud-fields legend { padding:0; margin-bottom:8px; font-weight:600; }
+.live-hud-fields label { display:flex; align-items:flex-start; gap:8px; line-height:1.5; }
+.live-hud-fields input[type=checkbox] { flex:0 0 17px; width:17px; height:17px; min-width:17px; min-height:17px; margin:3px 0 0; padding:0; }
+.live-hud-fields[disabled] label { opacity:.6; }

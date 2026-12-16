@@ -99,7 +99,7 @@ def main():
         wait(lambda: js('return location.hash==="#settings"&&!!document.querySelector("#settings-query")'))
         check('native Ctrl+, uses shared in-app settings', not unexpected_dialogs)
         check('settings route preserves unsent draft', js('return document.querySelector("#assistant-input").value==="Settings test draft"'))
-        check('settings annotate all eleven cards including face blur', len(visible()) == 11 and 'face-blur' in visible(), visible())
+        check('settings annotate all thirteen cards including face blur, closing the window and the live input display', len(visible()) == 13 and {'face-blur', 'close', 'live-hud'} <= set(visible()), visible())
 
         for language in ['ko', 'en']:
             change('#app-language', language)

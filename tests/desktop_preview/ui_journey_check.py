@@ -267,8 +267,15 @@ def main():
         def exit_back(dialog):
             check('exit offers continued-search minimize and app-only exit', dialog.findChild(QPushButton, 'lifecycle-minimize') is not None and dialog.findChild(QPushButton, 'lifecycle-exit-only') is not None)
             QTest.mouseClick(dialog.findChild(QPushButton, 'lifecycle-back'), Qt.MouseButton.LeftButton)
-        timed_native(window.lifecycle.requestExit, exit_back)
-        check('exit confirmation back retains the app', not window.closed and not panes.entries)
+        # The exit review is a small window of its own over the workspace, not a pane in it.
+        window.lifecycle.requestExit()
+        QTest.qWait(250)
+        review = window.lifecycle.dialog
+        check('exit review opens as a small window over the workspace', review is not None and review.isWindow() and not panes.entries)
+        if review is not None:
+            exit_back(review)
+            QTest.qWait(100)
+        check('exit confirmation back retains the app', not window.closed and not panes.entries and window.lifecycle.dialog is None)
         check('native cancel restores workspace without retained grab', panes.currentWidget() is panes.workspace and app.activePopupWidget() is None and QWidget.mouseGrabber() is None and QWidget.keyboardGrabber() is None)
         window.view.reload()
         QTest.qWait(1500)

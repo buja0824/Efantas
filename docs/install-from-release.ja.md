@@ -37,7 +37,7 @@ Releaseのほかのファイルは、アプリに同梱したライブラリ（Q
 ダウンロードしたフォルダーで、取得した版を指定して確認します。
 
 ```bash
-VERSION=0.95.0   # 取得した版
+VERSION=0.96.0   # 取得した版
 sha256sum -c "EfantasDesktop-$VERSION-linux-x86_64.run.sha256"
 ```
 

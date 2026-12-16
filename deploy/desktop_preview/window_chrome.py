@@ -216,7 +216,9 @@ class WindowChrome(QObject):
 
     @Slot()
     def close(self):
-        self.window.close()  # PreviewWindow.closeEvent keeps stop/minimize/exit decisions.
+        # PreviewWindow.closeEvent keeps stop/minimize/exit decisions; this is the user's own close button.
+        self.window.user_close = True
+        self.window.close()
 
     def startMove(self):
         handle = self.window.windowHandle()

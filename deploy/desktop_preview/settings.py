@@ -57,6 +57,9 @@ def validate_sllm_preferences(value):
     return dict(value)
 
 
+CLOSE_ACTIONS = ('', 'minimize', 'quit')
+
+
 class DesktopSettings:
     def __init__(self, data_dir):
         self.path = Path(data_dir) / 'desktop.json'
@@ -67,6 +70,8 @@ class DesktopSettings:
         self.language = installer_language(data_dir)
         self.term_help_delay = 1500
         self.sllm_preferences = dict(SLLM_DEFAULTS)
+        # What the window's close button does when no work is running: '' asks each time.
+        self.close_action = ''
         try:
             value = json.loads(self.path.read_text(encoding='utf-8'))
             if not isinstance(value, dict) or value.get('version') != 1:
@@ -86,12 +91,14 @@ class DesktopSettings:
             delay = value.get('term_help_delay')
             if type(delay) is int and 500 <= delay <= 10000:
                 self.term_help_delay = delay
+            if value.get('close_action') in CLOSE_ACTIONS:
+                self.close_action = value['close_action']
             if "sllm_preferences" in value:
                 self.sllm_preferences = validate_sllm_preferences(value["sllm_preferences"])
         except (OSError, ValueError):
             pass
 
-    def save(self, *, zoom=None, geometry=None, term_help=None, term_help_delay=None, sllm_preferences=None, motion=None, language=None):
+    def save(self, *, zoom=None, geometry=None, term_help=None, term_help_delay=None, sllm_preferences=None, motion=None, language=None, close_action=None):
         next_language = app_locale.validate_language(self.language if language is None else language)
         next_zoom = self.zoom if zoom is None else zoom
         if type(next_zoom) is not int or not 70 <= next_zoom <= 150:
@@ -107,12 +114,15 @@ class DesktopSettings:
         if type(next_delay) is not int or not 500 <= next_delay <= 10000:
             raise ValueError(_copy('p2.native.shell.settings.enter_a_help_delay_from_0_5_to_10_seconds_06a0c7', 'Enter a help delay from 0.5 to 10 seconds.'))
         next_sllm = validate_sllm_preferences(self.sllm_preferences if sllm_preferences is None else sllm_preferences)
+        next_close = self.close_action if close_action is None else close_action
+        if next_close not in CLOSE_ACTIONS:
+            raise ValueError(_copy('p2.native.shell.settings.choose_what_closing_the_window_does', 'Choose what closing the window does.'))
         self.path.parent.mkdir(parents=True, exist_ok=True)
         temporary = None
         try:
             with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=self.path.parent, prefix='desktop-', suffix='.tmp', delete=False) as stream:
                 temporary = Path(stream.name)
-                json.dump({'version': 1, 'zoom': next_zoom, 'geometry': next_geometry, 'term_help': next_help, 'motion': next_motion, 'term_help_delay': next_delay, 'sllm_preferences': next_sllm, 'language': next_language}, stream)
+                json.dump({'version': 1, 'zoom': next_zoom, 'geometry': next_geometry, 'term_help': next_help, 'motion': next_motion, 'term_help_delay': next_delay, 'sllm_preferences': next_sllm, 'language': next_language, 'close_action': next_close}, stream)
                 stream.write('\n')
             os.replace(temporary, self.path)
         finally:
@@ -124,6 +134,7 @@ class DesktopSettings:
         self.term_help_delay = next_delay
         self.sllm_preferences = next_sllm
         self.language = next_language
+        self.close_action = next_close
 
 
 class SettingsClient(QObject):
@@ -159,6 +170,7 @@ class SettingsClient(QObject):
                                           'language': self.settings.language,
                                           'term_help_delay': self.settings.term_help_delay,
                                           'sllm_preferences': self.settings.sllm_preferences,
+                                          'close_action': self.settings.close_action,
                                           'zoom': self.settings.zoom, 'error': error, 'app_version':self.version, 'installation':installation_snapshot()}))
 
     @Slot()
@@ -171,7 +183,7 @@ class SettingsClient(QObject):
             if len(raw) > 256:
                 raise ValueError(_copy('p2.native.shell.settings.the_settings_request_is_too_large_701810', 'The settings request is too large.'))
             value = json.loads(raw)
-            if not isinstance(value, dict) or len(value) != 1 or not set(value) <= {'term_help', 'zoom', 'term_help_delay', 'sllm_preferences', 'motion', 'language'}:
+            if not isinstance(value, dict) or len(value) != 1 or not set(value) <= {'term_help', 'zoom', 'term_help_delay', 'sllm_preferences', 'motion', 'language', 'close_action'}:
                 raise ValueError(_copy('p2.native.shell.settings.this_app_setting_is_not_supported_556cae', 'This app setting is not supported.'))
             if 'term_help' in value and type(value['term_help']) is not bool:
                 raise ValueError(_copy('p2.native.shell.settings.turn_terminology_help_on_or_off_8ee09d', 'Turn terminology help on or off.'))
@@ -179,6 +191,8 @@ class SettingsClient(QObject):
                 raise ValueError(_copy('p2.native.shell.settings.choose_a_screen_scale_from_70_to_150_8193b1', 'Choose a screen scale from 70% to 150%.'))
             if 'sllm_preferences' in value:
                 validate_sllm_preferences(value['sllm_preferences'])
+            if 'close_action' in value and value['close_action'] not in CLOSE_ACTIONS:
+                raise ValueError(_copy('p2.native.shell.settings.choose_what_closing_the_window_does', 'Choose what closing the window does.'))
             if 'language' in value:
                 app_locale.validate_language(value['language'])
             previous_language = self.settings.language

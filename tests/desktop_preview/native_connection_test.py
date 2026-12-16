@@ -16,7 +16,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from PySide6.QtCore import QObject, Signal
-from PySide6.QtWidgets import QApplication, QFileDialog, QStyle
+from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QStyle, QWidget
 
 ROOT = Path(__file__).resolve().parents[2] / 'deploy/desktop_preview'
 
@@ -204,6 +204,50 @@ class NativeConnectionTest(unittest.TestCase):
         self.assertIsNone(controller._saved_attempt); self.assertIs(controller.window.inline_host.entries[0], draft)
         self.assertEqual(controller.window.setup_client.set_message.call_args.args[0], 'resume_paused')
         controller.guided_connect.assert_not_called()
+
+    def test_close_question_window_prevents_automatic_network_attempt(self):
+        # The question about closing or exiting the app is a small window of its own over the workspace, not an inline
+        # entry; replacing the workspace behind it would take the question away.
+        self.profile(method='ssh', ssh_host='fixture.invalid', ssh_user='fixture')
+        controller = self.controller(); inline = launch.local_module('inline_dialogs')
+        host = QWidget(); self.addCleanup(host.deleteLater)
+        host.closed, host.welcome = False, True
+        host.setup_client = SimpleNamespace(phase='idle', refresh=Mock(), set_message=Mock())
+        host.page = SimpleNamespace(runJavaScript=Mock())
+        controller.window = host
+        question = QDialog(host); inline.present_window(question, host)
+        self.assertTrue(inline.own_window_open(host))
+        self.assertFalse(controller.restore_saved_connection())
+        self.assertIsNone(controller._saved_attempt)
+        self.assertEqual(host.setup_client.set_message.call_args.args[0], 'resume_paused')
+        controller.guided_connect.assert_not_called()
+        # Once it is answered, the next attempt goes ahead.
+        question.reject(); APP.processEvents()
+        self.assertFalse(inline.own_window_open(host))
+        self.assertTrue(controller.restore_saved_connection())
+        self.assertIsNotNone(controller._saved_attempt)
+
+    def test_permission_reconnect_is_offered_only_for_a_plain_connection_to_this_pc(self):
+        # Device connection's fix for a missing analysis permission (SetupFlow.reconnectCurrent) reconnects the window's
+        # own server. The window names it only for a plain connection to a server on this PC.
+        offer = launch.PreviewWindow.permission_reconnect_profile
+        api = SimpleNamespace(origin='http://127.0.0.1:8795')
+        window = lambda **values: SimpleNamespace(**{'closed': False, 'api_client': api, 'connection_transport': None,
+                                                     '_title_mode': 'server', 'connection_profile': None, **values})
+        bare = offer(window())
+        self.assertEqual([bare[key] for key in ('origin', 'method')], ['http://127.0.0.1:8795', 'local'])
+        self.assertTrue(bare['name'])
+        saved = offer(window(connection_profile={'name': 'Saved', 'method': 'local', 'device': 'desktop', 'wording': 'simple',
+                                                 'origin': 'http://127.0.0.1:8790', 'usage': 'view'}))
+        self.assertEqual([saved[key] for key in ('origin', 'name', 'usage')], ['http://127.0.0.1:8795', 'Saved', 'view'],
+                         'the address is the one this window uses')
+        ssh = {'name': 'Jetson', 'method': 'ssh', 'device': 'embedded', 'wording': 'simple', 'ssh_host': 'fixture.invalid',
+               'ssh_user': 'fixture', 'ssh_port': 22, 'api_port': 8790}
+        for name, values in (('ssh tunnel', {'connection_profile': ssh, 'connection_transport': object()}),
+                             ('forwarded port', {'connection_profile': {'name': 'Forwarded', 'method': 'forwarded', 'origin': 'http://127.0.0.1:18790'}}),
+                             ('practice session', {'_title_mode': 'sample'}), ('restored session', {'_title_mode': 'restore'}),
+                             ('no server', {'api_client': None}), ('closed window', {'closed': True})):
+            self.assertIsNone(offer(window(**values)), name)
 
     def test_inline_settings_opened_during_health_keep_draft_and_close_pending_tunnel(self):
         self.profile(method='ssh', ssh_host='fixture.invalid', ssh_user='fixture')

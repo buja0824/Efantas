@@ -35,7 +35,7 @@ body:
       placeholder: |
         - OS: Ubuntu 24.04 LTS
         - GPU / device: RTX 4090 / Jetson Orin Nano / app PC without a GPU
-        - Version or commit: 0.95.0
+        - Version or commit: 0.96.0
         - Installed with: release installer / source
         - App language: en / ko
     validations:

@@ -1,0 +1,40 @@
+/* In-app image viewer: a full-window modal over the app (Qt has no full screen or new window here). */
+dialog.image-viewer[open]{display:flex;flex-direction:column;width:calc(100vw - 24px);height:calc(100vh - 24px);max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;border-radius:10px}
+.image-viewer .iv-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-bottom:1px solid var(--wb-border,#dbe4d3)}
+.image-viewer .iv-title{flex:1 1 240px;min-width:0;margin:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.image-viewer .iv-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.image-viewer .iv-tool{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;margin:0;padding:6px 10px}
+.image-viewer .iv-tool.iv-icon{min-width:34px;padding:6px}
+.image-viewer .iv-tool svg{width:18px;height:18px;flex:none}
+/* Fit pressed (the view follows the window and new frames). The second selector outranks the shell's secondary-button rules,
+   hover included; a tinted fill and a 2px ring mark the state in both themes, not a border colour alone. */
+.image-viewer .iv-tool[aria-pressed=true],body[data-workbench-shell] dialog.image-viewer .iv-tool[aria-pressed=true]{background:var(--wb-brand-soft,#e0f0e7);color:var(--wb-brand-soft-ink,#16543d);border-color:var(--wb-brand,#146c56);box-shadow:inset 0 0 0 1px var(--wb-brand,#146c56)}
+.image-viewer .iv-zoom{min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
+.image-viewer .iv-stage{flex:1 1 auto;min-height:0;display:flex;overflow:auto;background:var(--wb-media,#14221a);color:var(--wb-media-ink,#f2fff5);touch-action:none;outline-offset:-3px}
+.image-viewer .iv-stage.iv-pannable{cursor:grab}
+.image-viewer .iv-stage.iv-dragging{cursor:grabbing}
+/* The canvas is exactly the picture's size, so the region box (in % of it) follows zoom and scrolling by itself. */
+.image-viewer .iv-canvas{position:relative;flex:none;margin:auto;overflow:hidden}
+.image-viewer .iv-image{display:block;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none}
+/* The region in use, like the small preview's crop box: the rest of the picture is dimmed. A drag or a region still
+   being applied has a dashed edge. */
+.image-viewer .iv-region-box{position:absolute;box-sizing:border-box;border:2px solid #2ee1c0;background:#10b79b1a;box-shadow:0 0 0 100vmax #0006;pointer-events:none}
+.image-viewer .iv-region-box[data-iv-draft]{border-style:dashed}
+.image-viewer .iv-stage.iv-region-mode,.image-viewer .iv-stage.iv-region-mode.iv-pannable{cursor:crosshair}
+/* Region tools: the page's process marks (order and level, then the done mark after the buttons) and two buttons. */
+.image-viewer .iv-region-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.image-viewer .iv-region-step,.image-viewer .iv-region-step .ps-head{display:contents}
+.image-viewer .iv-region-step .ps-title{display:none}
+.image-viewer .iv-region-step .ps-icon:is([data-ps-icon=done],[data-ps-icon=todo]){order:1}
+.image-viewer .iv-empty{margin:auto;padding:24px;max-width:40em;text-align:center;line-height:1.5}
+.image-viewer .iv-foot{padding:8px 12px;border-top:1px solid var(--wb-border,#dbe4d3)}
+.image-viewer .iv-foot p{margin:0;font-size:13px;line-height:1.45;color:var(--wb-text-secondary,#4d6255)}
+.image-viewer .iv-foot .iv-note{margin-top:4px;color:var(--wb-text,#20352a)}
+.image-viewer .iv-foot .iv-help+.iv-region-help{margin-top:4px}
+/* Controls on the page that open the viewer. */
+.iv-open,.photo-tasks .iv-open{display:inline-flex;align-items:center;gap:6px}
+/* Under a picture the control is a small second line of its caption (the photo page's button rule is larger). */
+.photo-tasks figcaption .pt-view-large{margin:6px 0 0 8px;padding:4px 10px;font-size:.84rem;line-height:1.4;vertical-align:middle}
+/* Four corner marks drawn in CSS (no inline SVG: evidence markup must stay free of SVG). */
+.iv-open-icon{flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) left top/6px 2px no-repeat,linear-gradient(currentColor,currentColor) left top/2px 6px no-repeat,linear-gradient(currentColor,currentColor) left bottom/6px 2px no-repeat,linear-gradient(currentColor,currentColor) left bottom/2px 6px no-repeat,linear-gradient(currentColor,currentColor) right top/6px 2px no-repeat,linear-gradient(currentColor,currentColor) right top/2px 6px no-repeat,linear-gradient(currentColor,currentColor) right bottom/6px 2px no-repeat,linear-gradient(currentColor,currentColor) right bottom/2px 6px no-repeat}
+img[data-image-viewer]{cursor:zoom-in}

@@ -47,7 +47,7 @@ class NativeLLMLanguageTests(fixture.InlineLLMConnectionTests):
         self.assertEqual(back.text(), 'Back')
         self.assertEqual(back.accessibleName(), 'Cancel this form and go back')
         self.assertEqual([tabs.tabText(i) for i in range(tabs.count())],
-                         ['External API', 'Local LLM', 'App status (MCP)'])
+                         ['External API', 'Local LLM', 'App status (MCP)', 'How to connect'])
         self.assertEqual(panel.next_title.text(), '1. Connect a device')
         self.assertIn('this PC or another device', panel.next_action.text())
         self.assertEqual(panel.connection.text(), 'Open Device connection')
@@ -154,6 +154,9 @@ class NativeLLMLanguageTests(fixture.InlineLLMConnectionTests):
         key = dialog.findChild(QLineEdit, 'chat-key')
         self.assertEqual(key.echoMode(), QLineEdit.EchoMode.Password)
         accept = dialog.findChild(QDialogButtonBox).button(QDialogButtonBox.StandardButton.Ok)
+        # A new connection starts from the provider's default model; an emptied field is still refused.
+        self.assertEqual(dialog.findChild(QLineEdit, 'chat-model').text(), 'gpt-6-luna')
+        dialog.findChild(QLineEdit, 'chat-model').clear()
         accept.click()
         self.assertIn('Check the provider and model ID.', [label.text() for label in dialog.findChildren(QLabel)])
         dialog.findChild(QLineEdit, 'chat-model').setText('fixture-model')

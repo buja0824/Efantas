@@ -168,8 +168,9 @@ def main():
         calls=[]
         window.interactive_exit=True
         window.lifecycle.requestExit=lambda:calls.append('request-exit')
+        window.lifecycle.requestClose=lambda:calls.append('request-close')
         QTest.mouseClick(window.window_chrome.buttons['close'],Qt.MouseButton.LeftButton)
-        check('app-owned close uses the existing exit decision instead of bypassing it',calls==['request-exit'] and not window.closed and window.isVisible())
+        check('app-owned close asks through the close decision instead of bypassing it',calls==['request-close'] and not window.closed and window.isVisible() and window.user_close is False)
         check('source changes and window controls send no POST requests',not any(r['method']=='POST' for r in fixture.requests))
         check('renderer has no JavaScript errors',not window.page.console_errors,window.page.console_errors)
     except Exception as error:

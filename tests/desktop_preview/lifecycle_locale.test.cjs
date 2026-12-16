@@ -19,7 +19,7 @@ test('locale changes repaint cached toolbar status, buttons and aria without bri
   const h=harness();h.receivers.legacy(JSON.stringify({status:'running',can_stop:true,can_cancel:true,can_cancel_deploy:true}));
   assert.equal(h.elements['.lifecycle-status'].textContent,koFixtures.locale_changes_repaint_cached_toolbar_status_buttons.expected);h.locale.setLanguage('en');
   assert.equal(h.elements['.lifecycle-status'].textContent,'Search running');
-  assert.equal(h.elements['[data-lifecycle=stop]'].textContent,'■ Stop search');
+  assert.equal(h.elements['[data-lifecycle=stop]'].textContent,'Stop search');
   assert.equal(h.elements['[data-lifecycle=cancel]'].textContent,'Cancel next step');
   assert.equal(h.elements['[data-lifecycle=deploy]'].textContent,'Cancel deployment…');
   assert.equal(h.elements['[data-lifecycle=exit]'].textContent,'Exit app…');
@@ -37,7 +37,7 @@ test('context routes and all media states use English copy with unchanged guards
     for(const state of ['queued','preparing','running','cancelling','succeeded','failed','cancelled','interrupted']){
       const packet={...active,input:{kind},run:{...active.run,state}};
       const view=h.api.viewState({},packet,'#photo-tasks');assert.ok(view.status.includes(media));assert.doesNotMatch(view.status,new RegExp(koFixtures.context_routes_and_all_media_states_use.pattern));
-      assert.equal(view.stopLabel,'■ Stop '+media+' analysis');assert.equal(view.canStop,['queued','preparing','running'].includes(state));
+      assert.equal(view.stopLabel,'Stop '+media+' analysis');assert.equal(view.canStop,['queued','preparing','running'].includes(state));
     }
     for(const phase of ['connecting','input','request','clarification','confirm','planning','plan','running','result','unknown']){
       const view=h.api.viewState({}, {connection:'ready',supported:true,input:{kind},phase}, '#photo-tasks');assert.doesNotMatch(view.status,new RegExp(koFixtures.context_routes_and_all_media_states_use.pattern));assert.equal(view.canStop,false);assert.equal(view.hideStop,true);

@@ -9,15 +9,18 @@
     const now = options.now || (() => Date.now());
     let node, messageNode, actionNode, closeNode, timer, highlightTimer, highlight;
     let visible = false, message = '', key = '', callback = null, origin = null, source = 'plain', observer = null, queued = false;
+    // error, warning (the default, as before) or info: its own colour, icon and title, never colour alone.
+    let severity = 'warning';
+    const TITLES = {warning:['notice.title', "Check this before continuing"], error:['notice.title_error', "Error · needs attention"], info:['notice.title_info', "Note"]};
     let remaining = 0, deadline = 0, generation = 0, hover = false, focused = false, destroyed = false;
     const text = (name, fallback) => root.EfantasLocale?.t(name, {}, fallback) || fallback;
     function snapshot() {
-      return {visible, message, key, paused:hover || focused,
+      return {visible, message, key, severity, paused:hover || focused,
         remaining:visible ? Math.max(0, hover || focused ? remaining : deadline-now()) : 0};
     }
     function labels() {
       if (!node) return;
-      node.querySelector('[data-notice-title]').textContent = text('notice.title', "Check this before continuing");
+      node.querySelector('[data-notice-title]').textContent = text(...TITLES[severity]);
       closeNode.setAttribute('aria-label', text('notice.dismiss', "Dismiss notification"));
       if (actionNode.dataset.defaultLabel === 'true') actionNode.textContent = text('notice.action', "Show what to fix");
     }
@@ -73,11 +76,13 @@
       callback = typeof entry.onAction === 'function' ? entry.onAction : null;
       origin = entry.origin || doc?.activeElement || null;
       source = entry.source === 'blocked' || entry.source === 'invalid' ? entry.source : 'plain';
+      severity = Object.hasOwn(TITLES, entry.severity) ? entry.severity : 'warning';
       watch();
       remaining = Number.isFinite(entry.duration) ? Math.min(60000, Math.max(500,entry.duration))
         : Math.min(12000,Math.max(7000,message.length*65));
       if (node) {
         messageNode.textContent = message;
+        node.dataset.severity = severity;
         actionNode.hidden = !callback;
         actionNode.dataset.defaultLabel = entry.actionLabel ? 'false' : 'true';
         actionNode.textContent = entry.actionLabel || text('notice.action', "Show what to fix");

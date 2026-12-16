@@ -89,3 +89,55 @@ test('interpretation waiting requires a connected supported server before exposi
     dispatch('wait',view,{}, {stopWaitingForInterpretation(){throw Error('stale wait control');}});
   }
 });
+
+test('a running analysis is named and stoppable on every page, and a second running kind gets its own stop',()=>{
+  const {otherStops,runningNow}=require('../../deploy/ops_web/static/desktop/lifecycle.js');
+  const idleSearch={status:'stopped',can_stop:false};
+  for(const route of ['#roadmap','#features','#settings','#home']){
+    const view=viewState(idleSearch,{...photo,supported:true},route);
+    assert.equal(view.isPhoto,true,route);assert.equal(view.canStop,true,route);assert.equal(view.hideStop,false,route);assert.doesNotMatch(view.stopLabel,/■/);
+    assert.equal(otherStops(view,idleSearch,photo).run,null,route);
+  }
+  // A device-search page keeps its own search view; the run gets its own stop that calls the guarded run cancel only.
+  const searchPage={...viewState(idleSearch,photo,'#search'),canStopWaiting:false};searchPage.others=otherStops(searchPage,idleSearch,photo);
+  assert.equal(searchPage.isPhoto,false);assert.equal(searchPage.others.run.canStop,true);assert.doesNotMatch(searchPage.others.run.label,/■/);assert.ok(searchPage.others.run.title.length>0);
+  const calls=[],bridge={requestStop:()=>calls.push('search')},common={cancelRun:()=>calls.push('run')};
+  dispatch('stop-run',searchPage,bridge,common);dispatch('stop-search',searchPage,bridge,common);assert.deepEqual(calls,['run']);
+  for(const patch of [{busy:true},{can_write:false},{selected_run_id:'other'},{pending_command:{kind:'cancel'}},{run:{run_id:'photo-run',state:'cancelling'}}]){
+    const value={...photo,...patch},view=viewState(idleSearch,value,'#monitor');view.others=otherStops(view,idleSearch,value);
+    assert.ok(view.others.run,'a run still in progress stays named');assert.equal(view.others.run.canStop,false);
+    dispatch('stop-run',view,bridge,{cancelRun(){throw Error('unguarded run cancel');}});
+  }
+  const finished={...photo,run:{run_id:'photo-run',state:'succeeded'}},doneView=viewState(idleSearch,finished,'#search');assert.equal(otherStops(doneView,idleSearch,finished).run,null);
+  // An analysis page with a device search running offers the search stop, which keeps its native confirmation.
+  const running={status:'running',can_stop:true},photoView=viewState(running,photo,'#photo-tasks');photoView.others=otherStops(photoView,running,photo);
+  assert.equal(photoView.isPhoto,true);assert.equal(photoView.others.search.canStop,true);assert.equal(photoView.others.run,null);
+  calls.length=0;dispatch('stop-search',photoView,bridge,common);dispatch('stop',photoView,bridge,common);assert.deepEqual(calls,['search','run']);
+  assert.equal(otherStops(photoView,{status:'stopped',can_stop:false},photo).search,null);
+  // The badge says "running" only while something runs now.
+  assert.equal(runningNow(idleSearch,photo,null),true);assert.equal(runningNow(running,{},null),true);assert.equal(runningNow({status:'deploying'},{},null),true);
+  assert.equal(runningNow({},{connection:'ready',supported:true,busy:true,phase:'interpreting'},null),true);assert.equal(runningNow({},{},{active:true}),true);
+  for(const state of ['succeeded','failed','cancelled','interrupted'])assert.equal(runningNow(idleSearch,{...photo,run:{run_id:'photo-run',state}},{active:false}),false,state);
+});
+
+test('the bar shows the running badge, the extra stops with tooltips, and hides them again when the work ends',()=>{
+  const original={document:global.document,location:global.location,addEventListener:global.addEventListener};
+  const listeners={},callbacks={},elements={};
+  const element=()=>({hidden:false,disabled:false,textContent:'',title:'',listeners:{},setAttribute(){},addEventListener(name,callback){this.listeners[name]=callback;},prepend(){}});
+  const bar=element();bar.querySelector=selector=>elements[selector]??=element();let created=0;
+  global.document={createElement:()=>created++===0?bar:element(),querySelector:()=>({after(){}}),addEventListener(){}};
+  global.location={hash:'#search'};global.addEventListener=(event,callback)=>listeners[event]=callback;
+  const calls=[],platform={lifecycleApi:{stateChanged:{connect:cb=>callbacks.legacy=cb},refresh(){},requestStop:()=>calls.push('search'),requestExit:()=>calls.push('exit')},photoTasks:{stateChanged:{connect:cb=>callbacks.photo=cb},getState(){},cancelRun:()=>calls.push('run')}};
+  try{
+    install(platform);callbacks.legacy(JSON.stringify({status:'stopped'}));
+    assert.equal(elements['.lifecycle-running'].hidden,true);assert.equal(elements['[data-lifecycle=stop-run]'].hidden,true);
+    for(const kind of ['run','search']){const node=elements['[data-lifecycle=stop-'+kind+']'];assert.equal(node.hidden,true);assert.ok(node.textContent.trim().length>0,kind+' stop keeps a name while hidden');assert.equal(node.disabled,true);}
+    callbacks.photo(JSON.stringify(photo));
+    assert.equal(elements['.lifecycle-running'].hidden,false);assert.ok(elements['.lifecycle-running'].textContent.length>0);
+    const runStop=elements['[data-lifecycle=stop-run]'];assert.equal(runStop.hidden,false);assert.equal(runStop.disabled,false);assert.ok(runStop.title.length>0);assert.ok(runStop.textContent.length>0);
+    assert.ok(elements['[data-lifecycle=exit]'].title.length>0);
+    bar.listeners.click({target:{closest:()=>({dataset:{lifecycle:'stop-run'}})}});assert.deepEqual(calls,['run']);
+    callbacks.photo(JSON.stringify({...photo,run:{...photo.run,state:'succeeded'}}));
+    assert.equal(elements['[data-lifecycle=stop-run]'].hidden,true);assert.equal(elements['.lifecycle-running'].hidden,true);
+  }finally{for(const [key,value]of Object.entries(original)){if(value===undefined)delete global[key];else global[key]=value;}}
+});

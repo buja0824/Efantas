@@ -98,7 +98,11 @@ body[data-panel-layout] #workflow-progress { display:block; padding:14px 20px; }
 #workspace-dialog .workspace-modes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 #workspace-dialog .workspace-modes label { display:flex; align-items:flex-start; gap:10px; padding:18px; text-align:left; border-radius:10px; min-width:0; }
 #workspace-dialog .workspace-modes input { width:16px; height:16px; min-height:16px; flex:0 0 16px; padding:0; margin:3px 0 0; }
-#workspace-dialog .workspace-modes strong { display:block; font-size:16px; }
+#workspace-dialog .workspace-modes strong { display:inline-block; font-size:16px; vertical-align:middle; }
+/* Beta marks layouts that are still being refined. The word carries the meaning; the colours only frame it. */
+.workspace-mode-beta { display:inline-block; margin-left:8px; padding:0 8px; border:1px solid var(--wb-info-border,#a9c7d3); border-radius:999px; background:var(--wb-info-bg,#e8f3f8); color:var(--wb-info,#245f77); font-size:11px; font-weight:700; line-height:1.6; vertical-align:middle; white-space:nowrap; }
+#workspace-open .workspace-mode-beta { margin-left:6px; font-size:10px; padding:0 6px; }
+#workspace-dialog .workspace-beta-note { display:block; margin-top:4px; }
 #workspace-dialog .workspace-modes small { display:block; font-size:12px; margin-top:8px; line-height:1.6; word-break:keep-all; }
 #workspace-dialog .workspace-modes label:has(input:checked) { background:#e5f2e9; border-color:#137c66; }
 #workspace-switch-overlay { position:fixed; inset:0; z-index:200; display:grid; place-items:center; background:#edf4efcc; }

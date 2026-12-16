@@ -1,0 +1,49 @@
+/* Process blocks (process-steps.js): order and level at the head's left, the done mark at its right end.
+   Every icon pairs its colour with a shape (circle with !, triangle with !, dashed circle with −, filled check),
+   so colour is never the only signal; the explanation bubble names each one.
+   The colour aliases live on body: the theme tokens (--wb-*) are set there (workbench-shell.css), and an alias declared
+   on :root would resolve once to its light fallback and keep it in the dark theme. */
+body{
+  --ps-required:#c9372c;--ps-required-ink:#ffffff;
+  --ps-recommended:#f2bd16;--ps-recommended-edge:#8a6500;--ps-recommended-ink:#3b2b00;
+  --ps-done:var(--wb-success,#21613e);--ps-done-ink:#ffffff;
+  --ps-quiet:var(--wb-muted,#586e5f);
+  --ps-current:var(--wb-brand,#146c56);
+}
+body[data-workbench-theme=dark]{
+  --ps-required:#ff8f80;--ps-required-ink:#2a1410;
+  --ps-recommended:#f6cc4a;--ps-recommended-edge:#f6cc4a;--ps-recommended-ink:#2e2200;
+  --ps-done-ink:#14261b;
+}
+.ps-block{position:relative;margin:0 0 10px;padding:9px 12px 11px;border:1px solid var(--wb-border,#c4d3c8);border-left:3px solid var(--ps-quiet);border-radius:7px;background:var(--wb-surface,#ffffff)}
+.ps-block[data-ps-level=required]{border-left-color:var(--ps-required)}
+.ps-block[data-ps-level=recommended]{border-left-color:var(--ps-recommended-edge)}
+.ps-block[data-ps-state=done]{border-left-color:var(--ps-done)}
+.ps-block[data-ps-current=true]{border-color:var(--ps-current);box-shadow:inset 0 0 0 1px var(--ps-current)}
+.ps-head{display:flex;align-items:center;gap:6px;min-height:22px;margin:0 0 6px}
+.ps-head .ps-title{flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ps-head .ps-title>:is(h2,h3,h4,h5,strong,p){margin:0}
+.ps-order{flex:none;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;border:1px solid var(--wb-border,#c4d3c8);background:var(--wb-surface-alt,#eef4f0);color:var(--wb-text,#20352a);font-size:12px;font-weight:700;line-height:1;cursor:help}
+.ps-block[data-ps-current=true] .ps-order{background:var(--ps-current);border-color:var(--ps-current);color:var(--wb-surface,#ffffff)}
+.ps-icon{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;cursor:help}
+.ps-icon svg{display:block;width:18px;height:18px;overflow:visible}
+.ps-icon .ps-glyph{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ps-icon[data-ps-icon=required] .ps-shape{fill:var(--ps-required)}
+.ps-icon[data-ps-icon=required] .ps-glyph{stroke:var(--ps-required-ink)}
+.ps-icon[data-ps-icon=required] .ps-glyph-dot{fill:var(--ps-required-ink)}
+.ps-icon[data-ps-icon=recommended] .ps-shape{fill:var(--ps-recommended);stroke:var(--ps-recommended-edge);stroke-width:1.2;stroke-linejoin:round}
+.ps-icon[data-ps-icon=recommended] .ps-glyph{stroke:var(--ps-recommended-ink)}
+.ps-icon[data-ps-icon=recommended] .ps-glyph-dot{fill:var(--ps-recommended-ink)}
+.ps-icon[data-ps-icon=optional] .ps-shape{fill:none;stroke:var(--ps-quiet);stroke-width:1.6;stroke-dasharray:2.6 2.1}
+.ps-icon[data-ps-icon=optional] .ps-glyph{stroke:var(--ps-quiet);stroke-width:1.9}
+.ps-head>.ps-icon[data-ps-icon=done],.ps-head>.ps-icon[data-ps-icon=todo]{margin-left:auto}
+.ps-icon[data-ps-icon=done] .ps-shape{fill:var(--ps-done)}
+.ps-icon[data-ps-icon=done] .ps-glyph{stroke:var(--ps-done-ink)}
+.ps-icon[data-ps-icon=todo] .ps-shape{fill:none;stroke:var(--ps-quiet);stroke-width:1.7}
+.ps-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ps-tip{position:fixed;z-index:2147483000;left:0;top:0;max-width:300px;padding:6px 9px;border-radius:6px;background:var(--wb-text,#20352a);color:var(--wb-surface,#ffffff);font-size:12px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.ps-tip[hidden]{display:none}
+@media (forced-colors:active){
+  .ps-icon .ps-shape{forced-color-adjust:none}
+  .ps-block{border-left-color:CanvasText}
+}

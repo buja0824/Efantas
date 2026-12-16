@@ -3,6 +3,7 @@
   'use strict';
   const sourceCopy=(key,fallback)=>globalThis.EfantasLocale?.t(key,{},fallback)??fallback;
   const steps={connect:[sourceCopy("shell.heading.server","Server connection"),'connections',sourceCopy("assistant_path.step.connect.help","Choose this PC or a server on another device.")],
+    permission:[sourceCopy("assistant_path.step.permission.title","Get analysis permission"),'connections',sourceCopy("assistant_path.step.permission.help","This connection can only show results. Reconnect this device on the Device connection page to get permission to request analyses.")],
     llm:[sourceCopy("native.llm_connection.title","LLM connection"),'settings',sourceCopy("assistant_path.step.llm.help","Choose an external API or the server’s local LLM in Connection settings.")],
     input:[sourceCopy("assistant_path.step.input.title","Choose analysis input"),'photo-tasks',sourceCopy("assistant_path.step.input.help","Choose a photo or video file, or prepare camera or screen capture.")],
     request:[sourceCopy("assistant_path.step.request.title","Enter a target"),'photo-tasks',sourceCopy("assistant_path.step.request.help","Describe your task in a sentence. The connected server’s LLM helps interpret it.")],
@@ -25,6 +26,9 @@
     const s=snapshot?.state||{},d=snapshot?.draft||{};
     if(!chatConfigured&&!skipLlm)return 'llm';
     if(s.connection!=='ready')return 'connect';
+    // A connection opened without analysis permission can only show results, so getting the permission comes first.
+    // write_allowed is the permission itself; can_write is also false while features are checked or a check blocks.
+    if(s.write_allowed===false)return 'permission';
     if(s.pending_command||s.pending_session_command||s.busy||active.has(s.run?.state))return 'waiting';
     if(!s.input)return 'input';
     if(!s.task||d.changed)return d.requestText?.trim()?'interpret':'request';
@@ -43,7 +47,7 @@
     if(!on)return '';
     const stage=next(snapshot,configured()),row=steps[stage]||[tr('assistant_path.waiting_title',"Waiting for the outcome"),'',''];
     const waiting=stage==='waiting',title=steps[stage]?tr('assistant_path.step.'+stage+'.title',row[0]):row[0],help=steps[stage]?tr('assistant_path.step.'+stage+'.help',row[2]):row[2],notice=noteKey?tr(noteKey,note):note;
-    return '<section id="assistant-guide" class="assistant-guide" data-key="assistant-guide" aria-label="'+esc(tr('assistant_path.aria',"Analysis with LLM guidance"))+'"><div><span class="eyebrow">'+esc(tr('assistant_path.eyebrow',"Continue with LLM guidance"))+'</span><h2>'+esc(title)+'</h2><p>'+esc(waiting?tr('assistant_path.waiting_help',"Wait for processing to finish. Check progress in Activity."):help)+'</p></div><div class="assistant-guide-actions">'+(!waiting?'<button type="button" class="button primary" data-guide-step="'+esc(stage)+'">'+(stage==='llm'?tr('assistant_path.connect',"Connect an LLM"):tr('assistant_path.next',"Next step"))+'</button>':'<a class="button secondary-button" href="#activity">'+esc(tr('assistant_path.activity',"View current activity"))+'</a>')+'<button type="button" class="button secondary-button" data-guide-ask>'+esc(tr('assistant_path.ask',"Ask the LLM about this step"))+'</button>'+(stage==='llm'?'<button type="button" class="button secondary-button" data-guide-skip>'+esc(tr('assistant_path.later',"Connect later"))+'</button>':'')+'<button type="button" class="button secondary-button" data-guide-toggle>'+esc(tr('assistant_path.close',"Close guidance"))+'</button></div>'+(!configured()?'<p class="assistant-guide-note">'+esc(tr('assistant_path.basic_note',"This is the app’s basic guidance. Connect an external API to chat with an LLM. The server’s local LLM can interpret analysis requests."))+'</p>':'')+(notice?'<p class="assistant-guide-note" role="status">'+esc(notice)+'</p>':'')+'</section>';
+    return '<section id="assistant-guide" class="assistant-guide" data-key="assistant-guide" aria-label="'+esc(tr('assistant_path.aria',"Step guide for a new analysis"))+'"><div><span class="eyebrow">'+esc(tr('assistant_path.eyebrow',"Step guide"))+'</span><h2>'+esc(title)+'</h2><p>'+esc(waiting?tr('assistant_path.waiting_help',"Wait for processing to finish. Check progress in Activity."):help)+'</p></div><div class="assistant-guide-actions">'+(!waiting?'<button type="button" class="button primary" data-guide-step="'+esc(stage)+'">'+(stage==='llm'?tr('assistant_path.connect',"Connect an LLM"):tr('assistant_path.next',"Next step"))+'</button>':'<a class="button secondary-button" href="#activity">'+esc(tr('assistant_path.activity',"View current activity"))+'</a>')+'<button type="button" class="button secondary-button" data-guide-ask>'+esc(tr('assistant_path.ask',"Ask the LLM about this step"))+'</button>'+(stage==='llm'?'<button type="button" class="button secondary-button" data-guide-skip>'+esc(tr('assistant_path.later',"Connect later"))+'</button>':'')+'<button type="button" class="button secondary-button" data-guide-toggle>'+esc(tr('assistant_path.close',"Close guidance"))+'</button></div>'+(!configured()?'<p class="assistant-guide-note">'+esc(tr('assistant_path.basic_note',"This is the app’s basic guidance. Connect an external API to chat with an LLM. The server’s local LLM can interpret analysis requests."))+'</p>':'')+(notice?'<p class="assistant-guide-note" role="status">'+esc(notice)+'</p>':'')+'</section>';
   }
   function reveal(step){
     if(!Object.hasOwn(steps,step))return 'unavailable';
@@ -51,6 +55,8 @@
     if(!app?.photoTasks)return 'unavailable';
     if(root.document.querySelector('dialog[open]'))return 'blocked';
     if(step==='llm'){root.EfantasPlatform.assistantApi?.openSettings?.();return 'guided';}
+    // Device connection opens with its permission step in view (reconnect this device, or choose permissions).
+    if(step==='permission'&&typeof root.EfantasConnections?.focusPermission==='function'){root.EfantasConnections.focusPermission();return 'guided';}
     root.location.hash=steps[step][1];
     const section={input:'input',request:'request',interpret:'request','review-task':'interpretation',plan:'plan','review-plan':'plan',run:'run'}[step];
     if(section)app.photoTasks.revealSection?.(section);
@@ -89,6 +95,7 @@
     if(event.target.closest('[data-guide-skip]')){skipLlm=true;notify();return;}
     if(event.target.closest('[data-guide-ask]'))ask();
   });
-  root.EfantasAssistantGuide={render,next,binding,applyProposal,enabled:()=>on,enable};
+  const title=step=>Object.hasOwn(steps,step)?tr('assistant_path.step.'+step+'.title',steps[step][0]):'';
+  root.EfantasAssistantGuide={render,next,binding,applyProposal,enabled:()=>on,enable,title,reveal};
   root.EfantasPlatform?.ready?.then(()=>{if(mounted)return;mounted=true;on=root.EfantasPlatform.preferences.get('assistant-guide-enabled',false)===true;notify();});
 })(globalThis);

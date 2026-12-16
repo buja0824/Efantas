@@ -1,10 +1,18 @@
-.ac-panel { margin:14px 0 20px; padding:20px; border:1px solid var(--line,#dce3dd); border-radius:12px; background:var(--surface,#fff); }
+.ac-panel { margin:14px 0 20px; padding:20px; border:1px solid var(--line,#dce3dd); border-radius:12px; background:var(--surface,#fff); container-type:inline-size; }
 .ac-heading { display:flex; flex-wrap:wrap; gap:12px; align-items:start; justify-content:space-between; margin-bottom:18px; }
 .ac-heading h3 { font-size:18px; margin:0 0 8px; }
 .ac-heading p,.ac-preview-note,.ac-sources p { margin:6px 0; line-height:1.7; color:#607067; }
-.ac-layout { display:grid; grid-template-columns:minmax(180px,.6fr) minmax(0,1.4fr); gap:20px; align-items:start; }
-.ac-sources h4 { margin:4px 0 10px; font-size:14px; }
-.ac-sources h4:not(:first-child) { margin-top:22px; }
+.ac-layout { display:grid; grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr); gap:14px; align-items:start; margin-bottom:10px; }
+/* The panel's own width decides the columns: with the side panes open, block 1 beside the preview would be too narrow
+   for its camera list (under about 280px), so the blocks stack. */
+@container (max-width:820px) { .ac-layout { grid-template-columns:1fr; } }
+/* Process blocks (process-steps.js): block 1 on the left, blocks 2 and 3 on the right, blocks 4 to 6 below. */
+.ac-layout>.ps-block,.ac-preview-area>.ps-block:last-child { margin-bottom:0; }
+.ac-step .ps-body>:first-child { margin-top:0; }
+.ac-step .ps-body>:last-child { margin-bottom:0; }
+#main .ac-sub { margin:2px 0 8px; font-size:14px; font-weight:650; line-height:1.6; }
+#main .ac-sub:not(:first-child) { margin-top:16px; }
+#main .ac-region-wait { margin:0; font-size:13px; line-height:1.75; color:var(--wb-muted,#607067); }
 .ac-choices { display:flex; flex-direction:column; gap:8px; }
 .ac-camera-row { display:flex; align-items:flex-start; gap:8px; margin:10px 0; }.ac-camera-row>.ac-camera-list { flex:1 1 auto; min-width:0; margin:0; }
 .ac-icon-button { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:46px; min-height:46px; padding:0; }
@@ -24,16 +32,16 @@
 .ac-loupe { position:absolute; z-index:2; box-sizing:border-box; border:2px solid #fff; border-radius:8px; background-color:#14202a; background-repeat:no-repeat; image-rendering:pixelated; box-shadow:0 2px 12px #0009; pointer-events:none; }
 .ac-loupe::before,.ac-loupe::after { content:''; position:absolute; background:#2ee1c0; }
 .ac-loupe::before { left:calc(50% - .5px); top:0; bottom:0; width:1px; }.ac-loupe::after { top:calc(50% - .5px); left:0; right:0; height:1px; }
-.ac-preview-note { font-size:12px; }.ac-crop-tools { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.ac-preview-note { font-size:12px; }.ac-crop-tools { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }.ac-preview-tools { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
 .ac-zoom { display:inline-flex; align-items:center; gap:6px; }.ac-zoom .ac-icon-button { width:40px; min-height:40px; }
 .ac-zoom-level { min-width:5.5em; text-align:center; font-size:13px; color:var(--wb-muted,#48665a); white-space:nowrap; }
 .ac-crop-hint { margin:0 0 12px; font-size:12px; line-height:1.6; color:var(--wb-muted,#607067); }
 .ac-region-fields p { color:#607067; font-size:12px; line-height:1.6; }
-.ac-options { margin:12px 0; }.ac-options summary { padding:10px 0; cursor:pointer; font-size:13px; line-height:1.7; color:#48665a; }
+.ac-options { margin:12px 0; }.ac-options summary { padding:10px 0; cursor:pointer; font-size:13px; line-height:1.7; color:#48665a; }.ac-step .ac-options summary { padding:4px 0; }
 .ac-fields { display:flex; flex-wrap:wrap; gap:16px; margin:16px 0; }
 .ac-fields label { display:flex; flex-direction:column; gap:8px; font-size:13px; min-width:110px; flex:1; }
 .ac-fields input { width:100%; min-width:0; padding:10px 12px; font:inherit; border:1px solid var(--line,#dce3dd); border-radius:7px; background:#fff; }
-.ac-consent { display:flex; align-items:start; gap:10px; margin:18px 0; line-height:1.8; font-size:13px; }
+.ac-consent { display:flex; align-items:start; gap:10px; margin:18px 0; line-height:1.8; font-size:13px; }.ac-step .ac-consent { margin:0 0 6px; }
 .ac-consent input[type=checkbox] { flex:0 0 17px; width:17px; height:17px; margin-top:4px; padding:0; accent-color:#008e79; }
 .ac-start-row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }.ac-start-row span { color:#607067; font-size:12px; line-height:1.7; }
 .ac-status { padding:12px 0 4px; line-height:1.8; margin:8px 0; font-size:13px; }
@@ -47,4 +55,6 @@
 .ac-global a { color:#176e52; text-decoration:underline; white-space:nowrap; }
 .ac-global .button { padding:5px 10px; min-height:28px; font-size:12px; }
 .ac-global-dot { width:8px; height:8px; background:#11a678; border-radius:50%; flex-shrink:0; }
+.ac-global .ac-global-stop { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:5px 12px; font-weight:600; color:#aa3030; border-color:#d99f9f; }
+.ac-global .ac-global-stop::before { content:''; width:9px; height:9px; border-radius:2px; background:currentColor; flex:none; }
 @media(max-width:900px) { .ac-layout { grid-template-columns:1fr; }.ac-choices { flex-direction:row; flex-wrap:wrap; }.ac-source-choice { flex:1 1 140px; }.ac-global { padding:8px 14px; } }

@@ -4,6 +4,9 @@ const koFixtures = require('./fixtures/ko/menus.test.json');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {mount,normalizeMenus,visibleCount,popupPosition,nativeContext,contextType}=require('../../deploy/ops_web/static/desktop/workbench-menus.js');
+const fs=require('node:fs'),path=require('node:path');
+require('../../deploy/ops_web/static/desktop/locales/catalog.js');
+const locale=require('../../deploy/ops_web/static/desktop/locale.js');
 
 class Events{
   constructor(){this.listeners=new Map();}
@@ -187,4 +190,25 @@ test('analysis blocks inside the actual main view have a typed context without i
   const input=c.doc.createElement('input');block.append(input);const before=c.contextCalls.length;
   const event={type:'contextmenu',target:input,clientX:200,clientY:100};c.doc.dispatchEvent(event);
   assert.notEqual(event.defaultPrevented,true);assert.equal(c.contextCalls.length,before);assert.equal(c.popup(),undefined);c.api.dispose();
+});
+
+test('Help > Step guide shows the step guide name in both languages',()=>{
+  // The shell builds this item with menuItem('guide','guide',...), so its label key menu.guide wins over the fallback text.
+  const shell=fs.readFileSync(path.join(__dirname,'../../deploy/ops_web/static/desktop/workbench-shell.js'),'utf8');
+  assert.ok(/const menuItem=\(command,key,label,extra=\{\}\)=>\(\{command,labelKey:'menu\.'\+key,/.test(shell),'menu items no longer take their label key from menu.<key>');
+  assert.ok(/group\('help',[^\n]*menuItem\('guide','guide',sourceCopy\("shell\.llm_guide","Step guide"\)\)/.test(shell),'Help no longer builds the step guide item as menuItem(\'guide\',\'guide\',...)');
+  const before=locale.language();
+  try{
+    for(const [language,expected] of [['ko',koFixtures.help_step_guide.label],['en','Step guide']]){
+      locale.setLanguage(language);
+      const item={command:'guide',labelKey:'menu.guide',label:locale.t('shell.llm_guide',{},'Step guide')};
+      const c=fixture({menus:[{id:'help',label:'Help',labelKey:'menu.help',items:[item]}],translate:(key,fallback)=>locale.t(key,{},fallback)??fallback});
+      c.header('help').click();
+      const label=c.rows()[0].querySelector('.ide-menu-label').textContent;
+      assert.equal(label,expected,language);
+      assert.equal(label,locale.t('shell.llm_guide'),language);
+      assert.equal(label,locale.t('assistant_path.eyebrow'),language);
+      c.api.dispose();
+    }
+  }finally{locale.setLanguage(before);}
 });

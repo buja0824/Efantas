@@ -2,6 +2,8 @@
 
 Callers use these helpers explicitly. No Qt class or application event filter is
 patched, and standalone tools without a workspace retain their usual dialogs.
+A short question about the whole app (closing it) is the exception: present_window
+shows it as a small window of its own over the workspace.
 """
 from __future__ import annotations
 
@@ -9,7 +11,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-from PySide6.QtCore import QEvent, QEventLoop, QObject, Qt, QTimer
+from PySide6.QtCore import QEvent, QEventLoop, QObject, QSize, Qt, QTimer
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QDialogButtonBox, QFileDialog, QFrame,
                                QHBoxLayout, QInputDialog, QLabel, QMessageBox,
@@ -50,11 +52,47 @@ class _PinnedLabels(QObject):
         return False
 
 
-def host_for(parent):
-    """Resolve the explicitly attached workspace host through QObject parents."""
+_OWN_WINDOW = 'efantasOwnWindow'   # set on a dialog shown by present_window
+
+
+def _own_window(widget):
+    try:
+        return bool(widget.property(_OWN_WINDOW))
+    except (AttributeError, RuntimeError):
+        return False
+
+
+def own_window_open(window):
+    """Whether a small window of its own (present_window: closing or exiting the app) is shown over window."""
+    if not isinstance(window, QWidget):
+        return False
+    try:
+        return any(_own_window(child) and child.isVisible() for child in window.findChildren(QDialog))
+    except RuntimeError:
+        return False
+
+
+def in_own_window(parent):
+    """Whether parent is, or is inside, a small window of its own (present_window)."""
     seen = set()
     while parent is not None and id(parent) not in seen:
         seen.add(id(parent))
+        if _own_window(parent):
+            return True
+        parent = parent.parent()
+    return False
+
+
+def host_for(parent):
+    """Resolve the explicitly attached workspace host through QObject parents.
+
+    A small window of its own (present_window) has none: what it asks next opens over it, not in the workspace it
+    keeps blocked."""
+    seen = set()
+    while parent is not None and id(parent) not in seen:
+        seen.add(id(parent))
+        if _own_window(parent):
+            return None
         host = getattr(parent, '_efantas_inline_dialog_host', None)
         if host is not None and not host.closing:
             return host
@@ -260,6 +298,68 @@ def present_dialog(dialog, parent=None):
     return dialog
 
 
+class _FittedWindow(QObject):
+    """Keep a small question window at one width and as tall as its wrapped text needs.
+
+    A window does not follow its labels' height-for-width by itself: a status line shown later or a longer message
+    would be cut off. Refit on each layout request (text set, a row shown or hidden)."""
+    def __init__(self, dialog, width):
+        super().__init__(dialog)
+        self.dialog, self.width = dialog, width
+        dialog.installEventFilter(self)
+        self.fit()
+
+    def fit(self):
+        layout = self.dialog.layout()
+        if layout is None:
+            height = self.dialog.sizeHint().height()
+        else:
+            height = max(layout.totalHeightForWidth(self.width) if layout.hasHeightForWidth() else layout.totalSizeHint().height(),
+                         layout.totalMinimumSize().height())
+        size = QSize(self.width, height)
+        if self.dialog.minimumSize() != size or self.dialog.maximumSize() != size:
+            self.dialog.setFixedSize(size)
+
+    def eventFilter(self, watched, event):
+        if watched is self.dialog and event.type() == QEvent.Type.LayoutRequest:
+            self.fit()
+        return False
+
+
+def present_window(dialog, parent=None, *, focus=None, width=(420, 520)):
+    """Ask a short question about the whole app (closing or exiting it) in a small window of its own over the app window.
+
+    The workspace stays in view behind it instead of giving way to a pane. The window is modal to the app window
+    only, themed like a standalone form, as wide as its content asks within width (wider only when a button or a
+    minimum width needs it) and as tall as its text needs, also after its text changes. QDialog centres it over the
+    app window. Esc and the window's own close button reject it, as Go back does. focus, the safe choice (Go back),
+    becomes the default button, so that Enter never presses the first one, and takes the keyboard focus. A question
+    asked from this window opens over it (host_for, the message helpers). Presenting it again raises it."""
+    if _own_window(dialog) and dialog.isVisible():
+        dialog.raise_()
+        dialog.activateWindow()
+        return dialog
+    window = parent if parent is not None else dialog.parentWidget()
+    window = window.window() if isinstance(window, QWidget) else None
+    if window is not None and dialog.parentWidget() is not window:
+        dialog.setParent(window, dialog.windowFlags() | Qt.WindowType.Dialog)
+    dialog.setProperty('efantas_language', dialog_language(dialog))
+    dialog.setProperty(_OWN_WINDOW, True)
+    _theme.apply(dialog, window)
+    if isinstance(focus, QPushButton):
+        focus.setDefault(True)
+    narrowest, widest = width
+    hint = dialog.sizeHint().width()
+    _FittedWindow(dialog, max(min(max(hint, narrowest), widest), dialog.minimumSizeHint().width(), dialog.minimumWidth()))
+    # Not QDialog.open(): on macOS that turns the window into a sheet of the frameless app window.
+    dialog.setWindowModality(Qt.WindowModality.WindowModal)
+    dialog.setResult(QDialog.DialogCode.Rejected)
+    dialog.show()
+    if focus is not None:
+        focus.setFocus(Qt.FocusReason.OtherFocusReason)
+    return dialog
+
+
 def exec_dialog(dialog, parent=None):
     host = host_for(parent if parent is not None else dialog.parent())
     if not host:
@@ -383,27 +483,33 @@ def _message(parent, title, text, icon, buttons, default_button):
     return result
 
 
+def _standalone(parent):
+    """Neither in the workspace nor over a small window of the app's own: Qt's usual message box. Over a small window
+    (present_window) the message keeps the app's theme, language and button names, as in the workspace."""
+    return not host_for(parent) and not in_own_window(parent)
+
+
 def question(parent, title, text, buttons=QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
              default_button=QMessageBox.StandardButton.No):
-    if not host_for(parent):
+    if _standalone(parent):
         return QMessageBox.question(parent, title, text, buttons, default_button)
     return _message(parent, title, text, QMessageBox.Icon.Question, buttons, default_button)
 
 
 def information(parent, title, text, buttons=QMessageBox.StandardButton.Ok, default_button=QMessageBox.StandardButton.Ok):
-    if not host_for(parent):
+    if _standalone(parent):
         return QMessageBox.information(parent, title, text, buttons, default_button)
     return _message(parent, title, text, QMessageBox.Icon.Information, buttons, default_button)
 
 
 def warning(parent, title, text, buttons=QMessageBox.StandardButton.Ok, default_button=QMessageBox.StandardButton.Ok):
-    if not host_for(parent):
+    if _standalone(parent):
         return QMessageBox.warning(parent, title, text, buttons, default_button)
     return _message(parent, title, text, QMessageBox.Icon.Warning, buttons, default_button)
 
 
 def critical(parent, title, text, buttons=QMessageBox.StandardButton.Ok, default_button=QMessageBox.StandardButton.Ok):
-    if not host_for(parent):
+    if _standalone(parent):
         return QMessageBox.critical(parent, title, text, buttons, default_button)
     return _message(parent, title, text, QMessageBox.Icon.Critical, buttons, default_button)
 

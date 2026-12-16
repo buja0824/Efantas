@@ -107,6 +107,8 @@
       +values.map(([label,value])=>'<dt>'+label+'</dt><dd>'+esc(value==null||value===''?sourceCopy("setup.model.no_info","No information"):value)+'</dd>').join('')
       +("</dl><p class=\"field-help\">"+esc(sourceCopy("p2.shell.workspace.0f950c3dd4.text01","Source information for finding the report. User feedback and model scores do not replace reviewed labels or measured accuracy."))+"</p>"+"</section>");
   }
+  // Layouts that are still being refined carry a Beta mark in the chooser and on the top-bar button.
+  const betaModes=['developer','researcher'];
   function bind(store, onChange) {
     const modes=document.querySelector('#workspace-mode'), more=document.querySelector('#workspace-more');
     const nav=document.querySelector('#navigation');
@@ -124,6 +126,7 @@
       modes.querySelectorAll('input[name=workspace-mode]').forEach(input=>{input.checked=input.value===state.mode;});
       document.body.dataset.workspace=state.mode;
       document.querySelector('#workspace-current').textContent=state.label;
+      const beta=document.querySelector('#workspace-beta');if(beta)beta.hidden=!betaModes.includes(state.mode);
       document.querySelector('.workspace-tag small').textContent=state.label;
       document.querySelector('#guide-toggle').setAttribute('aria-pressed',String(state.guide));
       const links=new Map([...nav.querySelectorAll('[data-route]')].map(el=>[el.dataset.route,el]));

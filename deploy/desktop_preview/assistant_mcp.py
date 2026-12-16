@@ -61,7 +61,7 @@ class McpReader(QObject):
         proc.finished.connect(lambda *_: self._failed(proc, _copy('p2.native.assistant.assistant_mcp.mcp_connection_closed', 'MCP connection closed')))
         proc.started.connect(lambda: self._rpc('initialize', {
             'protocolVersion': '2025-03-26', 'capabilities': {},
-            'clientInfo': {'name': 'efantas-desktop', 'version': '0.95.0'}}, self._initialized))
+            'clientInfo': {'name': 'efantas-desktop', 'version': '0.96.0'}}, self._initialized))
         proc.start(python, ['-E', '-B', '-u', script])
         self.changed.emit()
 

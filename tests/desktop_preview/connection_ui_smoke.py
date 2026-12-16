@@ -55,6 +55,11 @@ def main():
         checks.append({'name':name,'ok':bool(value)})
         if not value:raise AssertionError(name)
     def state():return json.loads(window.photo_tasks.getState())
+    def settled(code,seconds=5):
+        # The page value once it holds (or at the deadline), so a failing check keeps its own name.
+        try:wait(lambda:js(code),seconds)
+        except AssertionError:pass
+        return js(code)
     def route(name):
         js('location.hash='+json.dumps('#'+name)+';return true;');QTest.qWait(90)
     try:
@@ -66,7 +71,17 @@ def main():
             check(language+' v1-only server remains connected on the device page',js('const p=document.querySelector(".setup-connected");return !!p&&document.querySelector("#connection-label").dataset.connectionState==="ready"&&document.querySelector(".setup-analysis-next [role=status]").textContent===document.querySelector("#footer-status").textContent;'))
             window.photo_tasks.allow_search=False;window.photo_tasks._emit();QTest.qWait(100)
             check(language+' analysis permission change does not promise starting analysis',js('return !!document.querySelector(".setup-analysis-next")&&document.querySelector(".setup-analysis-next h2").textContent===EfantasLocale.t("workbench.next_permission_title");'))
+            # The blocked input button names the fix; its notice action opens Device connection with the permission
+            # step focused, and that step offers the reconnect and the connection options. Nothing is clicked there.
+            route('photo-tasks')
+            js('document.querySelector("[data-photo-action=choose-input],[data-photo-action=choose-image]").click();return true;')
+            wait(lambda:js('return !document.querySelector("#action-notice").hidden;'))
+            check(language+' a missing permission names its fix',js('return document.querySelector("#action-notice-message").textContent===EfantasLocale.t("analysis.guard.permission")&&document.querySelector("#action-notice-action").textContent===EfantasLocale.t("analysis.guard.permission_action");'))
+            js('document.querySelector("#action-notice-action").click();return true;')
+            check(language+' the fix opens Device connection with the permission step focused',settled('return location.hash==="#connections"&&document.activeElement?.id==="connection-permission";'))
+            check(language+' the permission step offers the reconnect and the connection options',js('const b=document.querySelector("#connection-permission");return b.dataset.psState==="todo"&&b.dataset.psCurrent==="true"&&!!b.querySelector("[data-connection-permission=reconnect]")&&!!b.querySelector("[data-connection-action=advanced]")&&document.querySelector("#connection-step-device").dataset.psState==="done";'))
             window.photo_tasks.allow_search=True;window.photo_tasks._emit();QTest.qWait(60)
+            check(language+' the permission step is done once analysis requests are allowed',settled('const b=document.querySelector("#connection-permission");return !!b&&b.dataset.psState==="done"&&!b.hasAttribute("data-ps-current")&&!b.querySelector("[data-connection-permission]");'))
             window.connection_client.received(True,'Synthetic health diagnostic',{'mode':'edge','device':{'last_error':_KO['text_001']}})
             js('document.querySelectorAll(".setup-advanced").forEach(e=>e.open=true);return true;');QTest.qWait(60)
             check(language+' app-created health fallbacks follow the UI language and raw error stays intact',js(('const e=document.querySelector(".connection-health");return !!e&&e.textContent.includes(EfantasLocale.t("connection_view.health_unknown"))&&e.textContent.includes(EfantasLocale.t("connection_view.health_no_record"))&&e.textContent.includes(' + _ko_json.dumps(_KO['text_001'], ensure_ascii=False) + ');')))

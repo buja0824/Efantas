@@ -182,7 +182,9 @@ body[data-workbench-shell=ready] .status-bar{height:28px;min-height:28px;backgro
 .ide-panel-actions{display:flex;align-items:center;gap:10px;margin-left:auto;white-space:nowrap}
 .ide-panel-actions button{min-height:24px;background:none;border:0;border-left:1px solid var(--wb-border);color:var(--wb-status-ink);padding:0 8px;font-size:var(--wb-font-chrome)}
 body[data-workbench-shell=ready] .lifecycle-bar{background:var(--wb-surface-alt);border-color:var(--wb-border);color:var(--wb-text-secondary);padding:5px 12px;font-size:var(--wb-font-chrome);gap:8px;min-height:33px}
-body[data-workbench-shell=ready] .lifecycle-bar .button{padding:4px 7px;font-size:var(--wb-font-chrome);min-height:25px}
+body[data-workbench-shell=ready] .lifecycle-bar .button{padding:4px 10px;font-size:var(--wb-font-chrome);min-height:30px}
+body[data-workbench-shell=ready] .lifecycle-bar .button.lifecycle-stop:not(:disabled),body[data-workbench-shell=ready] .ac-global .button.ac-global-stop,body[data-workbench-shell=ready] .lifecycle-bar .button.lifecycle-stop:not(:disabled):hover,body[data-workbench-shell=ready] .ac-global .button.ac-global-stop:hover{color:var(--wb-danger);background:var(--wb-danger-bg);border-color:currentColor}
+body[data-workbench-shell=ready] .lifecycle-running{background:var(--wb-success-bg);color:var(--wb-success);border-color:currentColor}
 body[data-workbench-shell=ready] .lifecycle-bar .lifecycle-status{color:var(--wb-text-secondary)}
 body[data-workbench-shell=ready] #main .compat-banner{background:var(--wb-surface-alt);color:var(--wb-text-secondary);border-color:var(--wb-border)}
 body[data-workbench-shell=ready] #main .compat-banner a{color:var(--wb-brand)}
@@ -251,6 +253,12 @@ body[data-workbench-shell=ready] #workspace-dialog .workspace-modes label:has(in
 .ide-command-items button{width:100%;display:flex;justify-content:space-between;gap:12px;padding:9px 10px;background:none;color:var(--wb-text);border:0;border-radius:4px;text-align:left;font-size:12px}
 .ide-command-items button:hover{background:var(--wb-surface-alt)}
 .ide-command-items small{font-size:var(--wb-font-chrome);color:var(--wb-muted)}
+/* Category headers group the results; they are text only, and the category name itself is the cue. */
+.ide-command-group{margin-top:6px;padding:9px 10px 3px;border-top:1px solid var(--wb-border);color:var(--wb-brand);font-size:var(--wb-font-chrome);font-weight:700}
+.ide-command-group:first-child{margin-top:0;border-top:0;padding-top:2px}
+.ide-command-items button.ide-command-sub{padding-left:24px}
+/* The answer line keeps its green emphasis in the dark theme with the dark theme's own brand colour. */
+body[data-workbench-theme=dark] #main .photo-tasks .pt-answer-summary{color:var(--wb-brand)}
 @container(max-width:650px){body[data-workbench-shell=ready] #workflow-progress .execution-summary{grid-template-columns:1fr}body[data-workbench-shell=ready] #workflow-progress .work-guidance{border-right:0;border-bottom:1px solid var(--wb-border)}}
 @media(max-width:1250px){body[data-workbench-shell=ready] .app-bar .breadcrumb{display:none}body[data-workbench-shell=ready] .app-bar-meta #workspace-open{max-width:180px;overflow:hidden;text-overflow:ellipsis}body[data-workbench-shell=ready] .status-bar>span:nth-child(2){display:none}}
 @media(max-width:1000px){body[data-workbench-shell=ready] .app-bar{gap:6px}body[data-workbench-shell=ready] .ide-brand strong{display:none}body[data-workbench-shell=ready] .app-bar-meta #connection-label{max-width:120px}body[data-workbench-shell=ready] .app-bar kbd{display:none}body[data-workbench-shell=ready] #main{padding:14px}.ide-activitybar{width:48px;flex-basis:48px}.ide-activitybar>button{width:48px}}
@@ -352,8 +360,11 @@ body[data-workbench-shell=ready] #assistant-panel :is(select,input,textarea){bac
 .ide-status-empty strong{color:var(--wb-text)}
 .ide-status-badge{display:inline-flex;align-items:center;gap:5px;justify-self:start;max-width:100%;padding:2px 7px;border:1px solid var(--wb-border-strong);border-radius:5px;background:var(--wb-surface-alt);color:var(--wb-text-secondary);font-size:var(--wb-font-chrome);line-height:1.6;overflow-wrap:anywhere}
 .ide-status-badge:is(.success,[data-tone=success],[data-status=ready]){background:var(--wb-success-bg);color:var(--wb-success);border-color:var(--wb-success)}
-.ide-status-badge:is(.warning,[data-tone=warning],[data-status=pending]){background:var(--wb-warning-bg);color:var(--wb-warning);border-color:var(--wb-warning)}
-.ide-status-badge:is(.error,[data-tone=error],[data-status=failed]){background:var(--wb-danger-bg);color:var(--wb-danger);border-color:var(--wb-danger)}
+.ide-status-badge:is(.warning,[data-tone=warning],[data-status=pending],[data-severity=warning]){background:var(--wb-warning-bg);color:var(--wb-warning);border-color:var(--wb-warning)}
+.ide-status-badge:is(.error,[data-tone=error],[data-status=failed],[data-severity=error]){background:var(--wb-danger-bg);color:var(--wb-danger);border-color:var(--wb-danger)}
+/* Problems tab: severity has an icon besides its colour and word. */
+.ide-status-badge[data-severity=error]::before{content:"\26d4";font-size:11px}
+.ide-status-badge[data-severity=warning]::before{content:"\26a0";font-size:11px}
 .ide-status-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px;min-width:0}
 .ide-status-actions :is(a,button){max-width:100%;white-space:normal;font-size:12px}
 .ide-status-actions a:not(.button){color:var(--wb-link)}

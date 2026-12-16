@@ -35,7 +35,7 @@ Release의 나머지 파일은 앱에 든 라이브러리(Qt · PySide6/shiboken
 받은 폴더에서, 받은 버전을 정하고 확인하십시오.
 
 ```bash
-VERSION=0.95.0   # 받은 버전
+VERSION=0.96.0   # 받은 버전
 sha256sum -c "EfantasDesktop-$VERSION-linux-x86_64.run.sha256"
 ```
 

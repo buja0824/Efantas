@@ -888,7 +888,9 @@ class PhotoTasks(QObject):
                         return
                     self._remember_session(session)
                     self.state.update(busy=False, session_preview=None, error=None,
-                                      message=_ui('session.command_checked', 'Checked the capture command result. No new request was sent.'))
+                                      message=_ui('session.command_checked_stop', 'Checked the result of the request to stop capture. The capture request was not sent again.')
+                                      if row['kind'] == 'session.stop' else
+                                      _ui('session.command_checked_start', 'Checked the result of the request to start capture. The capture request was not sent again.'))
                     self._emit()
                 self._request('GET', '/api/v1/sessions/' + sid, session_received, key='session-command-detail')
             elif command['state'] == 'failed':
@@ -1253,8 +1255,12 @@ class PhotoTasks(QObject):
         if self._watched:
             self.poll.start()
             self.refreshCapabilities()
-        else:
+        elif not self._run_in_progress():
             self.poll.stop()
+
+    def _run_in_progress(self):
+        """A selected run still in progress stays current on every page: the app bar names it and offers its stop."""
+        return (self.state.get('run') or {}).get('state') in ACTIVE
 
     @Slot()
     def refreshCapabilities(self):
@@ -1266,6 +1272,9 @@ class PhotoTasks(QObject):
 
     @Slot()
     def refresh(self):
+        if self.sender() is self.poll and not self._watched and not self._run_in_progress():
+            self.poll.stop()
+            return
         if not self._available():
             self._reset_language_diagnostics()
             self.state['connection'] = 'unavailable'
@@ -2141,6 +2150,10 @@ class PhotoTasks(QObject):
         self._checked_video_result(run)
         self.state.update(run=run, phase='running' if run['state'] in ACTIVE else 'result',
                           readiness=run['readiness'], message=_ui('status.checking_run', 'Checking the analysis status.') if run['state'] in ACTIVE else _ui('status.review_results', 'Review the results.'))
+        # A run in progress stays current on every page (watch): one whose start answer came after the user left the
+        # analysis pages, when the poll had already stopped, is followed from now on too.
+        if self._run_in_progress() and not self._closed and not self.poll.isActive():
+            self.poll.start()
         self.state['improvement_history'] = self._improvement_history(run['run_id'])
         if run.get('state') == 'succeeded':
             self._selection_runs[run['run_id']] = run

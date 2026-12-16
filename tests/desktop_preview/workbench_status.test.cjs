@@ -57,6 +57,21 @@ test('an uncertain session remains a warning after its pending command is gone',
   assert.deepEqual(collect({photo:{session_uncertain:'true'}}).problems,[]);
 });
 
+test('an unknown command outcome is a problem only once its request is no longer in flight, and names its command',()=>{
+  const seen={last_read_at:'2026-12-15T00:00:00Z',connection:'ready'};
+  const start={kind:'start',command_id:'command-1',uncertain:true,can_resend:false};
+  // In flight the receipt already exists, but the analysis page says it is checking: nothing to review yet.
+  assert.deepEqual(collect({photo:{...seen,busy:true,pending_command:start}}).problems,[]);
+  // A lost reply, or a receipt restored at start.
+  assert.deepEqual(collect({photo:{...seen,busy:false,pending_command:{...start,can_resend:true}}}).problems,
+    [{severity:'warning',code:'uncertain',detail:'',target:'activity',ref:'command-1'}]);
+  assert.equal(collect({photo:{...seen,pending_command:{...start,command_id:'command-2'}}}).problems[0].ref,'command-2');
+  // A capture command the same way.
+  const capture={...seen,session_uncertain:true,pending_session_command:{kind:'session.start',command_id:'capture-1'}};
+  assert.deepEqual(collect({photo:{...capture,busy:true}}).problems,[]);
+  assert.deepEqual(collect({photo:capture}).problems,[{severity:'warning',code:'uncertain',detail:'',target:'activity',ref:'capture-1'}]);
+});
+
 test('reported analysis, execution and preparation failures are retained',()=>{
   const result=collect({photo:{error:{code:'read_failed',message:'Could not read the response.'},
     run:{run_id:'run-current',state:'failed',error:{code:'engine_failed',message:'The detector stopped.'}}},

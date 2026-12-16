@@ -241,7 +241,7 @@ class SettingsTest(unittest.TestCase):
         client.stateChanged.connect(lambda raw: states.append(json.loads(raw)))
         client.update('{"term_help":false}')
         self.assertFalse(states[-1]['term_help'])
-        self.assertEqual(set(states[-1]), {'term_help', 'term_help_delay', 'zoom', 'error', 'app_version', 'installation', 'sllm_preferences', 'motion', 'language'})
+        self.assertEqual(set(states[-1]), {'term_help', 'term_help_delay', 'zoom', 'error', 'app_version', 'installation', 'sllm_preferences', 'motion', 'language', 'close_action'})
         before = value.path.read_bytes()
         for raw in ('[]', '{}', '{"geometry":"overwrite"}', '{"zoom":true}', '{"zoom":151}', '{"term_help":null}', '{"term_help":1}'):
             client.update(raw)

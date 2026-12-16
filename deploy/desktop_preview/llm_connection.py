@@ -3,7 +3,9 @@ from importlib.util import module_from_spec, spec_from_file_location
 import json
 from pathlib import Path
 import math
-from PySide6.QtCore import Qt
+import re
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QBoxLayout, QCheckBox, QComboBox, QFrame, QHBoxLayout, QLabel, QProgressBar, QPushButton, QScrollArea, QSizePolicy, QVBoxLayout, QWidget
 
 
@@ -12,19 +14,100 @@ _locale = module_from_spec(_locale_spec)
 _locale_spec.loader.exec_module(_locale)
 
 
+# Recommendation order of the server's helper (local_llm.recommend): fits on the GPU leaving the video-analysis share, then
+# sharing the GPU with video analysis, then CPU. The marks pair an icon with the server's own fit text, never colour alone.
+FIT_ORDER = {'gpu': 0, 'gpu_shared': 1, 'cpu': 2}
+FIT_MARKS = {'gpu': '\u2713', 'gpu_shared': '\u25d0', 'cpu': '\u25cb', 'too_big': '\u2715'}
+# Model pages open only on huggingface.co, from a catalog repository id of the plain owner/name form.
+HF_REPO = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,95}/[A-Za-z0-9][A-Za-z0-9._-]{0,95}')
+HF_REVISION = re.compile(r'[0-9a-f]{40}')
+HF_FILE = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]{0,199}\.gguf')
+# The first part of a model split into several files (llama.cpp's <name>-00001-of-0000N.gguf). The overview names only that part.
+HF_SPLIT_FILE = re.compile(r'.*-\d{5}-of-(\d{5})\.gguf')
+
+
+def _size_text(model, locale=None):
+    size = (model or {}).get('size_mb')
+    return f'{size:,.0f} MB' if type(size) in (int, float) and math.isfinite(size) and size > 0 else _locale.text('native.local_llm.unknown', locale=locale)
+
+
+def _measured_score(model):
+    """The server's pass rate: interpretation sentences plus purpose-compatibility cases."""
+    measured = model.get('measured') if isinstance(model.get('measured'), dict) else {}
+    passed = total = 0
+    for key, default_total in (('interpret', 15), ('compat', 0)):
+        part = measured.get(key) if isinstance(measured.get(key), dict) else {}
+        count, size = part.get('passed'), part.get('total')
+        passed += count if type(count) is int and count >= 0 else 0
+        total += size if type(size) is int and size > 0 else default_total
+    return passed / total if total else 0.0
+
+
+def shortlist(models, recommended=None, limit=3):
+    """Up to `limit` catalog models that fit this server, in the server's recommendation order, the server's pick first."""
+    rows = []
+    for model in models or []:
+        if not isinstance(model, dict) or not model.get('id'):
+            continue
+        fit = model.get('fit') if isinstance(model.get('fit'), dict) else {}
+        if fit.get('verdict') not in FIT_ORDER or fit.get('disk_ok') is not True:
+            continue
+        size = model.get('size_mb')
+        size = size if type(size) in (int, float) and math.isfinite(size) else math.inf
+        rows.append(((model.get('id') != (recommended or {}).get('id'), model.get('recommend', True) is False,
+                      FIT_ORDER[fit['verdict']], -_measured_score(model), size), model))
+    rows.sort(key=lambda row: row[0])
+    return [model for _, model in rows[:limit]]
+
+
+def pick_text(model, locale=None, selected=False):
+    fit = model.get('fit') if isinstance(model.get('fit'), dict) else {}
+    return _locale.text('native.local_llm.shortlist_item', {
+        'mark': FIT_MARKS.get(fit.get('verdict'), ''), 'title': str(model.get('title') or model.get('id') or '')[:200],
+        'selected': _locale.text('native.local_llm.shortlist_selected', locale=locale) if selected else '',
+        'fit': str(fit.get('label') or _locale.text('native.local_llm.server_checking', locale=locale))[:200],
+        'size': _size_text(model, locale), 'license': str(model.get('license') or _locale.text('native.local_llm.unknown', locale=locale))[:160]}, locale=locale)
+
+
+def model_page_url(model):
+    """https://huggingface.co/<owner>/<name> for a catalog model, or None. Nothing else is ever opened from here."""
+    hf_id = (model or {}).get('hf_id')
+    if not isinstance(hf_id, str) or not HF_REPO.fullmatch(hf_id) or '..' in hf_id:
+        return None
+    url = QUrl('https://huggingface.co/' + hf_id)
+    return url.toString() if url.isValid() and url.scheme() == 'https' and url.host() == 'huggingface.co' else None
+
+
+def download_note(model, locale=None):
+    """The pinned file a user may fetch by hand on the server PC; the helper adopts it from the Hugging Face cache after its SHA-256 check.
+    A model split into several files gets a note that the server downloads them itself instead."""
+    model = model or {}
+    hf_id, revision, name = model.get('hf_id'), model.get('revision'), model.get('file')
+    if not (model_page_url(model) and isinstance(revision, str) and HF_REVISION.fullmatch(revision)
+            and isinstance(name, str) and HF_FILE.fullmatch(name)):
+        return None
+    split = HF_SPLIT_FILE.fullmatch(name)
+    if split and int(split[1]) > 1:
+        # A one-file command would fetch only the first part; the helper downloads every part itself.
+        return _locale.text('native.local_llm.manual_download_split', locale=locale)
+    return _locale.text('native.local_llm.manual_download', {'command': f'hf download {hf_id} {name} --revision {revision}'}, locale=locale)
+
+
 def selection_summary(model, locale=None):
     """Show only public catalog fields; keep unknown size and fit explicit."""
     if not isinstance(model, dict):
         return _locale.text('native.local_llm.model_list_hint', locale=locale)
-    size = model.get('size_mb')
-    size_text = f'{size:,.0f} MB' if type(size) in (int, float) and math.isfinite(size) and size > 0 else _locale.text('native.local_llm.unknown', locale=locale)
+    size_text = _size_text(model, locale)
     fit = model.get('fit') or {}
+    url, note = model_page_url(model), download_note(model, locale)
     return '\n'.join((_locale.text('native.local_llm.model_line', {'model': str(model.get('title') or model.get('id') or '')[:200]}, locale=locale),
                       _locale.text('native.local_llm.size_line', {'size': size_text}, locale=locale),
                       _locale.text('native.local_llm.license_line', {'license': str(model.get('license') or _locale.text('native.local_llm.unknown', locale=locale))[:160]}, locale=locale),
                       _locale.text('native.local_llm.fit_line', {'fit': str(fit.get('label') or _locale.text('native.local_llm.server_checking', locale=locale))[:200]}, locale=locale),
                       _locale.text('native.local_llm.model_active', locale=locale) if model.get('active') is True else
-                      _locale.text('native.local_llm.model_installed', locale=locale) if model.get('installed') else _locale.text('native.local_llm.install_review', locale=locale)))
+                      _locale.text('native.local_llm.model_installed', locale=locale) if model.get('installed') else _locale.text('native.local_llm.install_review', locale=locale),
+                      *((_locale.text('native.local_llm.source_line', {'url': url, 'file': str(model.get('file') or '')[:200]}, locale=locale),) if url else ()),
+                      *((note,) if note and not model.get('installed') else ())))
 
 
 def local_status_text(value, locale=None):
@@ -154,6 +237,29 @@ class LocalModelPanel(QWidget):
         self.model_heading.setStyleSheet('font-weight:600;padding-top:6px;')
         self.model_heading.setWordWrap(True)
         layout.addWidget(self.model_heading)
+        self.picks_heading = QLabel(self.tr('native.local_llm.shortlist_heading'))
+        self.picks_heading.setObjectName('local-connection-shortlist-heading')
+        self.picks_heading.setWordWrap(True)
+        layout.addWidget(self.picks_heading)
+        self.picks, self.pick_models = [], []
+        for index in range(3):
+            pick = QPushButton()
+            pick.setObjectName(f'local-connection-pick-{index}')
+            pick.setCheckable(True)
+            pick.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
+            pick.clicked.connect(lambda _checked=False, position=index: self.choose_pick(position))
+            pick.hide()
+            layout.addWidget(pick)
+            self.picks.append(pick)
+        self.picks_empty = QLabel(self.tr('native.local_llm.shortlist_empty'))
+        self.picks_empty.setObjectName('local-connection-shortlist-empty')
+        self.picks_empty.setWordWrap(True)
+        self.picks_empty.hide()
+        layout.addWidget(self.picks_empty)
+        self.all_heading = QLabel(self.tr('native.local_llm.all_models'))
+        self.all_heading.setObjectName('local-connection-all-heading')
+        self.all_heading.setWordWrap(True)
+        layout.addWidget(self.all_heading)
         self.choice = QComboBox()
         self.choice.setObjectName('local-connection-model')
         self.choice.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
@@ -173,9 +279,13 @@ class LocalModelPanel(QWidget):
         self.details_toggle.setObjectName('local-connection-details-toggle')
         self.details_toggle.setCheckable(True)
         self.details_toggle.toggled.connect(self.show_model_details)
+        self.model_page = QPushButton(self.tr('native.local_llm.model_page'))
+        self.model_page.setObjectName('local-connection-model-page')
+        self.model_page.clicked.connect(self.open_model_page)
         summary_row = QHBoxLayout()
         summary_row.addWidget(self.model_summary, 1)
         summary_row.addWidget(self.details_toggle)
+        summary_row.addWidget(self.model_page)
         layout.addLayout(summary_row)
         self.details.hide()
         layout.addWidget(self.details)
@@ -234,7 +344,7 @@ class LocalModelPanel(QWidget):
         assistant_actions.addWidget(self.chat_connect)
         assistant_actions.addWidget(self.chat_refresh)
         layout.addLayout(assistant_actions)
-        self._adaptive_rows = [(actions, 640), (assistant_actions, 640), (summary_row, 480), (scopes, 480)]
+        self._adaptive_rows = [(actions, 640), (assistant_actions, 640), (summary_row, 560), (scopes, 480)]
         # Allow the containing panel to shrink before choosing stacked controls.
         for control in (self.refresh, self.apply, self.full, self.chat_connect, self.chat_refresh, self.chat, self.analysis):
             control.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
@@ -359,9 +469,10 @@ class LocalModelPanel(QWidget):
         self.refresh.setEnabled(bool(self.client and connected != 'unavailable' and not state.get('busy')))
         self.choice.setEnabled(bool(self.models and not state.get('busy')))
         for field in (self.model_heading, self.choice, self.model_summary, self.details_toggle,
-                      self.refresh, self.apply, self.full):
+                      self.refresh, self.apply, self.full, self.model_page):
             field.setVisible(connected == 'ready')
         self.details.setVisible(connected == 'ready' and self.details_toggle.isChecked())
+        self.render_picks(connected == 'ready', overview.get('recommended'))
         self.update_selection()
         job = state.get('job') or {}
         receipt = state.get('receipt') or {}
@@ -388,8 +499,48 @@ class LocalModelPanel(QWidget):
         self.update_guidance()
         self.render_assistant()
 
+    def render_picks(self, ready, recommended=None):
+        picks = shortlist(self.models, recommended) if ready else []
+        self.pick_models = picks
+        listed = ready and bool(self.models)
+        self.picks_heading.setVisible(listed)
+        self.all_heading.setVisible(listed)
+        self.picks_empty.setVisible(listed and not picks)
+        for index, pick in enumerate(self.picks):
+            model = picks[index] if index < len(picks) else None
+            pick.setProperty('modelId', model.get('id') if model else None)
+            pick.setVisible(model is not None)
+            pick.setEnabled(model is not None and not self.state.get('busy'))
+            if model:
+                pick.setToolTip(selection_summary(model, self.locale))
+
+    def choose_pick(self, index):
+        ident = self.picks[index].property('modelId') if 0 <= index < len(self.picks) else None
+        position = self.choice.findData(ident) if ident else -1
+        if position > 0:
+            self.choice.setCurrentIndex(position)
+        self.update_selection()
+
+    def open_model_page(self):
+        url = model_page_url(next((row for row in self.models if row.get('id') == self.choice.currentData()), None))
+        if url:
+            QDesktopServices.openUrl(QUrl(url))
+
     def update_selection(self, *_):
         model = next((row for row in self.models if row.get('id') == self.choice.currentData()), None)
+        current = model.get('id') if model else None
+        for index, pick in enumerate(self.picks):
+            # The chosen pick says so in words and weight; the theme gives checked buttons no colour of their own.
+            chosen = current is not None and pick.property('modelId') == current
+            pick.setChecked(chosen)
+            font = pick.font()
+            font.setBold(chosen)
+            pick.setFont(font)
+            if index < len(self.pick_models):
+                pick.setText(pick_text(self.pick_models[index], self.locale, chosen))
+        url = model_page_url(model)
+        self.model_page.setEnabled(bool(url))
+        self.model_page.setToolTip(self.tr('native.local_llm.model_page_tip', {'url': url}) if url else self.tr('native.local_llm.model_page_none'))
         self.details.setText(selection_summary(model, self.locale))
         self.apply.setEnabled(bool(self.client and can_apply(self.state, model)))
         fit = (model or {}).get('fit') or {}

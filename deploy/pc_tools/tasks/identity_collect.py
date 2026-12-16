@@ -39,7 +39,7 @@ from . import device, i18n, identity
 from .identity import IdentityError
 
 # The release this request comes from; packaging_test keeps it equal to the app version.
-UA = {"User-Agent": "Efantas/0.95.0 (local desktop tool; person reference search started by its user)"}
+UA = {"User-Agent": "Efantas/0.96.0 (local desktop tool; person reference search started by its user)"}
 MAX_CANDIDATES = 80                    # cap on candidates one collection keeps
 PER_PROVIDER = {"wikidata": 9, "commons": 30, "openverse": 40, "brave": 60, "urls": 20}
 PROVIDER_ORDER = ("wikidata", "commons", "openverse", "brave", "urls")

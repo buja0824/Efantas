@@ -27,7 +27,7 @@ except ImportError:
 
 ASSET_DIR = (Path(sys._MEIPASS) / 'desktop-ui' if getattr(sys, 'frozen', False)
              else Path(__file__).resolve().parents[1] / 'ops_web' / 'static' / 'desktop')
-APP_VERSION = '0.95.0'
+APP_VERSION = '0.96.0'
 
 CONNECTION_PERMISSIONS = ('allow_feedback', 'allow_promotion', 'allow_configuration',
                           'allow_model_deploy', 'allow_restore', 'allow_restart',
@@ -60,6 +60,16 @@ _locale = local_module('app_locale')
 
 def _ui(key, fallback, values=None):
     return _locale.text('native.launch.' + key, values, fallback=fallback)
+
+
+def close_asks(spontaneous, user_close, saving_session):
+    """Whether a close the window receives asks what to do (LifecycleClient.requestClose) or only reviews running work
+    (requestExit, which closes at once when nothing runs).
+
+    The user's close asks: the system title bar, Alt+F4, the taskbar or dock (a spontaneous close from the window
+    manager) and the app's own close button (user_close). A close the app makes itself (the start-up screen giving up)
+    and any close while the desktop session is ending only review."""
+    return bool((spontaneous or user_close) and not saving_session)
 
 
 class LocalAssetsOnly(QWebEngineUrlRequestInterceptor):
@@ -109,6 +119,8 @@ class PreviewWindow(QMainWindow):
         self.connection_consent = connection_consent
         self.interactive_exit = False
         self.exit_approved = False
+        # Set by the app's own title bar close button: that close is the user's, like the system title bar's.
+        self.user_close = False
         self.welcome = bool(welcome)
         if welcome and (api_url or sample_session or restore_session):
             raise ValueError(_copy('p2.native.shell.launch.the_disconnected_home_page_cannot_be_opened_with_a_server_df38dc', 'The disconnected home page cannot be opened with a server or practice session.'))
@@ -513,7 +525,21 @@ class PreviewWindow(QMainWindow):
     def closeEvent(self, event):
         if self.interactive_exit and not self.exit_approved and not self.closed:
             event.ignore()
-            self.lifecycle.requestExit()
+            # The user's close button (the system title bar's or the app's own) asks what to do even when nothing
+            # runs: minimize, close, or also stop this PC's server. Other closes (the start-up screen giving up, the
+            # desktop session ending) keep the exit review only, which closes at once when nothing runs.
+            user_close, self.user_close = self.user_close, False
+            app = QApplication.instance()
+            saving_session = bool(app and getattr(app, 'isSavingSession', lambda: False)())
+            # Qt ignores a close() made during this event: an exit decided now finishes on the next turn (finish_exit).
+            self.lifecycle.in_close_event = True
+            try:
+                if close_asks(event.spontaneous(), user_close, saving_session):
+                    self.lifecycle.requestClose()
+                else:
+                    self.lifecycle.requestExit()
+            finally:
+                self.lifecycle.in_close_event = False
             return
         self.lifecycle.close()
         self.compatibility_client.close()
@@ -571,6 +597,23 @@ class PreviewWindow(QMainWindow):
 
     def reconnect_available(self):
         return self.transport_failed and not any(not download.isFinished() for download in self.downloads)
+
+    def permission_reconnect_profile(self):
+        """This window's own connection, for Device connection's fix for a missing analysis permission (SetupFlow
+        reconnectCurrent): only a plain connection to a server on this PC. An SSH tunnel, a forwarded port, a practice or
+        restored session and a window without a server give None; connection options change those."""
+        api = getattr(self, 'api_client', None)
+        if (getattr(self, 'closed', True) or not api or getattr(self, 'connection_transport', None)
+                or getattr(self, '_title_mode', None) != 'server'):
+            return None
+        profile = self.connection_profile or {'name': _copy('connection.native.profile.current_server', 'Current server'),
+                                              'method': 'local', 'device': 'other', 'wording': 'simple'}
+        if profile.get('method') != 'local':
+            return None
+        try:
+            return local_module('connection_profiles').public(dict(profile, origin=api.origin))
+        except (ValueError, TypeError):
+            return None
 
     def connection_blocker(self, *, include_local_llm=True, include_first_setup=True):
         if include_first_setup and getattr(self, 'first_setup', None) and self.first_setup.busy:
@@ -802,8 +845,10 @@ class WorkspaceController(QObject):
         return True
 
     def _pause_saved_connection_for_form(self, window):
-        """Never replace an inline credential/settings form or retry behind it."""
-        if not getattr(getattr(window, 'inline_host', None), 'entries', None):
+        """Never replace an inline credential/settings form, or the small window that asks about closing or exiting the
+        app (replacing the workspace would take that question away), or retry behind it."""
+        if (not getattr(getattr(window, 'inline_host', None), 'entries', None)
+                and not local_module('inline_dialogs').own_window_open(window)):
             return False
         self.cancel_saved_connection()
         window.setup_client.phase = 'idle'

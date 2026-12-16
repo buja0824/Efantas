@@ -40,10 +40,14 @@
     const photo=object(input.photo),setup=object(input.preparation),server=object(input.server),connection=object(input.connection),llm=object(input.llm);
     const observed=!!photo.last_read_at,run=object(photo.run),readiness=object(photo.readiness||photo.plan?.readiness);
     const problems=[],seen=new Set();
-    const add=(severity,code,detail,target)=>{detail=message(detail);const key=code+':'+detail;if(seen.has(key))return;seen.add(key);problems.push({severity,code,detail,target});};
+    const add=(severity,code,detail,target,ref)=>{detail=message(detail);const key=code+':'+detail;if(seen.has(key))return;seen.add(key);const row={severity,code,detail,target};ref=text(ref);if(ref)row.ref=ref;problems.push(row);};
     if(photo.error)add('error','analysis_error',photo.error,'photo-tasks');
     if(['failed','interrupted'].includes(run.state)&&run.error)add('error','run_error',run.error,'analysis-results');
-    if(photo.pending_command?.uncertain||photo.pending_session_command?.uncertain||photo.session_uncertain===true)add('warning','uncertain','', 'activity');
+    // A command or capture request whose reply never came, or whose receipt was restored at start, needs review. While
+    // the request is still in flight (busy) the analysis page says it is checking, which is not a problem yet.
+    // ref, the command id, keeps each command an alert of its own.
+    const command=photo.pending_command?.uncertain?photo.pending_command:photo.pending_session_command;
+    if(!photo.busy&&(photo.pending_command?.uncertain||photo.pending_session_command?.uncertain||photo.session_uncertain===true))add('warning','uncertain','','activity',command?.command_id);
     if(observed&&photo.connection!=='ready')add('warning','connection','', 'connections');
     if(readiness.state==='needs_setup'){
       const reasons=list(readiness.reasons);

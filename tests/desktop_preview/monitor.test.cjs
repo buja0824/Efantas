@@ -30,3 +30,20 @@ test('hidden, switched and destroyed views ignore late frames and stop native wa
  store.setVisible(false);bridge.frameReady.emit('other',img);assert.equal(store.snapshot().image,'');assert.equal(calls.at(-1),false);
  store.setVisible(true);store.destroy();assert.equal(calls.at(-1),false);bridge.snapshotReady.emit(JSON.stringify(state()));assert.equal(store.snapshot().status,'loading');
 });
+test('the enlarged view says when the kept frame is not live: its caption and note follow every snapshot',()=>{
+ const t=(key,values)=>globalThis.EfantasLocale.t(key,values),img='data:image/jpeg;base64,AAAA';
+ const viewer=html=>{const m=html.match(/<div class="monitor-viewport" data-viewer-key="monitor:live" data-viewer-caption="([^"]*)" data-viewer-note="([^"]*)">/);assert.ok(m,'the viewport carries the viewer attributes');return {caption:m[1],note:m[2]};};
+ const live={caption:t('device_legacy.view_large_caption',{camera:'cam'}),note:t('device_legacy.view_large_note')};
+ const bridge={snapshotReady:signal(),frameReady:signal(),watch(){},selectCamera(){}},store=monitor.create(bridge,()=>{});store.setVisible(true);
+ const snap=(age,search)=>bridge.snapshotReady.emit(JSON.stringify({status:'ready',camera:'cam',cams:{cam:{frame_age:age,pipeline:{}}},search:{status:search}}));
+ snap(0.2,'running');bridge.frameReady.emit('cam',img);
+ assert.deepEqual(viewer(store.panel()),live);
+ // The search stops: the page keeps the last frame (its badge says so, but the full-window view covers the badge).
+ snap(45.25,'stopped');assert.equal(store.snapshot().image,img,'the last frame stays shown');
+ assert.deepEqual(viewer(store.panel()),{caption:t('device_legacy.view_large_caption_stale',{camera:'cam',seconds:45}),note:t('device_legacy.view_large_note_stale')});
+ assert.notEqual(t('device_legacy.view_large_caption_stale',{camera:'cam',seconds:45}),live.caption);
+ // Delayed while the search still runs, then live again.
+ snap(30.25,'running');assert.deepEqual(viewer(store.panel()),{caption:t('device_legacy.view_large_caption_stale',{camera:'cam',seconds:30}),note:t('device_legacy.view_large_note_stale')});
+ snap(0.1,'running');assert.deepEqual(viewer(store.panel()),live);
+ store.destroy();
+});

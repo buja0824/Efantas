@@ -37,9 +37,11 @@ def main():
     args = parser.parse_args()
     if args.auth_only and args.tool_round:
         parser.error('--auth-only cannot enable tools')
-    profile = load('assistant_credentials').read_profile(args.env_file, args.provider)
+    credentials = load('assistant_credentials')
+    profile = credentials.read_profile(args.env_file, args.provider)
     key = profile['key']
-    model = args.model or profile['model'] or ('gpt-5.5' if args.provider == 'openai' else '')
+    # read_profile reports only a model the file names; a key-only file falls back to the provider's default as in the app.
+    model = args.model or profile['model'] or credentials.DEFAULT_MODELS.get(args.provider, '')
     if not model:
         raise SystemExit('Model ID is required (credential values not printed).')
     app = QCoreApplication([])

@@ -1,7 +1,7 @@
 {
   "photo_status_and_stop_are_independent_from": {
     "expected": "사진 분석 중",
-    "expected_2": "■ 사진 분석 중지"
+    "expected_2": "사진 분석 중지"
   },
   "photo_stop_requires_current_active_run_and": {
     "pattern": "취소 처리 중",
@@ -23,11 +23,11 @@
   },
   "recovered_video_history_waits_for_connection_checks": {
     "pattern": "영상 분석 서버 확인 중",
-    "expected": "■ 영상 분석 중지"
+    "expected": "영상 분석 중지"
   },
   "live_camera_and_screen_keep_video_status": {
     "expected": "영상 분석 중",
-    "expected_2": "■ 영상 분석 중지",
+    "expected_2": "영상 분석 중지",
     "pattern": "영상 분석 서버 확인 중"
   },
   "all_common_workspace_routes_retain_the_common": {

@@ -63,6 +63,32 @@ test('guide covers LLM and device connection before input without pretending loc
   assert.deepEqual(h.calls.filter(call=>call[0]==='open-settings'),[]);
 });
 
+test('a ready connection without analysis permission makes getting it the next step, on the Device connection page',()=>{
+  const denied={connection:'ready',write_allowed:false,can_write:false};
+  const h=harness({snapshot:{state:denied,draft:{}}});
+  assert.equal(h.guide.next(h.snapshot(),true),'permission');
+  // It comes before every analysis step, even with an input and a task already there.
+  assert.equal(h.guide.next({state:{...baseline().state,...denied},draft:{}},true),'permission');
+  // A check that blocks requests for a while is not a missing permission, and states without the field keep their steps.
+  assert.equal(h.guide.next({state:{connection:'ready',write_allowed:true,can_write:false,mutation_blocker:'busy'},draft:{}},true),'input');
+  assert.equal(h.guide.next({state:{connection:'ready',can_write:false},draft:{}},true),'input');
+  // Connecting still comes first.
+  assert.equal(h.guide.next({state:{connection:'unavailable',write_allowed:false},draft:{}},true),'connect');
+  // The step has its own words, and its button opens the permission step of Device connection, nothing in New analysis.
+  assert.equal(h.guide.title('permission'),globalThis.EfantasLocale.t('assistant_path.step.permission.title'));
+  assert.notEqual(h.guide.title('permission'),'Get analysis permission');
+  h.guide.enable(true);
+  assert.match(h.guide.render(h.snapshot()),/data-guide-step="permission"/);
+  const focus=[];h.root.EfantasConnections={focusPermission:()=>focus.push('permission')};
+  assert.equal(h.guide.reveal('permission'),'guided');
+  assert.deepEqual(focus,['permission']);
+  assert.deepEqual(h.calls.filter(call=>call[0]==='reveal'),[]);
+  // A page without the connection helper still lands on Device connection.
+  delete h.root.EfantasConnections;
+  assert.equal(h.guide.reveal('permission'),'guided');
+  assert.equal(h.root.location.hash,'connections');
+});
+
 test('next step preserves order from request through task, plan, preparation and explicit execution',()=>{
   const h=harness();
   const cases=[

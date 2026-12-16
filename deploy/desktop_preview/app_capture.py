@@ -234,7 +234,7 @@ class AppCapture(QObject):
         self.timer = QTimer(self); self.timer.setInterval(500); self.timer.timeout.connect(lambda: self._sample())
         self.state = {'status': 'idle', 'message': _copy('p2.native.shell.app_capture.choose_this_pc_s_camera_or_screen_6cd4f1', "Choose this PC's camera or screen."),
                       'sources': [], 'selection': None, 'revision': 0, 'region': None,
-                      'preview': None, 'preview_size': None, 'frames_sent': 0, 'frames_skipped': 0,
+                      'preview': None, 'preview_size': None, 'frames_sent': 0, 'frames_skipped': 0, 'last_seq': None,
                       'session_id': None, 'recoverable': False, 'error': None,
                       'camera_issue': None, 'preview_detail': False,
                       'permission_note': _copy('p2.native.shell.app_capture.the_system_may_request_camera_or_screen_sharing_permission_a1f92c', 'The system may request camera or screen sharing permission.')}
@@ -534,7 +534,7 @@ class AppCapture(QObject):
         sid = data['session']['session_id']
         self._binding = (self.owner.origin, row['server_instance_id'], sid, self._generation)
         self._ingest = ingest; self._pending = None; self._failures = 0
-        self.state.update(status='sending', session_id=sid, recoverable=False, frames_sent=0, frames_skipped=0,
+        self.state.update(status='sending', session_id=sid, recoverable=False, frames_sent=0, frames_skipped=0, last_seq=None,
                           message=_copy('p2.native.shell.app_capture.sending_the_selected_scene_to_the_connected_analysis_serve_333679', 'Sending the selected scene to the connected analysis server.'), error=None)
         self.timer.setInterval(max(100, round(1000 / ingest['max_fps']))); self.timer.start()
         self._emit()
@@ -602,6 +602,8 @@ class AppCapture(QObject):
                             or any(type(data.get(k)) is not int or not 64 <= data[k] <= 8192 for k in ('width', 'height'))):
                         raise ValueError(_copy('p2.native.shell.app_capture.could_not_verify_the_frame_information_received_by_the_ser_79614f', 'Could not verify the frame information received by the server.'))
                     self.state['frames_sent'] += 1
+                    # The server's own number of the frame it accepted last (the live display shows it).
+                    self.state['last_seq'] = data['seq']
                     self.state['status'] = 'sending'
                     self.state['message'] = _copy('p2.native.shell.app_capture.sending_the_selected_scene_to_the_connected_analysis_serve_333679', 'Sending the selected scene to the connected analysis server.')
                 elif data.get('reason') != 'too_fast':

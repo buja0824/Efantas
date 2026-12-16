@@ -74,7 +74,7 @@ def main():
     if output.is_relative_to(ROOT) or ROOT.is_relative_to(output):
         parser.error('Use a new output directory outside the source checkout.')
     files = inputs(ROOT)
-    metadata = {'schema': 1, 'app': 'EfantasDesktop', 'version': '0.95.0',
+    metadata = {'schema': 1, 'app': 'EfantasDesktop', 'version': '0.96.0',
                 'distribution': 'internal' if args.internal else 'public',
                 'platform': sys.platform, 'architecture': platform.machine(),
                 'python': platform.python_version(), 'created_at': datetime.now(timezone.utc).isoformat(),

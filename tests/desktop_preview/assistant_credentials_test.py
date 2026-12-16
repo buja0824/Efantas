@@ -21,7 +21,14 @@ class CredentialsTest(unittest.TestCase):
     def test_gemini_aliases_and_no_openai_model_leak(self):
         for alias in ('GEMINI_API_KEY', 'GEMINIAPI_KEY', 'GOOGLE_API_KEY'):
             value = self.read(f'{alias}=synthetic-key\nLLM_API_MODEL=gpt-fixture\nOTHER_SECRET="broken')
-            self.assertEqual(value, {'key': 'synthetic-key', 'model': 'gemini-3.8-flash'})
+            self.assertEqual(value, {'key': 'synthetic-key', 'model': ''})
+
+    def test_key_only_files_name_no_model_for_every_provider(self):
+        # The form keeps the model the user chose; the provider's default is the form's choice, not the file's.
+        for provider, (keys, _models) in credentials.ALIASES.items():
+            for alias in keys:
+                with self.subTest(provider=provider, alias=alias):
+                    self.assertEqual(self.read(f'{alias}=synthetic-key\n', provider), {'key': 'synthetic-key', 'model': ''})
 
     def test_export_quotes_comments_bom_and_custom_model(self):
         self.assertEqual(self.read('\ufeffexport GEMINI_API_KEY="synthetic-key" # chosen\nGEMINI_MODEL=gemini-custom'),
@@ -32,7 +39,7 @@ class CredentialsTest(unittest.TestCase):
             with self.subTest(alias=alias):
                 value = self.read(f'{alias}=synthetic-claude-key\nLLM_API_MODEL=gpt-fixture\n'
                                   'GEMINI_MODEL=gemini-fixture\nOPENAI_MODEL=openai-fixture', 'claude')
-                self.assertEqual(value, {'key': 'synthetic-claude-key', 'model': 'claude-sonnet-5-5'})
+                self.assertEqual(value, {'key': 'synthetic-claude-key', 'model': ''})
 
     def test_claude_explicit_model_settings(self):
         for model_name in ('ANTHROPIC_MODEL', 'CLAUDE_MODEL'):

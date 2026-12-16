@@ -151,7 +151,16 @@ class SetupFlow(QObject):
             'lan':self.lan,'lan_available':bool(self.lan_origin),
             'rows':[{k:v for k,v in row.items() if k!='profile'} for row in self.rows],
             'can_prepare':bool(ready),'common_ready':bool(ready and ready.get('common',{}).get('status')=='installed'),
+            'reconnect_available':bool(self.current_connection()),
             'step':self.progress,'busy':self.phase in ('scanning','connecting','installing')},ensure_ascii=False))
+
+    def current_connection(self):
+        """The window's own connection when this flow may reconnect it with analysis permissions (reconnectCurrent): a
+        plain connection to a server on this PC. The window decides; SSH tunnels, forwarded ports, practice and restored
+        sessions and a window without a server give None, and connection options are the way to change those."""
+        parent=self.parent()
+        profile=getattr(parent,'permission_reconnect_profile',lambda:None)() if parent else None
+        return profile if isinstance(profile,dict) and profile.get('origin') else None
 
     def cancel_reads(self):
         self.epoch+=1
@@ -228,15 +237,47 @@ class SetupFlow(QObject):
             actual=load('connection_guide').analysis_target(health,profile['method']) if ok else 'unknown'
             if not ok or actual!=self.target:
                 self.phase='error';self.set_message('connection_changed', 'The device connection changed or did not respond. Search again.');self.refresh();return
-            try:
-                self.profiles.ProfileStore(self.directory).save(profile)
-            except (OSError,ValueError):
-                self.phase='error';self.set_message('save_failed', 'Could not save the connection. Check the app settings folder.');self.refresh();return
-            self.set_message('connected', 'Connected. You can start an analysis.');self.refresh()
-            self.connectRequested.emit({'api_url':profile['origin'],'connection_profile':profile,
-                'allow_registration':True,'allow_configuration':True,'allow_model_deploy':True,
-                'allow_search':True,'allow_stop':True,'allow_feedback':True,'setup_route':True})
+            self._request(profile)
         probe.finished.connect(received);probe.start(profile['origin'])
+
+    def _request(self, profile):
+        """Save the checked connection as the selected one and ask the app to open it with the run permissions."""
+        try:
+            self.profiles.ProfileStore(self.directory).save(profile)
+        except (OSError,ValueError):
+            self.phase='error';self.set_message('save_failed', 'Could not save the connection. Check the app settings folder.');self.refresh();return
+        self.set_message('connected', 'Connected. You can start an analysis.');self.refresh()
+        self.connectRequested.emit({'api_url':profile['origin'],'connection_profile':profile,
+            'allow_registration':True,'allow_configuration':True,'allow_model_deploy':True,
+            'allow_search':True,'allow_stop':True,'allow_feedback':True,'setup_route':True})
+
+    @Slot()
+    def reconnectCurrent(self):
+        """Device connection's fix for a missing analysis permission: connect again to the very server this window is on,
+        with the run permissions. Only that address is checked; discovery and its preferred rows are not used, so a saved
+        choice or another server on this PC is never picked instead."""
+        if self.closed or self.phase in ('installing','connecting','scanning'):return
+        current=self.current_connection()
+        if not current:
+            self.phase='error';self.set_message('reconnect_unavailable', 'This connection cannot be reconnected here. Choose permissions in connection options.');self.refresh();return
+        reason=self.blocked()
+        if reason:self.set_blocked_message(reason);self.refresh();return
+        self.cancel_reads();epoch=self.epoch;origin=current['origin']
+        self.phase='connecting';self.set_message('connecting', 'Connecting to the device…');self.refresh()
+        probe=self.transport.HealthProbe(self);self.probes.append(probe)
+        def received(ok,message,health):
+            if self.closed or epoch!=self.epoch:return
+            target=load('connection_guide').analysis_target(health,'local') if ok else 'unknown'
+            if target not in ('local','remote'):
+                self.phase='error';self.set_message('connection_changed', 'The device connection changed or did not respond. Search again.');self.refresh();return
+            try:
+                profile=self.profiles.normalize(dict(current,origin=origin,method='local',work_target=target,usage='run',
+                    device='desktop' if target=='local' else 'embedded'))
+            except (ValueError,TypeError):
+                self.phase='error';self.set_message('connection_changed', 'The device connection changed or did not respond. Search again.');self.refresh();return
+            self.target=target
+            self._request(profile)
+        probe.finished.connect(received);probe.start(origin)
 
     @Slot(str, str)
     def prepare(self, target, remote):

@@ -15,7 +15,8 @@ import unittest
 from unittest.mock import patch
 
 from PySide6.QtCore import QCoreApplication, QEvent, QObject, QTimer, Qt, Signal
-from PySide6.QtWidgets import (QApplication, QComboBox, QDialog, QFileDialog, QFileSystemModel, QLabel, QLineEdit,
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFileSystemModel, QLabel, QLineEdit,
                                QMainWindow, QMessageBox, QPushButton, QVBoxLayout, QWidget)
 
 
@@ -327,6 +328,131 @@ class InlineTest(unittest.TestCase):
             self.assertFalse(observed['window'])
             self.assertEqual(result, expected)
             self.assertIs(self.host.currentWidget(), self.workspace)
+
+    def question_window(self):
+        """A close-style question: a long wrapped line, a check box and a risky button first, Go back last. (With a
+        push button first, QDialog itself would move the focus to a default Go back.)"""
+        dialog = QDialog(self.window)
+        dialog.setWindowTitle('Close the app')
+        dialog.setProperty('efantas_language', 'en')
+        layout = QVBoxLayout(dialog)
+        label = QLabel('Closing the app does not stop the analysis server. It keeps running for other connections. ' * 2)
+        label.setWordWrap(True)
+        layout.addWidget(label)
+        layout.addWidget(QCheckBox('Do not ask again', dialog))
+        stop = QPushButton('Stop the server and close', dialog)
+        layout.addWidget(stop)
+        status = QLabel(dialog)
+        status.setWordWrap(True)
+        status.hide()
+        layout.addWidget(status)
+        back = QPushButton('Go back', dialog)
+        back.clicked.connect(dialog.reject)
+        layout.addWidget(back)
+        return dialog, stop, status, back
+
+    def test_window_question_is_a_small_modal_window_over_the_workspace(self):
+        self.window.resize(760, 560)
+        self.app.processEvents()
+        dialog, stop, _status, back = self.question_window()
+        finished = []
+        dialog.finished.connect(finished.append)
+        self.assertIs(inline.present_window(dialog, self.window, focus=back), dialog)
+        self.app.processEvents()
+        self.assertTrue(dialog.isWindow())
+        self.assertTrue(dialog.isVisible())
+        self.assertEqual(self.host.entries, [])
+        self.assertIs(self.host.currentWidget(), self.workspace)
+        self.assertTrue(self.workspace.isVisible(), 'the workspace stays in view behind it')
+        self.assertIsNone(inline.host_for(dialog))
+        self.assertIs(dialog.parentWidget(), self.window)
+        self.assertEqual(dialog.windowModality(), Qt.WindowModality.WindowModal)
+        self.assertIs(QApplication.activeModalWidget(), dialog)
+        self.assertIs(dialog.focusWidget(), back)
+        self.assertTrue(back.isDefault())
+        self.assertFalse(stop.isDefault(), 'Enter never presses the risky first button')
+        self.assertTrue(dialog.property('efantasNativeSurface'), 'themed like a standalone form')
+        self.assertTrue(420 <= dialog.width() <= 520, dialog.width())
+        self.assertGreaterEqual(dialog.height(), dialog.layout().totalHeightForWidth(dialog.width()))
+        centre, middle = dialog.frameGeometry().center(), self.window.frameGeometry().center()
+        self.assertLessEqual(abs(centre.x() - middle.x()), 12, (centre, middle))
+        self.assertLessEqual(abs(centre.y() - middle.y()), 45, (centre, middle))
+        self.assertIs(inline.present_window(dialog, self.window, focus=back), dialog)
+        self.assertEqual([w for w in QApplication.topLevelWidgets() if isinstance(w, QDialog) and w.isVisible()], [dialog],
+                         'presenting it again raises the same window')
+        QTest.keyClick(back, Qt.Key.Key_Escape)
+        self.assertEqual(finished, [QDialog.DialogCode.Rejected], 'Esc is Go back')
+        self.assertFalse(dialog.isVisible())
+        self.assertEqual(self.host.entries, [])
+        dialog.deleteLater()
+
+    def test_window_question_grows_and_shrinks_with_its_text(self):
+        dialog, _stop, status, back = self.question_window()
+        inline.present_window(dialog, self.window, focus=back)
+        self.app.processEvents()
+        width, height = dialog.width(), dialog.height()
+        status.setText('Stopping the analysis server on this PC. The app stays open until it has stopped. ' * 3)
+        status.show()
+        self.app.processEvents()
+        self.app.processEvents()
+        self.assertEqual(dialog.width(), width, 'one width')
+        self.assertGreater(dialog.height(), height)
+        self.assertGreaterEqual(dialog.height(), dialog.layout().totalHeightForWidth(width), 'the new line is not cut off')
+        self.assertLessEqual(back.geometry().bottom(), dialog.contentsRect().bottom())
+        status.hide()
+        self.app.processEvents()
+        self.app.processEvents()
+        self.assertEqual(dialog.height(), height)
+        dialog.reject()
+        dialog.deleteLater()
+
+    def test_question_from_a_small_window_opens_over_it_not_in_the_workspace(self):
+        dialog, _stop, _status, back = self.question_window()
+        inline.present_window(dialog, self.window, focus=back)
+        self.app.processEvents()
+        observed = {}
+
+        def answer():
+            box = QApplication.activeModalWidget()
+            observed.update(message_box=isinstance(box, QMessageBox), panes=len(self.host.entries),
+                            over=box is not None and box.parentWidget() is dialog, window=box is not None and box.isWindow())
+            if isinstance(box, QMessageBox):
+                observed.update(default=box.standardButton(box.defaultButton()),
+                                labels=(box.button(QMessageBox.StandardButton.Yes).text(), box.button(QMessageBox.StandardButton.No).text()),
+                                themed=bool(box.property('efantasNativeSurface')), language=box.property('efantas_language'))
+                box.button(QMessageBox.StandardButton.No).click()
+
+        def expire():
+            # A question asked in the workspace the small window blocks could never be answered: end it.
+            observed['timed_out'] = True
+            for entry in list(self.host.entries):
+                entry['dialog'].reject()
+            for widget in QApplication.topLevelWidgets():
+                if isinstance(widget, QMessageBox) and widget.isVisible():
+                    widget.reject()
+
+        action, deadline = QTimer(self.window), QTimer(self.window)
+        action.setSingleShot(True); action.timeout.connect(answer)
+        deadline.setSingleShot(True); deadline.timeout.connect(expire)
+        action.start(30); deadline.start(2000)
+        try:
+            result = inline.question(dialog, 'Exit app only', 'Exit only the app?')
+        finally:
+            action.stop(); deadline.stop()
+            action.deleteLater(); deadline.deleteLater()
+        self.assertNotIn('timed_out', observed, observed)
+        self.assertTrue(observed.get('message_box'), observed)
+        self.assertEqual(observed['panes'], 0)
+        self.assertTrue(observed['over'])
+        self.assertTrue(observed['window'])
+        self.assertEqual(observed['default'], QMessageBox.StandardButton.No)
+        self.assertEqual(observed['labels'], ('Continue', 'Cancel'), 'the app\'s own button names, as in the workspace')
+        self.assertTrue(observed['themed'])
+        self.assertEqual(observed['language'], 'en')
+        self.assertEqual(result, QMessageBox.StandardButton.No)
+        self.assertTrue(dialog.isVisible(), 'the small window stays open for its next choice')
+        dialog.reject()
+        dialog.deleteLater()
 
     def test_standalone_dialog_preserves_regular_qt_contract(self):
         dialog = QDialog()

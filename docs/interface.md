@@ -29,6 +29,10 @@ Server languages come from `GET /api/v1/languages`; capabilities include languag
 
 ## Stop and close
 
+While work runs, the bar under the menu shows **Running** and a stop button for each kind of work (an analysis, a device search, screen forwarding); a running analysis can be stopped from any page. The capture banner has its own **Stop capture**. A stopped task cannot be resumed; start it again.
+
+Closing the window with nothing running asks whether to minimize, close the app only, or also stop the analysis server. That last choice is always listed, but it can be selected only when the app is connected to an analysis server on this PC that it can stop; otherwise it is greyed out with the reason. **Do not ask again when I close the window** remembers minimize or close (change it in App settings under **Closing the window**). Stopping the server is offered only in this question, which appears only while **Closing the window** is set to **Ask each time**.
+
 Distinguish stopping analysis, cancelling the next step, minimizing the app and closing it. A separate server may keep running. Follow the app's prompt and verify the actual server state rather than inferring completion from a closed window.
 
 

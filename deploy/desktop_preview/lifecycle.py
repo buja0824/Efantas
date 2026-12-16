@@ -1,6 +1,15 @@
 """Native stop/exit decisions. Minimizing never tears down a workspace."""
+import hashlib
+import ipaddress
 import json
+import os
+import re
+import struct
+import subprocess
+import sys
+import threading
 import time
+import urllib.parse
 
 
 from importlib.util import module_from_spec as _module_from_spec, spec_from_file_location as _spec_from_file_location
@@ -19,11 +28,170 @@ _locale = _module_from_spec(_locale_spec)
 _locale_spec.loader.exec_module(_locale)
 
 from PySide6.QtCore import QObject, QTimer, Signal, Slot, Qt
-from PySide6.QtWidgets import QDialog, QLabel, QPushButton, QVBoxLayout
+from PySide6.QtWidgets import QCheckBox, QDialog, QLabel, QPushButton, QVBoxLayout
+
+
+def _installation():
+    spec = _spec_from_file_location('efantas_lifecycle_installation', _Path(__file__).with_name('installation.py'))
+    module = _module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def local_server_unit(origin, receipts, tunnel_origin=None):
+    """The user service of this PC's installed analysis server behind origin, or None.
+
+    Only a server this app's installation records list as installed, reached directly at its 127.0.0.1 port,
+    counts; an SSH tunnel's local port never does. The unit name is the one the installation manager gives it."""
+    if not isinstance(origin, str) or (tunnel_origin and origin.rstrip('/') == str(tunnel_origin).rstrip('/')):
+        return None
+    origin = origin.rstrip('/')
+    for receipt in receipts or []:
+        root = receipt.get('root') if isinstance(receipt, dict) else None
+        servers = receipt.get('servers') if isinstance(receipt, dict) else None
+        if not isinstance(root, str) or not _Path(root).is_absolute() or not isinstance(servers, dict):
+            continue
+        for mode, server in servers.items():
+            if mode not in ('local', 'remote', 'sample') or not isinstance(server, dict) or server.get('status') != 'installed':
+                continue
+            port = server.get('port')
+            if type(port) is int and 1 <= port <= 65535 and origin in ('http://127.0.0.1:' + str(port), 'http://localhost:' + str(port)):
+                return {'unit': 'efantas-desktop-' + hashlib.sha256(str(_Path(root)).encode()).hexdigest()[:12] + '-' + mode + '.service',
+                        'origin': origin}
+    return None
+
+
+# A user service the close question may stop when it was found by its listening port: an Efantas one only.
+_EFANTAS_UNIT = re.compile(r'efantas[A-Za-z0-9_.@-]*\.service')
+_PROC_ADDRESS = re.compile(r'[0-9A-Fa-f]{8}|[0-9A-Fa-f]{32}')
+
+
+def loopback_origin(origin):
+    """Whether origin names this PC: localhost or a loopback address (127.0.0.0/8, ::1)."""
+    try:
+        host = urllib.parse.urlsplit(origin).hostname if isinstance(origin, str) else None
+    except ValueError:
+        return False
+    if host == 'localhost':
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def _origin_port(origin, tunnel_origin=None):
+    """The port of http://127.0.0.1:<port>, http://localhost:<port> or http://[::1]:<port> (a local connection's
+    origins), unless it is the SSH tunnel's local end."""
+    if not isinstance(origin, str):
+        return None
+    origin = origin.rstrip('/')
+    if tunnel_origin and origin == str(tunnel_origin).rstrip('/'):
+        return None
+    match = re.fullmatch(r'http://(?:127\.0\.0\.1|localhost|\[::1\]):([1-9][0-9]{0,4})', origin)
+    return int(match[1]) if match and int(match[1]) <= 65535 else None
+
+
+def _proc_address(text):
+    """An address as /proc/net/tcp and tcp6 print it: 32-bit words in this machine's byte order, in hex."""
+    if not _PROC_ADDRESS.fullmatch(text):
+        raise ValueError(text)
+    address = ipaddress.ip_address(b''.join(struct.pack('=I', int(text[at:at + 8], 16)) for at in range(0, len(text), 8)))
+    return getattr(address, 'ipv4_mapped', None) or address
+
+
+def _listening_sockets(proc, port, uid):
+    """The inodes of uid's TCP sockets that listen on port at a loopback or the any-address (IPv4 and IPv6)."""
+    inodes = set()
+    for table in ('tcp', 'tcp6'):
+        try:
+            rows = (proc / 'net' / table).read_text(encoding='ascii', errors='replace').splitlines()[1:]
+        except OSError:
+            continue
+        for row in rows:
+            fields = row.split()
+            if len(fields) < 10 or fields[3] != '0A':  # 0A: LISTEN
+                continue
+            address, _, hex_port = fields[1].rpartition(':')
+            try:
+                if int(hex_port, 16) != port or int(fields[7]) != uid:
+                    continue
+                address, inode = _proc_address(address), int(fields[9])
+            except ValueError:
+                continue
+            if inode > 0 and (address.is_loopback or address.is_unspecified):
+                inodes.add(inode)
+    return inodes
+
+
+def _user_service(cgroup, uid):
+    """The systemd user service a process runs in, read from its /proc/<pid>/cgroup: the first .service below
+    user@<uid>.service (this user's service manager). A system service has none."""
+    manager = 'user@%d.service' % uid
+    for line in cgroup.splitlines():
+        path = line.split(':', 2)[-1].split('/')
+        if manager in path:
+            for segment in path[path.index(manager) + 1:]:
+                if segment.endswith('.service'):
+                    return segment
+    return None
+
+
+def listening_user_unit(origin, tunnel_origin=None, proc=None, uid=None):
+    """The Efantas user service of this user that listens on origin's port on this PC, or None. Linux only.
+
+    For a server started outside the installation manager, such as a developer server (efantas-ops.service): the LISTEN
+    sockets on the port at a loopback or the any-address (/proc/net/tcp, tcp6), the processes of this user that hold
+    one (/proc/<pid>/fd; another user's processes are not readable) and their service (/proc/<pid>/cgroup). Only a
+    name like efantas….service counts, and only when exactly one such service holds the socket. proc (the /proc root)
+    and uid are injectable for tests."""
+    port = _origin_port(origin, tunnel_origin)
+    if port is None:
+        return None
+    if proc is None:
+        if not sys.platform.startswith('linux'):
+            return None
+        proc = '/proc'
+    proc = _Path(proc)
+    uid = os.getuid() if uid is None else uid
+    sockets = {'socket:[%d]' % inode for inode in _listening_sockets(proc, port, uid)}
+    if not sockets:
+        return None
+    try:
+        with os.scandir(proc) as entries:
+            pids = [entry.name for entry in entries if entry.name.isascii() and entry.name.isdigit()]
+    except OSError:
+        return None
+    units = set()
+    for pid in pids:
+        try:
+            unit = _user_service((proc / pid / 'cgroup').read_text(encoding='utf-8', errors='replace'), uid)
+            if not unit or unit in units or not _EFANTAS_UNIT.fullmatch(unit):
+                continue
+            with os.scandir(proc / pid / 'fd') as descriptors:
+                links = [descriptor.path for descriptor in descriptors]
+        except OSError:  # gone, or another user's process
+            continue
+        for link in links:
+            try:
+                if os.readlink(link) in sockets:
+                    units.add(unit)
+                    break
+            except OSError:
+                continue
+    return {'unit': units.pop(), 'origin': origin.rstrip('/')} if len(units) == 1 else None
 
 
 def _ui(key, fallback, values=None, locale=None):
     return _locale.text('lifecycle.native.' + key, values, locale=locale, fallback=fallback)
+
+
+# Why the close question cannot stop a server (LifecycleClient._close_server): lifecycle.native.close_with_server_<reason>.
+_SERVER_REASONS = {
+    'none': 'No server is connected.',
+    'remote': 'The connected server runs on another device. It cannot be stopped from here.',
+    'unknown': 'Could not find an analysis server on this PC that the app can stop.',
+}
 
 
 class LifecycleClient(QObject):
@@ -39,6 +207,15 @@ class LifecycleClient(QObject):
         self.dialog = None
         self.photo_dialog = None
         self.local_llm_dialog = None
+        self.close_dialog = None
+        # Injected in tests: installation receipts, the command runner for stopping this PC's server and the /proc root
+        # that finds a server started outside the installation manager (listening_user_unit).
+        self.receipts = None
+        self.run_command = None
+        self.proc_root = None
+        # Set by the window while it handles a close event. Qt ignores a close() made then, so an exit decided during
+        # that event finishes on the next turn of the event loop (finish_exit).
+        self.in_close_event = False
         self.photo_exit_target = None
         self.photo_session_target = None
         self.photo_exit_pending = False
@@ -241,7 +418,12 @@ class LifecycleClient(QObject):
         back = QPushButton(ui('back', 'Go back')); back.setObjectName('lifecycle-back')
         back.setDefault(True); back.clicked.connect(dialog.reject); layout.addWidget(back)
         dialog.finished.connect(self.dismissed)
-        self.refresh(); _inline.present_dialog(dialog, self.window); back.setFocus()
+        self.refresh()
+        if exiting:
+            # Exiting decides about the whole app: ask in a small window over it, not in place of the workspace.
+            _inline.present_window(dialog, self.window, focus=back)
+        else:
+            _inline.present_dialog(dialog, self.window); back.setFocus()
 
     @Slot(int)
     def dismissed(self, _):
@@ -268,15 +450,245 @@ class LifecycleClient(QObject):
             self.photo_dialog.raise_()
             self.photo_dialog.activateWindow()
             return
-        if photo and ((photo.get('run') or {}).get('state') in ('queued', 'preparing', 'running', 'cancelling')
-                      or self._other_active_photo_runs(photo) or self._capture_active(photo)
-                      or self._quick_active(photo)
-                      or photo.get('session_uncertain') or photo.get('pending_command') or photo.get('busy')):
+        if self._photo_needs_review(photo):
             self._show_photo_exit(photo)
             return
         if not self.snapshot()['active'] and not self.window.connection_blocker():
             self.finish_exit(); return
         self._dialog(True)
+
+    def _photo_needs_review(self, photo):
+        return bool(photo and ((photo.get('run') or {}).get('state') in ('queued', 'preparing', 'running', 'cancelling')
+                               or self._other_active_photo_runs(photo) or self._capture_active(photo)
+                               or self._quick_active(photo)
+                               or photo.get('session_uncertain') or photo.get('pending_command') or photo.get('busy')))
+
+    def _work_needs_review(self):
+        """Whatever requestExit would review first: running work, an open review, or a connection step."""
+        local_llm = getattr(self.window, 'local_llm_client', None)
+        if (local_llm and local_llm.blocker()) or self.photo_dialog or self.local_llm_dialog or self.dialog:
+            return True
+        if self._photo_needs_review(self._photo_state()):
+            return True
+        return bool(self.snapshot()['active'] or self.window.connection_blocker())
+
+    @Slot()
+    def requestClose(self):
+        """The window's close button. Running work keeps its own review (requestExit). With nothing running it
+        offers, in a small window of its own, to minimize, to close the app only, or also to stop this PC's analysis
+        server (disabled, with the reason, when there is none the app may stop), unless the user saved a choice for the
+        close button (minimize or close; stopping the server is offered only by the question)."""
+        if self.closed: return
+        if self.close_dialog:
+            self._show_window()
+            self.close_dialog.raise_()
+            self.close_dialog.activateWindow()
+            return
+        if self._work_needs_review():
+            self._show_window()
+            self.requestExit()
+            return
+        action = getattr(getattr(self.window, 'desktop_settings', None), 'close_action', '')
+        if action == 'minimize':
+            self.window.showMinimized()
+            return
+        if action == 'quit':
+            self.finish_exit()
+            return
+        self._show_window()
+        self._show_close_choice()
+
+    def _show_window(self):
+        """A close from the taskbar or dock can reach a minimized window: restore it (a maximized one stays maximized)
+        and bring it forward, so the question asked inside it is seen."""
+        window = self.window
+        if window.isMinimized():
+            window.setWindowState((window.windowState() & ~Qt.WindowState.WindowMinimized) | Qt.WindowState.WindowActive)
+        window.raise_()
+        window.activateWindow()
+
+    def _close_server(self):
+        """(server, reason): this PC's analysis server the close question may stop, or why it cannot.
+
+        The server comes from the installation records (source 'installed': the installation manager's unit, which
+        starts again at sign-in) or else from the process listening on the connection's port (source 'detected':
+        listening_user_unit, such as a developer server). reason is '' with a server, otherwise 'none' (no server
+        connection), 'remote' (a server on another device, also through an SSH or existing tunnel) or 'unknown' (this
+        PC's address, but no server the app may stop)."""
+        origin = getattr(self.api, 'origin', None) if self.api else None
+        if not isinstance(origin, str) or not origin.strip():
+            return None, 'none'
+        transport = getattr(self.window, 'connection_transport', None)
+        tunnel = getattr(transport, 'origin', None) if transport else None
+        profile = getattr(self.window, 'connection_profile', None)
+        method = profile.get('method') if isinstance(profile, dict) else None
+        if (method == 'ssh' or (tunnel and origin.rstrip('/') == str(tunnel).rstrip('/'))
+                or not loopback_origin(origin)):
+            return None, 'remote'
+        try:
+            receipts = self.receipts() if self.receipts else _installation().receipts()
+        except Exception:  # A broken installation record must not block closing the app.
+            receipts = []
+        server = local_server_unit(origin, receipts, tunnel)
+        if server:
+            return dict(server, source='installed'), ''
+        try:
+            server = listening_user_unit(origin, tunnel, self.proc_root)
+        except Exception:  # Nor may an unreadable process table.
+            server = None
+        if server:
+            return dict(server, source='detected'), ''
+        # An existing tunnel's local port leads to another device when no server of this PC listens there.
+        return None, 'remote' if method == 'forwarded' else 'unknown'
+
+    def _stop_local_server(self, server):
+        """'stopped', 'failed', or 'stopping' when systemctl stopped waiting for the stop job (systemd keeps the job).
+        Runs on a worker thread (_show_close_choice): it only runs the commands."""
+        run = self.run_command or (lambda args: subprocess.run(args, capture_output=True, text=True, timeout=20))
+        try:
+            loaded = run(['systemctl', '--user', 'show', server['unit'], '--property=LoadState', '--value'])
+            if loaded.returncode != 0 or (loaded.stdout or '').strip() != 'loaded':
+                return 'failed'
+        except (OSError, subprocess.SubprocessError):
+            return 'failed'
+        try:
+            return 'stopped' if run(['systemctl', '--user', 'stop', server['unit']]).returncode == 0 else 'failed'
+        except subprocess.TimeoutExpired:
+            return 'stopping'
+        except (OSError, subprocess.SubprocessError):
+            return 'failed'
+
+    def _show_close_choice(self):
+        language = _locale.language()
+        def ui(key, fallback, values=None): return _ui(key, fallback, values, locale=language)
+        server, reason = self._close_server()
+        dialog = self.close_dialog = QDialog(self.window)
+        dialog.setProperty('efantas_language', language)
+        dialog.setObjectName('close-choice-dialog')
+        dialog.setWindowTitle(ui('close_title', 'Close the app'))
+        layout = QVBoxLayout(dialog)
+        # This PC's screen forwarding is not reviewed as running work, yet closing the app stops it: say that instead of
+        # "No work is running".
+        capture = getattr(getattr(self.window, 'source_client', None), 'capture', None)
+        if capture and capture.active:
+            capture_note = QLabel(ui('screen_capture_note', 'Screen capture is active. Exiting the app also stops sending the screen. Minimize the app to keep analyzing.'))
+            capture_note.setObjectName('close-choice-capture-note')
+            capture_note.setWordWrap(True)
+            layout.addWidget(capture_note)
+            detail = QLabel(ui('close_detail_local_capture', 'Closing the app does not stop the analysis server on this PC. It keeps running for other connections.') if server
+                            else ui('close_detail_capture', 'Closing the app does not stop the analysis server. It keeps running separately.'))
+        else:
+            detail = QLabel(ui('close_detail_local', 'No work is running. Closing the app does not stop the analysis server on this PC. It keeps running for other connections.') if server
+                            else ui('close_detail', 'No work is running. Closing the app does not stop the analysis server. It keeps running separately.'))
+        detail.setObjectName('close-choice-detail')
+        detail.setWordWrap(True)
+        detail.setMinimumWidth(420)
+        layout.addWidget(detail)
+        minimize = QPushButton(ui('close_minimize', 'Minimize'))
+        minimize.setObjectName('close-choice-minimize')
+        layout.addWidget(minimize)
+        app_only = QPushButton(ui('close_app_only', 'Close the app only'))
+        app_only.setObjectName('close-choice-app')
+        layout.addWidget(app_only)
+        # Always offered, so that it can be found; enabled only for a server of this PC the app may stop, otherwise
+        # the line under it says why.
+        stop = QPushButton(ui('close_with_server', 'Close the app and stop this PC’s analysis server'))
+        stop.setObjectName('close-choice-server')
+        layout.addWidget(stop)
+        if server and server.get('source') == 'installed':
+            stop.setToolTip(ui('close_with_server_tip', 'Stops the analysis server installed on this PC. Other apps and connections lose it too. It starts again the next time you sign in to this PC.'))
+        elif server:
+            # Found by its listening port: whether it starts again by itself is its own setting.
+            stop.setToolTip(ui('close_with_server_tip_detected', 'Stops the analysis server that runs on this PC as the service {unit}. Other apps and connections lose it too. Whether it starts again depends on the service’s own settings.',
+                               {'unit': server['unit']}))
+        else:
+            stop.setEnabled(False)
+            why = QLabel(ui('close_with_server_' + reason, _SERVER_REASONS[reason]))
+            why.setObjectName('close-choice-server-reason')
+            why.setProperty('efantasRole', 'muted')
+            why.setTextFormat(Qt.TextFormat.PlainText)
+            why.setWordWrap(True)
+            stop.setToolTip(why.text())
+            stop.setAccessibleDescription(why.text())
+            layout.addWidget(why)
+        remember = QCheckBox(ui('close_remember', 'Do not ask again when I close the window'))
+        remember.setObjectName('close-choice-remember')
+        remember.setToolTip(ui('close_remember_tip', 'Remembers Minimize or Close the app only. Change it in App settings under Closing the window.'))
+        layout.addWidget(remember)
+        status = QLabel('')
+        status.setObjectName('close-choice-status')
+        status.setWordWrap(True)
+        status.hide()
+        layout.addWidget(status)
+        back = QPushButton(ui('back', 'Go back'))
+        back.setObjectName('close-choice-back')
+        back.setDefault(True)
+        back.clicked.connect(dialog.reject)
+        layout.addWidget(back)
+        def remembered(checked):
+            stop.setEnabled(bool(server) and not checked)
+        remember.toggled.connect(remembered)
+        def choose(action):
+            if remember.isChecked():
+                try:
+                    self.window.desktop_settings.save(close_action=action)
+                    client = getattr(self.window, 'settings_client', None)
+                    if client: client.publish()
+                except (OSError, ValueError, AttributeError):
+                    status.setText(ui('close_remember_failed', 'Could not save this choice. Nothing was changed.'))
+                    status.show()
+                    return
+            dialog.accept()
+            if action == 'minimize': self.window.showMinimized()
+            else: self.finish_exit()
+        minimize.clicked.connect(lambda: choose('minimize'))
+        app_only.clicked.connect(lambda: choose('quit'))
+        if server:
+            def stop_server():
+                # systemctl waits for the stop job (at least the server's graceful shutdown): wait off the GUI thread,
+                # so the window keeps drawing and says what it is waiting for.
+                for choice in (minimize, app_only, stop, remember):
+                    choice.setEnabled(False)
+                status.setText(ui('close_server_stopping', 'Stopping the analysis server on this PC…'))
+                status.show()
+                outcome = []
+                def work():
+                    try:
+                        outcome.append(self._stop_local_server(server))
+                    except Exception:  # An injected runner's own error must not leave the question waiting.
+                        outcome.append('failed')
+                worker = threading.Thread(target=work, name='efantas-stop-local-server', daemon=True)
+                poll = QTimer(dialog)
+                poll.setInterval(100)
+                def finished():
+                    if self.close_dialog is not dialog:
+                        # Go back (or the app closing) dropped the question while the stop ran: no later, surprising exit.
+                        poll.stop()
+                        return
+                    if worker.is_alive():
+                        return
+                    poll.stop()
+                    poll.deleteLater()
+                    if outcome == ['stopped']:
+                        dialog.accept()
+                        self.finish_exit()
+                        return
+                    status.setText(ui('close_server_pending', 'The analysis server on this PC is still stopping. The app stays open.')
+                                   if outcome == ['stopping'] else
+                                   ui('close_server_failed', 'Could not stop the analysis server on this PC. The app stays open.'))
+                    for choice in (minimize, app_only, remember):
+                        choice.setEnabled(True)
+                    stop.setEnabled(not remember.isChecked())
+                poll.timeout.connect(finished)
+                worker.start()
+                poll.start()
+            stop.clicked.connect(stop_server)
+        def dismissed(_):
+            self.close_dialog = None
+            dialog.deleteLater()
+        dialog.finished.connect(dismissed)
+        # A small window over the app: the question does not take the workspace's place.
+        _inline.present_window(dialog, self.window, focus=back)
 
     def _show_local_llm_exit(self):
         if self.local_llm_dialog:
@@ -303,6 +715,7 @@ class LifecycleClient(QObject):
         only.clicked.connect(lambda: self._exit_only())
         layout.addWidget(only)
         back = QPushButton(ui('back', 'Go back'))
+        back.setObjectName('local-llm-exit-back')
         back.setDefault(True)
         back.clicked.connect(dialog.reject)
         layout.addWidget(back)
@@ -310,8 +723,7 @@ class LifecycleClient(QObject):
             self.local_llm_dialog = None
             dialog.deleteLater()
         dialog.finished.connect(dismissed)
-        _inline.present_dialog(dialog, self.window)
-        back.setFocus()
+        _inline.present_window(dialog, self.window, focus=back)
 
     def _photo_state(self):
         client = getattr(self.window, 'photo_tasks', None)
@@ -386,11 +798,14 @@ class LifecycleClient(QObject):
         exit_only.clicked.connect(lambda: self._exit_only())
         layout.addWidget(exit_only)
         back = QPushButton(ui('back', 'Go back'))
+        back.setObjectName('photo-exit-back')
         back.clicked.connect(dialog.reject)
         layout.addWidget(back)
         dialog.finished.connect(lambda result: self._photo_dismissed(result))
         self._update_photo_exit(state)
-        _inline.present_dialog(dialog, self.window)
+        # Go back becomes the default and takes focus: in a window of its own, Enter would otherwise press the first
+        # button, which stops the analysis.
+        _inline.present_window(dialog, self.window, focus=back)
 
     def _photo_dismissed(self, _):
         dialog, self.photo_dialog = self.photo_dialog, None
@@ -550,15 +965,23 @@ class LifecycleClient(QObject):
         if result == QMessageBox.StandardButton.Yes: self.finish_exit()
 
     def finish_exit(self):
+        if self.in_close_event:
+            # Qt ignores a close() made while the window handles its close event (the window's close button, Alt+F4,
+            # the taskbar): close on the next turn of the event loop, after that event.
+            QTimer.singleShot(0, self.finish_exit)
+            return
         setup=getattr(self.window,'setup_client',None)
         if setup and setup.phase=='installing':
             self._message('setup_installing', _copy('lifecycle.native.setup_installing', 'The analysis environment is being prepared. You can exit the app when preparation is complete.'));self.refresh();return
         self.window.exit_approved = True
-        self.window.close()
+        if not self.window.close() or self.window.isVisible():
+            # The window did not close: an approval left behind would let the next close skip the work review.
+            self.window.exit_approved = False
 
     def close(self):
         self.closed = True; self.timer.stop()
         if self.local_llm_dialog: self.local_llm_dialog.reject()
         if self.photo_dialog: self.photo_dialog.reject()
         if self.dialog: self.dialog.reject()
+        if self.close_dialog: self.close_dialog.reject()
         self._release()

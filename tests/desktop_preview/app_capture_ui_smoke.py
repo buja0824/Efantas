@@ -1,4 +1,4 @@
-"""Full Qt app: inline capture, crop, consent and cross-page stop (synthetic only)."""
+"""Full Qt app: inline capture, process blocks, crop (also in the enlarged view), consent and cross-page stop (synthetic only)."""
 from __future__ import annotations
 
 from qt_test_isolation import korean_profile
@@ -18,6 +18,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
+from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QColor, QGuiApplication, QImage
 from PySide6.QtMultimedia import QScreenCapture
 from PySide6.QtTest import QTest
@@ -138,6 +139,101 @@ def main():
             check(role + ' capture pane stays in viewport', js('const panel=document.querySelector(".ac-panel"),r=panel.getBoundingClientRect();return EfantasDesktop.workspace.snapshot().mode==='+json.dumps(role)+'&&!!panel&&r.right<=innerWidth+1&&document.body.scrollWidth<=innerWidth+1'))
         js('document.querySelector(".ac-panel").scrollIntoView({block:"start"});return true')
         QTest.qWait(80); window.view.grab().save(str(out / 'synthetic-local-preview-1440.png'))
+        # Process blocks: order, level and done marks follow the capture; a source, its first frame and a region are done.
+        blocks = js('return [...document.querySelectorAll(".ac-panel [data-ac-step]")].map(b=>{const r=b.getBoundingClientRect();return {name:b.dataset.acStep,order:b.querySelector(".ps-order")?.textContent,level:b.dataset.psLevel,state:b.dataset.psState,current:b.dataset.psCurrent==="true",x:Math.round(r.left),top:Math.round(r.top),bottom:Math.round(r.bottom)}})')
+        by = {row['name']: row for row in blocks}
+        check('capture blocks show their order, level and done marks', [row['name'] for row in blocks] == ['source', 'preview', 'region', 'options', 'consent', 'start']
+              and [row['order'] for row in blocks] == ['1', '2', '3', '4', '5', '6'] and [row['level'] for row in blocks] == ['required', 'recommended', 'optional', 'optional', 'required', 'required']
+              and [row['state'] for row in blocks] == ['done', 'done', 'done', 'none', 'todo', 'todo'] and [row['name'] for row in blocks if row['current']] == ['consent'])
+        # Block 1 sits beside blocks 2 and 3 while the panel has room for both; a panel with at most 820px of content
+        # (app-capture.css) stacks them in order. Blocks 4 to 6 follow below either way. At 1440 the side panes leave
+        # about 660px, at 1800 about 860px.
+        def arrangement(size):
+            window.resize(size, 960); QTest.qWait(300)
+            row = js('const p=document.querySelector(".ac-panel"),s=getComputedStyle(p);return {width:p.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),'
+                     'blocks:[...document.querySelectorAll(".ac-panel [data-ac-step]")].map(b=>{const r=b.getBoundingClientRect();return {name:b.dataset.acStep,x:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom)}})}')
+            at = {b['name']: b for b in row['blocks']}
+            below = max(at['source']['bottom'], at['region']['bottom']) <= at['options']['top'] < at['consent']['top'] < at['start']['top']
+            beside = (at['source']['right'] <= at['preview']['x'] == at['region']['x'] and at['source']['top'] == at['preview']['top']
+                      and at['preview']['bottom'] <= at['region']['top'])
+            stacked = (at['source']['x'] == at['preview']['x'] == at['region']['x'] and at['source']['bottom'] <= at['preview']['top']
+                       and at['preview']['bottom'] <= at['region']['top'])
+            print('capture panel at', size, json.dumps(row), flush=True)
+            return {'width': row['width'], 'beside': beside and below, 'stacked': stacked and below}
+        narrow, wide = arrangement(1440), arrangement(1800)
+        window.resize(1440, 960); QTest.qWait(300)
+        check('a narrow capture panel stacks blocks 1 to 3 in order, and blocks 4 to 6 follow below', narrow['width'] <= 820 and narrow['stacked'] and not narrow['beside'])
+        check('a wide capture panel puts block 1 beside blocks 2 and 3, and blocks 4 to 6 follow below', wide['width'] > 820 and wide['beside'] and not wide['stacked'])
+        receiver = window.view.focusProxy() or window.view
+        def point(selector, fx=.5, fy=.5):
+            # CSS pixels of the page to the view's own coordinates.
+            r = js('const r=document.querySelector(' + json.dumps(selector) + ').getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}')
+            zoom = window.view.zoomFactor()
+            return QPoint(round((r['x'] + r['w'] * fx) * zoom), round((r['y'] + r['h'] * fy) * zoom))
+        def tip_for(selector, host):
+            # A real pointer over the icon; a tip still shown for another icon is put away first.
+            js('EfantasProcessSteps.hide();return true')
+            QTest.mouseMove(receiver, point(selector))
+            shown = ('const t=document.querySelector("#process-step-tip"),i=document.querySelector(' + json.dumps(selector) + ');if(!t||t.hidden)return false;const r=t.getBoundingClientRect();'
+                     'return t.textContent===i.getAttribute("data-ps-tip")&&t.textContent.length>0&&t.parentNode===document.querySelector(' + json.dumps(host) + ')&&r.width>0&&r.height>0&&r.right<=innerWidth&&r.bottom<=innerHeight')
+            try: wait(lambda: js(shown), 5)
+            except AssertionError: return False
+            return True
+        js('document.querySelector(".ac-panel [data-ac-step=region]").scrollIntoView({block:"center"});return true'); QTest.qWait(120)
+        check('hovering a level icon explains it', tip_for('.ac-panel [data-ac-step=region] .ps-icon[data-ps-icon=optional]', 'body'))
+        # The enlarged view chooses the region too: a real drag on the picture, measured on the picture as drawn now.
+        click('#app-capture-consent')
+        click('.ac-panel .ac-view-region')
+        wait(lambda: js('const d=document.querySelector("#image-viewer");return !!d&&d.open&&d.querySelector(".iv-image").naturalWidth>0'))
+        QTest.qWait(150)
+        check('the region view opens ready to select, with the region in use and the block 3 marks', js(
+            'const d=document.querySelector("#image-viewer"),b=d.querySelector(".iv-region-box");'
+            'return d.querySelector("[data-iv-action=region]").getAttribute("aria-pressed")==="true"&&!d.querySelector(".iv-region-tools").hidden&&d.querySelector(".iv-stage").classList.contains("iv-region-mode")'
+            '&&!b.hidden&&[b.style.left,b.style.top,b.style.width,b.style.height].join()==="0%,0%,50%,100%"&&d.querySelector(".iv-region-step .ps-order")?.textContent==="3"'
+            '&&!!d.querySelector(".iv-region-step [data-ps-icon=done]")&&d.querySelector(".iv-help").hidden&&!d.querySelector(".iv-region-help").hidden'))
+        check('the level icon explains itself inside the enlarged view', tip_for('#image-viewer .iv-region-step .ps-icon[data-ps-icon=optional]', '#image-viewer'))
+        QTest.qWait(300); window.view.grab().save(str(out / 'region-view-tip-1440.png'))
+        def drag(selector, start, end, release=True):
+            QTest.mousePress(receiver, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, point(selector, *start))
+            QTest.mouseMove(receiver, point(selector, *end), 60); QTest.qWait(60)
+            if release: QTest.mouseRelease(receiver, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, point(selector, *end))
+        def chosen(expected, revision):
+            wait(lambda: capture.state['revision'] > revision and capture.state['region'] is not None)
+            wait(lambda: js('return EfantasAppCapture.snapshot().revision===' + str(capture.state['revision'])))
+            QTest.qWait(80)
+            drawn = js('const i=document.querySelector("#image-viewer .iv-image").getBoundingClientRect(),b=document.querySelector("#image-viewer .iv-region-box"),r=b.getBoundingClientRect();'
+                       'return {box:[(r.left-i.left)/i.width,(r.top-i.top)/i.height,r.width/i.width,r.height/i.height],draft:b.hasAttribute("data-iv-draft")}')
+            return {'native': capture.state['region'], 'drawn': drawn, 'ok': all(abs(a - b) < .02 for a, b in zip(capture.state['region'], expected))
+                    and all(abs(a - b) < .02 for a, b in zip(drawn['box'], expected)) and not drawn['draft']}
+        revision = capture.state['revision']
+        drag('#image-viewer .iv-image', (.3, .3), (.8, .8))
+        result = chosen([.3, .3, .5, .5], revision)
+        check('a drag in the enlarged view sets that region, drawn over the picture', result['ok'])
+        QTest.qWait(300); window.view.grab().save(str(out / 'region-view-1440.png'))
+        check('a region from the enlarged view asks for consent again', js('return !document.querySelector("#app-capture-consent").checked&&document.querySelector("[data-app-capture-action=start]").disabled&&document.querySelector(".ac-panel [data-ac-step=region]").dataset.psState==="done"'))
+        # Zoomed in and scrolled: the drag still measures fractions of the whole picture and the box follows.
+        QTest.keyClicks(receiver, '+'); QTest.keyClicks(receiver, '+'); QTest.qWait(120)
+        js('const s=document.querySelector("#image-viewer .iv-stage");s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=(s.scrollHeight-s.clientHeight)/2;return true'); QTest.qWait(120)
+        revision = capture.state['revision']
+        drag('#image-viewer .iv-image', (.4, .45), (.6, .65))
+        result = chosen([.4, .45, .2, .2], revision)
+        check('after zooming and scrolling, a drag still chooses fractions of the whole picture', result['ok'] and js('return document.querySelector("#image-viewer .iv-zoom").textContent!==""&&document.querySelector("#image-viewer [data-iv-action=fit]").getAttribute("aria-pressed")==="false"'))
+        # Esc during a drag cancels only that drag; the next Esc closes the view.
+        QTest.keyClicks(receiver, '0'); QTest.qWait(120)
+        revision = capture.state['revision']
+        drag('#image-viewer .iv-image', (.1, .1), (.9, .9), release=False)
+        # The page sees the move a moment later: wait until the drag draws its own dashed rectangle.
+        wait(lambda: js('const b=document.querySelector("#image-viewer .iv-region-box");return !b.hidden&&b.hasAttribute("data-iv-draft")&&Math.abs(parseFloat(b.style.left)-10)<2&&Math.abs(parseFloat(b.style.width)-80)<2'))
+        release = point('#image-viewer .iv-image', .9, .9)
+        QTest.keyClick(receiver, Qt.Key.Key_Escape); QTest.qWait(150)
+        QTest.mouseRelease(receiver, Qt.MouseButton.LeftButton, Qt.KeyboardModifier.NoModifier, release); QTest.qWait(250)
+        check('Esc during a drag cancels only that drag', capture.state['revision'] == revision and js(
+            'const d=document.querySelector("#image-viewer"),b=d?.querySelector(".iv-region-box");return !!d&&d.open&&!b.hidden&&!b.hasAttribute("data-iv-draft")&&Math.abs(parseFloat(b.style.left)-40)<2&&Math.abs(parseFloat(b.style.width)-20)<2'))
+        QTest.keyClick(receiver, Qt.Key.Key_Escape)
+        wait(lambda: js('return !document.querySelector("#image-viewer")'))
+        check('the next Esc closes the view and focus returns to its button', js('return document.activeElement?.matches(".ac-panel .ac-view-region")===true'))
+        js('document.querySelector(".ac-panel [data-ac-step=start]").scrollIntoView({block:"end"});return true'); QTest.qWait(120)
+        window.view.grab().save(str(out / 'capture-blocks-below-1440.png'))
         click('#app-capture-consent')
         check('fresh consent enables capture', js('return !document.querySelector("[data-app-capture-action=start]").disabled'))
         click('[data-app-capture-action="start"]')

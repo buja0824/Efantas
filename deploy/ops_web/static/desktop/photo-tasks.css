@@ -265,3 +265,27 @@ body[data-workbench-shell=ready] #main .photo-tasks.pt-focused-view .pt-connecti
 .pt-stream-option[data-stream-current] { border-color: var(--wb-brand, #146c56); }
 .photo-tasks .pt-stream-option button { max-width: 100%; margin-block: 0 0.4rem; }
 .photo-tasks .pt-stream-option p { margin: 0; line-height: 1.65; color: var(--wb-text-secondary, #425c4c); }
+/* Live-input run mode (one scene analysed once, or a timed watch answered once) and the re-run control. */
+.pt-badge.pt-run-mode { border-color: #a9c7d3; background: #e8f3f8; color: #245f77; }
+body[data-workbench-shell=ready] #main .pt-badge.pt-run-mode { border-color: var(--wb-info-border); background: var(--wb-info-bg); color: var(--wb-info); }
+.pt-rerun { margin: 12px 0 4px; }
+.photo-tasks .pt-rerun button { margin: 0; }
+.pt-rerun p { margin: 6px 0 0; }
+/* Process blocks inside the compose stages (process-steps.js): the shared order, level and done marks with less
+   framing and tighter spacing, so the long compose page stays short. The block's own controls keep their styles. */
+.photo-tasks .pt-stage .ps-block { margin: 0 0 8px; padding: 7px 10px 9px; }
+.photo-tasks .pt-stage .ps-block:last-child { margin-bottom: 0; }
+.photo-tasks .pt-stage .ps-head { margin-bottom: 4px; }
+.photo-tasks .pt-stage .pt-process-head-only { padding-bottom: 7px; }
+.photo-tasks .pt-stage .pt-process-head-only > .ps-head { margin-bottom: 0; }
+.photo-tasks .pt-stage .pt-process-head-only > .ps-body { display: none; }
+#main .photo-tasks .pt-stage .pt-process-title, .photo-tasks .pt-stage .pt-process-title { margin: 0; font-size: 14px; line-height: 1.5; font-weight: 650; }
+body[data-workbench-shell=ready] #main .photo-tasks .pt-stage .pt-process-title { font-size: var(--wb-font-panel); }
+/* A block's first and last parts add no outer space, except a field label, which keeps the shared breathing room
+   above it (typography.css). A picker or editor that fills a whole block drops its own frame, since the block
+   already frames it. */
+#main .photo-tasks .pt-stage .ps-body > :first-child:not(label[for]), .photo-tasks .pt-stage .ps-body > :first-child:not(label[for]) { margin-top: 0; }
+#main .photo-tasks .pt-stage .ps-body > :last-child, .photo-tasks .pt-stage .ps-body > :last-child { margin-bottom: 0; }
+.photo-tasks .pt-stage .ps-body > .pt-llm-picker:only-child { border: 0; padding: 0; }
+.photo-tasks .pt-stage .ps-body > .pt-llm-picker:only-child > legend { padding: 0; }
+body[data-workbench-shell=ready] #main .photo-tasks .pt-stage .ps-body > .pt-plan-editor:only-child, .photo-tasks .pt-stage .ps-body > .pt-plan-editor:only-child { border: 0; padding: 0; background: transparent; }

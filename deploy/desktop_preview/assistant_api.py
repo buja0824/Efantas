@@ -26,6 +26,8 @@ _help = module_from_spec(_help_spec)
 _help_spec.loader.exec_module(_help)
 # Seconds between quiet re-checks of server LLM settings after a check failed.
 SERVER_RECHECK_S = 30
+# Tabs of the LLM connection form: external API, local LLM, app status (MCP), how to connect.
+HELP_TAB = 3
 _server_spec = spec_from_file_location('efantas_server_llm', Path(__file__).with_name('server_llm.py'))
 _server = module_from_spec(_server_spec)
 _server_spec.loader.exec_module(_server)
@@ -172,8 +174,8 @@ class AssistantClient(QObject):
     def _server_sid(self):
         return (getattr(getattr(self.parent(), 'photo_tasks', None), 'state', {}) or {}).get('server_instance_id')
 
-    def _local_bound(self):
-        profile = self.local_profiles.get(self.purpose)
+    def _local_bound(self, purpose=None):
+        profile = self.local_profiles.get(purpose or self.purpose)
         known_sid = self._server_sid()
         return bool(profile and _local.valid_origin(self.origin) and self.server_api and self.server_api.running
                     and getattr(self.server_api, 'transport_available', True)
@@ -366,6 +368,18 @@ class AssistantClient(QObject):
     def refresh(self):
         self.publish()
 
+    def chat_status_text(self, locale=None):
+        """One line for the app's chat assistant, next to the server's request-interpretation status."""
+        tr = lambda key, values=None: _locale.text(key, values, locale=locale)
+        if 'chat' in self.local_profiles:
+            # Filled only when configured() would hold for chat: bound to this server and its local model available.
+            usable = self._local_bound('chat') and _local.available(self.local_state)
+            return tr('native.llm_connection.chat_status_local' if usable else 'native.llm_connection.chat_status_local_unavailable')
+        profile = self.profiles.get('chat') or {}
+        if profile.get('provider') in self.protocol.PROVIDERS and profile.get('model'):
+            return tr('native.llm_connection.chat_status_on', {'provider': self.protocol.PROVIDERS[profile['provider']][0], 'model': str(profile['model'])[:120]})
+        return tr('native.llm_connection.chat_status_off')
+
     def server_text(self):
         return "\n".join([self.server_state['title'],self.server_state['message'],self.server_state.get('provider_text',''),self.server_state.get('source_label',''),*self.server_state.get('hints',[])])
 
@@ -373,6 +387,8 @@ class AssistantClient(QObject):
         if self.dialog and not self.closed:
             label = self.dialog.findChild(QLabel, 'server-llm-status')
             if label: label.setText(self.server_text())
+            chat_label = self.dialog.findChild(QLabel, 'chat-llm-status')
+            if chat_label: chat_label.setText(self.chat_status_text(self.dialog.property('efantas_language')))
             local_panel = self.dialog.findChild(QWidget, 'local-connection-panel')
             if local_panel:
                 local_panel.render_assistant()
@@ -448,7 +464,8 @@ class AssistantClient(QObject):
                 provider.addItem(title, ident)
             current = self.profiles[scope] or {}
             provider.setCurrentIndex(max(0, provider.findData(current.get('provider', 'openai'))))
-            model = QLineEdit(current.get('model', ''))
+            # A new connection starts from the provider's default model instead of an empty field.
+            model = QLineEdit(current.get('model', '') if current else _credentials.DEFAULT_MODELS.get(provider.currentData(), ''))
             model.setObjectName(scope+'-model')
             model.setMaxLength(120)
             model.setPlaceholderText(tr('native.llm_connection.model_placeholder'))
@@ -483,7 +500,7 @@ class AssistantClient(QObject):
                 c.blockSignals(True)
                 c.clear()
                 c.addItem(tr('native.llm_connection.known_model_placeholder'), None)
-                for ident, title in _compatibility.model_choices(model_records, p.currentData()):
+                for ident, title in _compatibility.model_choices(model_records, p.currentData(), default=_credentials.DEFAULT_MODELS.get(p.currentData()), details=True):
                     c.addItem(title, ident)
                 c.blockSignals(False)
                 update()
@@ -512,7 +529,8 @@ class AssistantClient(QObject):
                     return
                 try:
                     profile = _credentials.read_profile(filename, p.currentData())
-                    chosen_model = profile['model'] or m.text().strip()
+                    # A model the file names, else the one in the field; the provider's default only when both are empty.
+                    chosen_model = profile['model'] or m.text().strip() or _credentials.DEFAULT_MODELS.get(p.currentData(), '')
                     if chosen_model:
                         self._validate_profile(p.currentData(), chosen_model, profile['key'])
                     k.setText(profile['key'])
@@ -531,6 +549,16 @@ class AssistantClient(QObject):
         routing_note = QLabel(tr('native.llm_connection.routing_note'))
         routing_note.setWordWrap(True)
         layout.addWidget(routing_note)
+        chat_label = QLabel(self.chat_status_text(locale))
+        chat_label.setObjectName('chat-llm-status')
+        chat_label.setTextFormat(Qt.TextFormat.PlainText)
+        chat_label.setWordWrap(True)
+        layout.addWidget(chat_label)
+        server_heading = QLabel(tr('native.llm_connection.server_status_heading'))
+        server_heading.setObjectName('server-llm-heading')
+        server_heading.setWordWrap(True)
+        server_heading.setStyleSheet('font-weight:600;')
+        layout.addWidget(server_heading)
         server_label = QLabel(self.server_text())
         server_label.setObjectName('server-llm-status')
         server_label.setTextFormat(Qt.TextFormat.PlainText)
@@ -561,6 +589,44 @@ class AssistantClient(QObject):
         layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         mcp_scroll.setWidget(mcp_body)
         methods.addTab(mcp_scroll, tr('native.llm_connection.mcp_tab'))
+        help_scroll = QScrollArea()
+        help_scroll.setObjectName('llm-connection-help')
+        help_scroll.setWidgetResizable(True)
+        help_body = QWidget()
+        help_layout = QVBoxLayout(help_body)
+        help_layout.setContentsMargins(14, 10, 14, 14)
+        help_layout.setSpacing(10)
+        help_scroll.setWidget(help_body)
+        def help_text(key, name, *, heading=False):
+            label = QLabel(tr(key))
+            label.setObjectName(name)
+            label.setTextFormat(Qt.TextFormat.PlainText)
+            label.setWordWrap(True)
+            if heading:
+                label.setStyleSheet('font-weight:600;padding-top:6px;')
+            help_layout.addWidget(label)
+        def help_button(key, name, target):
+            button = QPushButton(tr(key))
+            button.setObjectName(name)
+            button.clicked.connect(target)
+            row = QHBoxLayout()
+            row.addWidget(button)
+            row.addStretch()
+            help_layout.addLayout(row)
+            return button
+        help_text('native.llm_connection.help_intro', 'llm-help-intro')
+        help_text('native.llm_connection.help_external_title', 'llm-help-external-title', heading=True)
+        help_text('native.llm_connection.help_external_steps', 'llm-help-external-steps')
+        help_button('native.llm_connection.help_open_external', 'llm-help-open-external', lambda: methods.setCurrentIndex(0))
+        help_button('native.llm_connection.server_configure', 'llm-help-server-configure', self.openServerSettings).setEnabled(bool(self.origin))
+        help_text('native.llm_connection.help_local_title', 'llm-help-local-title', heading=True)
+        help_text('native.llm_connection.help_local_steps', 'llm-help-local-steps')
+        help_button('native.llm_connection.help_open_local', 'llm-help-open-local', lambda: methods.setCurrentIndex(1))
+        help_text('native.llm_connection.help_mcp_title', 'llm-help-mcp-title', heading=True)
+        help_text('native.llm_connection.help_mcp_steps', 'llm-help-mcp-steps')
+        help_button('native.llm_connection.help_open_mcp', 'llm-help-open-mcp', lambda: methods.setCurrentIndex(2))
+        help_layout.addStretch(1)
+        methods.addTab(help_scroll, tr('native.llm_connection.help_tab'))
         self.refreshServer()
 
         def compact_label(text, name, *, muted=False):
@@ -716,7 +782,7 @@ class AssistantClient(QObject):
                     field.setText(path)
             pending, connect_when_ready = connect_when_ready, False
             if pending and paths:
-                accept()
+                save()
 
         def pick_folder():
             selected = _inline.get_existing_directory(dialog, tr('native.llm_connection.project_caption'))
@@ -727,10 +793,14 @@ class AssistantClient(QObject):
         discovery.changed.connect(setup_status.setText)
         discovery.finished.connect(discovered)
         def accept():
-            nonlocal connect_when_ready
-            if methods.currentIndex() == 1:
+            if methods.currentIndex() in (1, HELP_TAB):
                 dialog.accept()
                 return
+            save()
+
+        def save():
+            # Also finishes a Prepare that waited for MCP discovery, whatever tab the user opened meanwhile.
+            nonlocal connect_when_ready
             try:
                 profiles = {}
                 for scope, (provider, model, key) in fields_by_scope.items():
@@ -763,7 +833,7 @@ class AssistantClient(QObject):
             dialog.deleteLater()
         dialog.finished.connect(finished)
         def method_changed(index):
-            buttons.button(QDialogButtonBox.StandardButton.Ok).setText(tr('native.llm_connection.close') if index == 1 else tr('native.llm_connection.prepare'))
+            buttons.button(QDialogButtonBox.StandardButton.Ok).setText(tr('native.llm_connection.close') if index in (1, HELP_TAB) else tr('native.llm_connection.prepare'))
             if index == 1:
                 local_page.refresh_models()
         methods.currentChanged.connect(method_changed)

@@ -22,6 +22,8 @@
     ['help','[data-key="app-term-help"]','app','settings.help_heading','p2.shell.settings.aliases.help'],
     ['screen','[data-key="app-screen"]','app','settings.screen_heading','p2.shell.settings.aliases.screen'],
     ['motion','[data-key="app-motion"]','app','settings.motion_heading','p2.shell.settings.aliases.motion'],
+    ['close','[data-key="app-close"]','app','settings.close_heading','p2.shell.settings.aliases.close'],
+    ['live-hud','[data-key="app-live-hud"]','app','settings.live_hud_heading','p2.shell.settings.aliases.live-hud'],
     ['panels','[data-key="app-panels"]','app','settings.panels','p2.shell.settings.aliases.panels']
   ];
   const normalize=value=>String(value??'').normalize('NFKC').toLocaleLowerCase().trim();
@@ -64,10 +66,16 @@
     root.EfantasMotion?.setEnabled(state.motion);
     document.dispatchEvent(new Event('app-settings-changed'));
   }
+  // Live input display items are a renderer preference (live-hud.js), so the card works without the native bridge.
+  function liveHudCard() {
+    const hud=root.EfantasLiveHud;if(!hud)return '';
+    const p=hud.prefs();
+    return `<section class="panel app-settings-card" data-key="app-live-hud"><h2>${text('settings.live_hud_heading')}</h2><label class="settings-switch" for="app-live-hud-show"><span>${text('settings.live_hud_show')}<small>${text('settings.live_hud_detail')}</small></span><input id="app-live-hud-show" type="checkbox" role="switch" ${p.show?'checked':''}></label><fieldset class="live-hud-fields" ${p.show?'':'disabled'}><legend>${text('settings.live_hud_fields')}</legend>${hud.FIELDS.map(field=>`<label><input type="checkbox" data-live-hud-field="${esc(field)}" ${p.fields[field]?'checked':''}>${text('live_hud.'+field+'_option')}</label>`).join('')}</fieldset><p class="settings-note">${text('settings.live_hud_note')}</p></section>`;
+  }
   function receive(raw) {
     const value = JSON.parse(raw);
     Object.assign(state, { ready: true, pending: false, term_help: value.term_help === true,
-      term_help_delay: Number.isInteger(value.term_help_delay) ? value.term_help_delay : 1500, motion: value.motion !== false, language: ['ko','en'].includes(value.language) ? value.language : state.language, zoom: value.zoom, error: value.error || '', installation:value.installation, app_version:value.app_version, sllm_preferences:value.sllm_preferences });
+      term_help_delay: Number.isInteger(value.term_help_delay) ? value.term_help_delay : 1500, motion: value.motion !== false, language: ['ko','en'].includes(value.language) ? value.language : state.language, zoom: value.zoom, close_action: ['minimize','quit'].includes(value.close_action) ? value.close_action : '', error: value.error || '', installation:value.installation, app_version:value.app_version, sllm_preferences:value.sllm_preferences });
     publish();
   }
   function update(value) {
@@ -105,6 +113,8 @@
       </section>
       ${bridge ? `<section class="panel app-settings-card" data-key="app-screen"><h2>${text('settings.screen_heading')}</h2><label class="settings-zoom" for="app-zoom">${text('settings.zoom')}<select id="app-zoom" ${disabled}>${Array.from(new Set([70,80,90,100,110,120,130,140,150,state.zoom])).sort((a,b)=>a-b).map(v=>`<option value="${v}" ${v===state.zoom?'selected':''}>${v}%</option>`).join('')}</select></label></section>` : ''}
       <section class="panel app-settings-card" data-key="app-motion"><h2>${text('settings.motion_heading')}</h2><label class="settings-switch" for="app-motion-enabled"><span>${text('settings.motion_enable')}<small>${text('settings.motion_detail')}</small></span><input id="app-motion-enabled" type="checkbox" role="switch" ${state.motion?'checked':''} ${disabled}></label><p class="settings-note">${text('settings.motion_note')}</p></section>
+      ${bridge ? `<section class="panel app-settings-card" data-key="app-close"><h2>${text('settings.close_heading')}</h2><label class="settings-zoom" for="app-close-action">${text('settings.close_action')}<select id="app-close-action" ${disabled}>${['ask','minimize','quit'].map(v=>`<option value="${v}" ${v===(state.close_action||'ask')?'selected':''}>${text('settings.close_'+v)}</option>`).join('')}</select></label><p class="settings-note">${text('settings.close_note')}</p></section>` : ''}
+      ${liveHudCard()}
       <section class="panel app-settings-card" data-key="app-panels"><h2>${text('settings.panels')}</h2><p class="panel-layout-note">${text('settings.panels_note')}<br>${text('settings.panels_keyboard')}</p><button type="button" class="button secondary-button" data-reset-panel-layout>${text('settings.panels_reset')}</button></section>
       <p id="app-settings-status" class="settings-note" role="status">${esc(state.error || t(!state.ready?'settings.loading':state.pending?'settings.saving':'settings.saved'))}</p>`;
   }
@@ -120,6 +130,9 @@
     if (event.target.id === 'term-help-delay' && event.target.checkValidity()) update({term_help_delay: Math.round(Number(event.target.value)*1000)});
     if (event.target.id === 'app-zoom' && bridge) update({zoom: Number(event.target.value)});
     if (event.target.id === 'app-motion-enabled') update({motion: event.target.checked});
+    if (event.target.id === 'app-live-hud-show' && root.EfantasLiveHud) { root.EfantasLiveHud.setPrefs({...root.EfantasLiveHud.prefs(), show: event.target.checked}); document.dispatchEvent(new Event('app-settings-changed')); }
+    if (event.target.matches?.('[data-live-hud-field]') && root.EfantasLiveHud?.FIELDS.includes(event.target.dataset.liveHudField)) { const p = root.EfantasLiveHud.prefs(); root.EfantasLiveHud.setPrefs({...p, fields: {...p.fields, [event.target.dataset.liveHudField]: event.target.checked}}); }
+    if (event.target.id === 'app-close-action' && bridge && ['ask','minimize','quit'].includes(event.target.value)) update({close_action: event.target.value === 'ask' ? '' : event.target.value});
   });
   document.addEventListener('input',event=>{if(event.target.id==='settings-query'){query=event.target.value.slice(0,200);applyFilter();}});
   document.addEventListener('click',event=>{if(event.target.closest('[data-settings-clear]')){query='';scope='all';const input=document.querySelector('#settings-query'),select=document.querySelector('#settings-scope');if(input){input.value='';select.value='all';applyFilter();input.focus({preventScroll:true});}}});
