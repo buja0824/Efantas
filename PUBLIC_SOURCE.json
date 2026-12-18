@@ -1,10 +1,10 @@
 {
  "schema": 1,
  "kind": "efantas-public-source",
- "source_commit": "7b1207be3b4fa8366e4938405dd8914617680532",
- "source_time": "2026-12-16T09:01:08Z",
+ "source_commit": "ce79f4654d107f85c6b0cb4da0150dd309f215a1",
+ "source_time": "2026-12-18T18:43:43Z",
  "file_count": 1565,
- "tree_sha256": "6ebd3feee2e2e614d63a70f60d8b31cea5dd5a695b0d2b686d856850bb095717",
+ "tree_sha256": "ddeac9e78499de7a1534534ad4e4e9784c6e5012980993e34749e144127f0275",
  "checked": {
   "tool": "public_export",
   "strict": true,
@@ -100,20 +100,20 @@
   },
   {
    "path": "README.ja.md",
-   "sha256": "9bb092f04d792d012f1f46e34dac6e7a75c12d9187cdeb755858934e928591cf",
-   "size": 11516,
+   "sha256": "a1d530dee92fdd86cd51be051bd511e9d6a57909adc06e6e89348aac854363b1",
+   "size": 10505,
    "mode": "644"
   },
   {
    "path": "README.ko.md",
-   "sha256": "a84d216da7b00bd8e94abd6e2043e0a391d061c884fde69f98c08378d19e3f05",
-   "size": 10441,
+   "sha256": "80d01e2d36b7c5778a40a1f553c6a3e5735cb200f2bc47ac887ed8c582c60372",
+   "size": 9698,
    "mode": "644"
   },
   {
    "path": "README.md",
-   "sha256": "35368ee9d981564722f08c8959addf0d0b892eb1526381a104e4c5586ce32295",
-   "size": 9339,
+   "sha256": "5c5ae7cbac53c996601c541c7220f9dadca7b8656b806ff33ab7723196db7b4d",
+   "size": 8601,
    "mode": "644"
   },
   {

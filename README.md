@@ -4,7 +4,7 @@
 
 <h1>Efantas</h1>
 
-<p><strong>Natural-language image and video analysis: an LLM drafts the plan, you review it, and CV models run it on your own GPU.</strong></p>
+<p><strong>Natural-language image and video analysis.</strong><br>An LLM drafts the plan, you review it, and CV models run it on your own GPU.</p>
 
 <p>
   <a href="README.md"><strong>English</strong></a> ·
@@ -39,7 +39,7 @@
   </picture>
 </p>
 
-Efantas is an open-source desktop app and MCP toolset for analyzing photos, saved video, cameras and screens from plain-language requests. Describe a task, review its model and processing plan, then inspect the results with their evidence. The app and MCP clients share the same task and run records.
+Efantas is an open-source desktop app and MCP toolset. It analyzes photos, saved video, cameras and screens from plain-language requests. Describe a task, review the plan, then inspect the results with their evidence.
 
 ## Demo
 
@@ -51,16 +51,17 @@ Efantas is an open-source desktop app and MCP toolset for analyzing photos, save
   </picture>
 </p>
 
-*"How many people are in this photo?" becomes a plan you review (a person detector, score at least 0.5), and the answer comes with its evidence image: 11 people, each in a numbered box, faces blurred by the server. The count is model output, and the app labels it "Accuracy not verified".*
+*"How many people are in this photo?" becomes a plan you review: a person detector with a minimum score of 0.5. The answer comes with its evidence image. It shows 11 people in numbered boxes, with faces blurred by the server. The count is model output, and the app labels it "Accuracy not verified".*
 
-*Recorded from Efantas 0.95.0 (English UI) on Ubuntu 24.04 with an NVIDIA RTX 4090; the analysis server runs on the same PC. Every frame is the app's own screen except the last, which shows the evidence image of that run at full size (the app shows it smaller). Photo: Wilfredor, CC0 1.0, Wikimedia Commons, resized ([source details](deploy/pc_tools/assets/README.md)).*
+*Recording: Efantas 0.95.0 (English UI), Ubuntu 24.04, NVIDIA RTX 4090, analysis server on the same PC. Every frame is the app's own screen except the last. The last frame shows the run's evidence image at full size, larger than in the app. Photo: Wilfredor, CC0 1.0, Wikimedia Commons, resized ([source details](deploy/pc_tools/assets/README.md)).*
 
 ## Why Efantas
 
-- **Review before running.** An LLM, local or through an external API, turns your request into an explicit plan of models and processing blocks. Nothing runs until you have checked the request and started the plan.
-- **CV models on your own GPU.** Detection, OCR, attribute checks and tracking run on the analysis server: this Ubuntu PC, another Ubuntu PC, or a connected NVIDIA Jetson. The LLM works on the request, not on every frame. Images are sent to an external service only by optional features that ask for your consent first.
+- **Review before running.** A local or external LLM drafts an explicit plan of models and processing blocks. Nothing runs until you check the request and start the plan.
+- **CV models on your own GPU.** Detection, OCR, attribute checks and tracking run on the analysis server. The LLM works on the request, not on every frame.
+- **Images go to external services only with consent.** Only optional features send images to an external service, and they ask for your consent first.
 - **Evidence and honest unknowns.** Results link to boxed evidence images and run records. What cannot be decided stays "Unknown" and is left out of counts.
-- **One backend for the app and MCP.** The desktop workbench and LLM clients connected over stdio MCP use the same analysis server and run history.
+- **One backend for the app and MCP.** The desktop app and MCP clients share the analysis server, task records and run history.
 
 ```mermaid
 flowchart LR
@@ -77,11 +78,11 @@ flowchart LR
 |---|---|
 | Count people in a photo | Detection → counting |
 | Find vehicles with `7` in the plate | Detection → OCR → text condition |
-| Find a person wearing a red cap and a black leather jacket | Detection → attributes on the same person |
+| Find a person wearing a red beanie and a black leather jacket | Detection → attributes on the same person |
 | Count distinct dog tracks in a video | Sampling → detection → basic IoU tracking |
 | Find a pink tumbler | Open-vocabulary search → color check |
 
-Supported inputs, limits and step-by-step pages: [Analysis scope](docs/features.md) · [How to](docs/how-to/README.md).
+See [Analysis scope](docs/features.md) for supported inputs and limits, and [How to](docs/how-to/README.md) for step-by-step pages.
 
 ## Get started
 
@@ -92,12 +93,12 @@ Choose one of two ways on Ubuntu Linux.
 | Release installer | Installs the app and its analysis tools with one file from [GitHub Releases](../../releases) (x86_64). | [Install with the release installer](docs/install-from-release.md) |
 | Source code | Runs the app and the analysis server from this repository with terminal commands. | [Start from source](docs/getting-started.md) |
 
-Analysis runs on an analysis server: this PC with an NVIDIA GPU, another Ubuntu PC, or a connected NVIDIA Jetson. Models are prepared in the app; see [Models and local LLMs](docs/models.md).
+Analysis runs on an analysis server: this PC with an NVIDIA GPU, another Ubuntu PC, or a connected NVIDIA Jetson. You prepare models in the app. See [Models and local LLMs](docs/models.md) for details.
 
 <details>
 <summary><strong>Connect an LLM client over MCP</strong></summary>
 
-Efantas includes a stdio MCP server that uses the same analysis service and run records as the app. Start read-only (`EFANTAS_MCP_WRITE=off`) until you have reviewed what the tools do:
+Efantas includes a stdio MCP server. Start read-only (`EFANTAS_MCP_WRITE=off`) until you have reviewed what the tools do:
 
 ```json
 {
@@ -114,7 +115,7 @@ Efantas includes a stdio MCP server that uses the same analysis service and run 
 }
 ```
 
-Permission policies and the tool flow: [MCP connection](docs/mcp.md).
+See [MCP connection](docs/mcp.md) for permission policies and the tool flow.
 
 </details>
 
@@ -122,29 +123,25 @@ Permission policies and the tool flow: [MCP connection](docs/mcp.md).
 
 | Platform | Status | Notes |
 |---|---|---|
-| Ubuntu 22.04 or later (x86_64) | Preview | The installer and the source both run here. Analysis on this PC needs a supported NVIDIA GPU and driver; an app that connects to another analysis server needs no GPU. |
-| NVIDIA Jetson | Preview | Connected as an analysis device and set up with `deploy/pc_tools/provision_jetson.sh`. |
-| Windows 10/11 | Not supported yet | Server porting and native app/installer testing remain incomplete. See [Windows preparation](deploy/desktop_preview/packaging/WINDOWS.md). |
-| macOS | Not planned | Outside the current support scope. |
+| Ubuntu 22.04 or later (x86_64) | Preview | A supported NVIDIA GPU and driver are needed only for analysis on this PC. |
+| NVIDIA Jetson | Preview | Connected as an analysis device. Set up with `deploy/pc_tools/provision_jetson.sh`. |
+| Windows 10/11 | Not supported yet | Server porting and testing of the native app and installer are not finished. See [Windows preparation](deploy/desktop_preview/packaging/WINDOWS.md). |
+| macOS | Not planned | |
 
-Efantas is under active development. Releases also carry the source code of the libraries bundled in the app (Qt, PySide6/shiboken6, FFmpeg, ICU and the Ubuntu system libraries); you do not need those files to install. Installers are also planned for efantas.ai (under construction, currently unavailable).
+Efantas is under active development. Besides GitHub Releases, installers are planned for efantas.ai (under construction, currently unavailable).
 
 ## Language
 
-The app, the install script (`deploy/install_pc.sh`) and the analysis server start in your system language: Korean on a Korean system, English otherwise. A language you choose is kept.
-
-- Change the app language in **Settings → LLM & app settings → App language → Display language**.
-- Choose the server and runner language at install time: `bash deploy/install_pc.sh --language ko|en`.
-- What follows the app language, what follows the server language, and what is still Korean only: [Language settings](docs/language.md).
+The app interface currently supports Korean and English. The app, the install script and the analysis server start in your system language: Korean on a Korean system, English otherwise. See [Language settings](docs/language.md) for how to change the language and which parts are still Korean only.
 
 ## Before you run
 
-- **Ready or completed does not mean accurate.** Keep "Unknown" results as they are, and check the evidence images before you act on a result.
-- **Privacy defaults.** Faces are blurred by default in evidence images and in images sent out. Person identification and internet image collection are off by default; turning them on asks for your agreement in the app.
-- **No model weights in this repository.** Models are downloaded from their original sources or registered as ONNX files, under their own licenses. Check model licenses, external transmissions and costs before you run.
+- **A ready or completed status does not mean an accurate result.** Keep "Unknown" results as they are, and check the evidence images before you act on a result.
+- **Faces in evidence images are blurred by default.** So are faces in images sent to external services.
+- **Person identification and internet image collection are off by default.** The app asks for your agreement when you turn them on.
+- **No model weights in this repository.** Models are downloaded from their original sources or registered as ONNX files. Each keeps its own license.
+- **Check before you run.** Review model licenses, what is sent to external services, and any costs.
 - **For environments you control.** Efantas is not a multi-user internet service. Read the [security notes](SECURITY.md) before you open the server to other computers.
-
-Documentation translations do not change the app's current Korean and English interface support.
 
 ## Documentation and policies
 
